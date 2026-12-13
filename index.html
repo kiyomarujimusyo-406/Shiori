@@ -61,7 +61,6 @@
       font-family: 'Shippori Mincho', 'Zen Maru Gothic', serif;
     }
 
-    /* 日本語IME（漢字変換）対応のCSS伏せ字マスク（iPhone / Android 両対応） */
     .ime-masked {
       -webkit-text-security: disc;
       text-security: disc;
@@ -71,7 +70,6 @@
       text-security: none;
     }
 
-    /* 立体ベベル・メタリックゴールド文字 */
     .gold-3d-text {
       background: linear-gradient(
         180deg,
@@ -88,7 +86,6 @@
       filter: drop-shadow(0 1px 0 #7A500B) drop-shadow(0 2px 4px rgba(138, 92, 14, 0.28));
     }
 
-    /* 背景が透けて見える半透明フロストガラス・リッチゴールド枠カード */
     .gold-card {
       border: 2px solid transparent;
       background-clip: padding-box, border-box;
@@ -105,7 +102,6 @@
       transition: background-image 0.85s ease;
     }
 
-    /* 半透明すりガラスパネル */
     .frosted-panel {
       background: rgba(255, 255, 255, 0.72);
       backdrop-filter: blur(12px);
@@ -118,7 +114,6 @@
       -webkit-backdrop-filter: blur(12px);
     }
 
-    /* 鏡面メタリックゴールド・バッジ */
     @keyframes sheenMove {
       0% { transform: translateX(-160%) skewX(-22deg); }
       35%, 100% { transform: translateX(260%) skewX(-22deg); }
@@ -140,7 +135,6 @@
       pointer-events: none;
     }
 
-    /* ガラスショーケース台座 */
     .glass-showcase {
       position: relative;
       border-radius: 28px;
@@ -163,7 +157,6 @@
       z-index: 12;
     }
 
-    /* 後光回転アニメーション */
     @keyframes rotateRays {
       0% { transform: rotate(0deg); }
       100% { transform: rotate(360deg); }
@@ -177,7 +170,6 @@
       animation: rotateRays 28s linear infinite;
     }
 
-    /* マスコットアニメーション */
     @keyframes mascotFloat {
       0%, 100% { transform: translateY(0px) scale(1); }
       50% { transform: translateY(-6px) scale(1.025); }
@@ -197,7 +189,6 @@
       animation: mascotHop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    /* 背面・存在感のある大きな季節ボケオーブ */
     @keyframes orbDrift {
       0%, 100% { transform: translate(0, 0) scale(1); }
       50% { transform: translate(18px, -22px) scale(1.12); }
@@ -211,7 +202,6 @@
       animation: orbDrift var(--odur, 11s) ease-in-out infinite;
     }
 
-    /* 浮遊ゴールドダスト */
     @keyframes dustFloat {
       0%, 100% { transform: translateY(0) scale(0.85) rotate(0deg); opacity: 0.45; }
       50% { transform: translateY(-18px) scale(1.25) rotate(14deg); opacity: 0.98; }
@@ -223,7 +213,6 @@
       animation-delay: var(--delay, 0s);
     }
 
-    /* 舞い落ちる季節の花びら・雪・紅葉・ハート */
     @keyframes seasonalDrift {
       0% { transform: translateY(-28px) translateX(0) rotate(0deg); opacity: 0; }
       12% { opacity: var(--max-op, 0.92); }
@@ -239,7 +228,6 @@
       animation-delay: var(--sdelay, 0s);
     }
 
-    /* 前面オーバーレイ（文字やカードの上から半透明で透けて舞うレイヤー） */
     #foreground-veil-layer {
       position: fixed;
       inset: 0;
@@ -248,7 +236,6 @@
       overflow: hidden;
     }
 
-    /* オーロラ＆季節ライト光彩レイヤー */
     .ambient-aurora {
       position: fixed;
       inset: 0;
@@ -262,7 +249,6 @@
       transition: opacity 0.8s ease, background 0.85s ease;
     }
 
-    /* 流星＆光の軌跡 */
     @keyframes shootingStar {
       0% { transform: translate(0, 0) rotate(-32deg) scaleX(0.3); opacity: 0; }
       15% { opacity: 0.95; }
@@ -283,7 +269,6 @@
       animation-delay: var(--sdelay, 0s);
     }
 
-    /* ショーケース内ミニキラキラ */
     @keyframes innerTwinkle {
       0%, 100% { transform: scale(0.6) rotate(0deg); opacity: 0.25; }
       50% { transform: scale(1.25) rotate(25deg); opacity: 1; }
@@ -296,7 +281,6 @@
       animation-delay: var(--idelay, 0s);
     }
 
-    /* バーストパーティクル */
     @keyframes burstFly {
       0% { opacity: 1; transform: translate(0, 0) scale(0.5) rotate(0deg); }
       100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.35) rotate(var(--rot)); }
@@ -308,7 +292,6 @@
       animation: burstFly 1.15s ease-out forwards;
     }
 
-    /* 黒シルエット（Lv.60以降未解放） */
     .secret-silhouette svg {
       filter: brightness(0) saturate(100%) opacity(0.92);
     }
@@ -316,14 +299,10 @@
 </head>
 <body class="min-h-screen">
 
-  <!-- 背面：オーロラ・大玉ボケ・レベル＆季節キラキラダストレイヤー -->
   <div id="ambient-aurora-layer" class="ambient-aurora" aria-hidden="true"></div>
   <div id="dust-layer" aria-hidden="true"></div>
-
-  <!-- 前面：カードや文字の上から半透明で透けて舞い落ちる季節ヴェールレイヤー -->
   <div id="foreground-veil-layer" aria-hidden="true"></div>
 
-  <!-- ルーム合言葉ログインモーダル（iPhone/Android両対応・日本語漢字IME入力＆CSS伏せ字マスク） -->
   <div id="login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-gradient-to-br from-[#FFF0F5]/95 via-[#FFF9EB]/95 to-[#FFE4EC]/95 backdrop-blur-md p-4">
     <div class="gold-card w-full max-w-md rounded-3xl p-6 text-center space-y-5">
       <div class="glass-showcase w-36 h-36 mx-auto flex items-center justify-center p-2">
@@ -385,7 +364,6 @@
     </div>
   </div>
 
-  <!-- ヘッダー -->
   <header class="sticky top-0 z-30 bg-white/75 backdrop-blur-md border-b-2 border-amber-300/70 shadow-2xs w-full">
     <div class="max-w-4xl mx-auto px-3 py-2 flex items-center justify-between gap-1.5">
       <div class="flex items-center gap-1.5 min-w-0">
@@ -396,26 +374,22 @@
       </div>
 
       <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-        <!-- ホーム画面に追加ボタン（PWA起動時は「アプリ版起動中✨」バッジに切替） -->
         <button type="button" id="btn-install-pwa" class="flex items-center gap-1 bg-gradient-to-b from-[#FFFDF2] via-[#FFF3C4] to-[#F3D27A] text-[#4A3208] border border-amber-400/90 px-2.5 py-1.5 rounded-full text-[11px] font-black shadow-2xs active:scale-95 transition">
           <span>📲</span>
           <span id="install-btn-label" class="hidden min-[380px]:inline">ホーム画面に追加</span>
           <span id="install-btn-label-short" class="min-[380px]:hidden">追加</span>
         </button>
 
-        <!-- 使い方・iPhone対応ガイドボタン -->
         <button type="button" id="btn-help" aria-label="使い方" class="flex items-center gap-1 bg-pink-50/95 hover:bg-pink-100 text-[#E84379] border border-pink-200 px-2.5 py-1.5 rounded-full text-[11px] font-black active:scale-95 transition">
           <span>❓</span>
           <span class="hidden sm:inline">使い方</span>
         </button>
 
-        <!-- プリンセス図鑑ボタン -->
         <button type="button" id="btn-dex" class="flex items-center gap-1 gold-badge px-2.5 py-1.5 rounded-full text-[11px] font-black active:scale-95 transition">
           <span>📖</span>
           <span>図鑑</span>
         </button>
 
-        <!-- プライバシー配慮：文字なしの緑ドット＋季節アイコンのみ（12月は雪だるま⛄、未接続はグレー＋☁️） -->
         <button type="button" id="btn-sync" aria-label="接続ステータス" class="flex items-center justify-center bg-white/90 hover:bg-gray-50 border border-gray-200 px-2.5 py-1.5 rounded-full shadow-2xs transition">
           <span id="sync-dot" class="w-2.5 h-2.5 rounded-full bg-gray-400"></span>
           <span id="sync-season-emoji" class="ml-1.5 text-sm leading-none select-none">☁️</span>
@@ -424,7 +398,6 @@
     </div>
   </header>
 
-  <!-- クラウド未接続時のうるうる涙目マスコット案内バナー -->
   <div id="offline-banner" class="hidden relative z-20 w-full max-w-4xl mx-auto px-3.5 pt-3">
     <div class="gold-card rounded-3xl p-4 border-2 border-pink-300 flex items-center gap-3.5 shadow-md">
       <div id="offline-teary-mascot" class="w-20 h-20 shrink-0 mascot-float"></div>
@@ -440,7 +413,7 @@
           <button type="button" id="btn-offline-open-login" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#FF6B9D] to-[#FF8E72] text-white text-[11px] font-black shadow-2xs active:scale-95 transition">
             🔑 合言葉を入れて接続♡
           </button>
-          <button type="button" id="btn-offline-retry" class="px-3 py-1.5 rounded-full bg-white/90 border border-pink-200 text-[#E84379] text-[11px] font-black hover:bg-pink-50 active:scale-95 transition">
+          <button type="button" id="btn-offline-retry" class="px-3.5 py-1.5 rounded-full bg-white/90 border border-pink-200 text-[#E84379] text-[11px] font-black hover:bg-pink-50 active:scale-95 transition">
             🔄 再接続する
           </button>
         </div>
@@ -448,10 +421,8 @@
     </div>
   </div>
 
-  <!-- メインコンテンツ -->
   <main class="relative z-10 w-full max-w-4xl mx-auto px-3.5 pt-3.5 space-y-4">
 
-    <!-- 季節・特別イベントステータスバー（月ごとの四季は自動限定！獲得済みイベント背景のみ切替可） -->
     <section id="season-status-bar" class="w-full frosted-panel rounded-2xl px-3.5 py-2.5 border border-amber-300/90 shadow-2xs flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
         <span id="season-bar-icon" class="text-xl shrink-0">⛄</span>
@@ -468,7 +439,6 @@
       </button>
     </section>
 
-    <!-- 説明書バナー -->
     <section id="guide-banner" class="w-full frosted-panel rounded-2xl p-3.5 border border-amber-200/90 shadow-2xs">
       <div class="flex items-start gap-2.5">
         <span class="text-lg shrink-0 mt-0.5">💌</span>
@@ -489,14 +459,12 @@
 
     <div class="grid grid-cols-1 min-[860px]:grid-cols-12 gap-4 items-start">
 
-      <!-- 左カラム：ハートちゃん育成ガラスショーケース＆クローゼット -->
       <section class="w-full min-[860px]:col-span-5 gold-card rounded-3xl p-4 sm:p-5 relative overflow-hidden">
         <div class="absolute -left-10 -top-10 w-64 h-64 rounded-full sunburst-rays opacity-80 pointer-events-none"></div>
         <div class="absolute right-3 top-2.5 text-amber-500/80 text-xl select-none pointer-events-none">✦</div>
         <div class="absolute left-3 bottom-2.5 text-pink-300/80 text-xl select-none pointer-events-none">♡</div>
 
         <div class="relative z-10 flex flex-col items-center text-center space-y-3">
-          <!-- ガラスショーケース枠 -->
           <button type="button" id="btn-pet-mascot" aria-label="キャラクターをなでる" class="glass-showcase w-48 h-52 pt-2 pb-3 px-2 flex flex-col items-center justify-between focus:outline-none group">
             <div id="showcase-sparkle-layer" class="absolute inset-0 pointer-events-none" aria-hidden="true"></div>
             <div class="w-20 h-1 rounded-full bg-gradient-to-r from-transparent via-amber-400 to-transparent opacity-85"></div>
@@ -507,13 +475,11 @@
             </span>
           </button>
 
-          <!-- クローゼット着せ替えアクションボタン -->
           <button type="button" id="btn-open-closet" class="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#FF6B9D] via-[#FF7EB3] to-[#D4AF37] text-white font-black text-xs sm:text-sm shadow-sm flex items-center justify-center gap-2 active:scale-98 transition">
             <span>👗</span>
             <span>クローゼット着せ替え（衣装 <span id="closet-unlocked-count">1</span>/11・装飾 <span id="closet-acc-count">0</span>/100）</span>
           </button>
 
-          <!-- レベル・現在着用中の衣装バッジ -->
           <div class="flex flex-wrap items-center justify-center gap-1.5">
             <span id="badge-level-name" class="gold-badge text-xs font-black px-3.5 py-1 rounded-full">
               Lv.0｜ふわふわベビー＆ハートリボン
@@ -523,12 +489,10 @@
             </span>
           </div>
 
-          <!-- 着用衣装の説明 -->
           <p id="mascot-desc" class="text-[11px] font-bold text-[#7A5F6B] leading-relaxed px-1">
             マイメロ風たれ耳フード×シェリーメイ風ふわふわぬいぐるみ♡ 1個ごとに装飾品、10個ごとにプリンセス衣装が解放されるよ！
           </p>
 
-          <!-- 1,500パターンの優しい労い吹き出し -->
           <div class="w-full bg-white/80 backdrop-blur-sm border border-amber-300/90 rounded-2xl px-3.5 py-3 shadow-2xs relative">
             <p id="mascot-speech" class="text-xs sm:text-sm font-bold text-[#3E2A33] leading-relaxed">
               「今日もここまでよく頑張ったね♡ まずは1つ目の『したいコト』を気楽に書いてみよう♪」
@@ -539,7 +503,6 @@
             </div>
           </div>
 
-          <!-- 達成度ゲージ -->
           <div class="w-full space-y-1 pt-0.5 text-left">
             <div class="flex justify-between items-end text-xs font-bold">
               <span class="text-[#7A5F6B]">現在のレベル（女神Lv.100目標）</span>
@@ -555,10 +518,8 @@
         </div>
       </section>
 
-      <!-- 右カラム：追加フォーム＆リスト -->
       <div class="w-full min-[860px]:col-span-7 space-y-4">
 
-        <!-- 新規追加フォーム -->
         <section class="w-full frosted-panel rounded-3xl p-4 border border-amber-200/80 shadow-2xs space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <h2 class="text-xs font-black text-[#3E2A33]">✍️ 新しい「したいコト」を追加</h2>
@@ -599,7 +560,6 @@
           </form>
         </section>
 
-        <!-- フィルター＆検索バー -->
         <section class="w-full space-y-2">
           <div class="flex frosted-panel p-1 rounded-2xl border border-pink-100 shadow-2xs w-full">
             <button type="button" data-filter="all" class="filter-tab flex-1 py-2 text-xs font-black rounded-xl transition bg-[#FF6B9D] text-white shadow-2xs">
@@ -627,10 +587,8 @@
           </div>
         </section>
 
-        <!-- リスト一覧 -->
         <section id="wish-list-container" class="w-full space-y-2.5"></section>
 
-        <!-- 0件・検索空状態表示 -->
         <div id="empty-state" class="w-full text-center py-10 px-4 frosted-panel rounded-3xl border border-dashed border-amber-300 space-y-1.5">
           <p class="text-3xl">🎀✨</p>
           <p id="empty-title" class="text-sm font-black text-[#3E2A33]">まだリストは0件だよ！</p>
@@ -641,7 +599,6 @@
     </div>
   </main>
 
-  <!-- 📲 ホーム画面に追加モーダル（iPhone Safari・Android Chrome 両対応ステップガイド＋ネイティブインストール） -->
   <div id="install-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
     <div class="gold-card w-full max-w-md rounded-3xl p-5 space-y-3.5 max-h-[88vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-amber-200 pb-2.5">
@@ -659,7 +616,6 @@
         </p>
       </div>
 
-      <!-- Android / Chrome ネイティブインストール対応時のみ表示される直接ボタン -->
       <div id="native-install-box" class="hidden">
         <button type="button" id="btn-trigger-native-install" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#FF6B9D] via-[#FF8E72] to-[#D4AF37] text-white font-black text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 active:scale-98 transition">
           <span>✨</span>
@@ -667,7 +623,6 @@
         </button>
       </div>
 
-      <!-- iPhone (Safari) 手順カード -->
       <div class="bg-white/90 rounded-2xl p-3.5 border border-pink-200 space-y-2">
         <div class="flex items-center gap-1.5">
           <span class="text-sm">🍎</span>
@@ -680,7 +635,6 @@
         </ol>
       </div>
 
-      <!-- Android (Chrome) 手順カード -->
       <div class="bg-white/90 rounded-2xl p-3.5 border border-amber-200 space-y-2">
         <div class="flex items-center gap-1.5">
           <span class="text-sm">🤖</span>
@@ -699,7 +653,6 @@
     </div>
   </div>
 
-  <!-- 🎁 限定イベント背景コレクションモーダル（イベント日に訪問して獲得した背景のみ切替可！） -->
   <div id="season-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
     <div class="gold-card w-full max-w-md rounded-3xl p-5 space-y-3 max-h-[88vh] flex flex-col">
       <div class="flex items-center justify-between border-b border-amber-200 pb-2.5 shrink-0">
@@ -719,7 +672,6 @@
     </div>
   </div>
 
-  <!-- 👗 プリンセス衣装＆小さな装飾品クローゼット（2タブ・自由着せ替えモーダル） -->
   <div id="closet-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
     <div class="gold-card w-full max-w-md rounded-3xl p-5 space-y-3 max-h-[88vh] flex flex-col">
       <div class="flex items-center justify-between border-b border-amber-200 pb-2.5 shrink-0">
@@ -748,7 +700,6 @@
     </div>
   </div>
 
-  <!-- 📖 進化ずかんモーダル（Lv.60以降は黒シルエット！） -->
   <div id="dex-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
     <div class="bg-white/95 backdrop-blur-md w-full max-w-md rounded-3xl p-5 border-2 border-pink-200 shadow-xl space-y-3 max-h-[86vh] flex flex-col">
       <div class="flex items-center justify-between border-b border-pink-100 pb-2.5 shrink-0">
@@ -763,7 +714,6 @@
     </div>
   </div>
 
-  <!-- レベルアップ・新アイテム＆ドレスアンロックお祝いモーダル -->
   <div id="levelup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-xs p-4">
     <div class="gold-card w-full max-w-sm rounded-3xl p-6 text-center space-y-4 relative overflow-hidden">
       <div class="absolute inset-0 sunburst-rays opacity-45 pointer-events-none"></div>
@@ -785,7 +735,6 @@
     </div>
   </div>
 
-  <!-- 編集モーダル -->
   <div id="edit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-xs p-4">
     <div class="bg-white/95 backdrop-blur-md w-full max-w-md rounded-3xl p-5 border-2 border-pink-200 shadow-xl space-y-4">
       <div class="flex items-center justify-between border-b border-pink-100 pb-3">
@@ -834,7 +783,6 @@
     </div>
   </div>
 
-  <!-- 説明書モーダル（iPhone / Android 共通表示＆ホーム画面追加案内付き） -->
   <div id="help-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-xs p-4">
     <div class="bg-white/95 backdrop-blur-md w-full max-w-md rounded-3xl p-5 border-2 border-pink-200 shadow-xl space-y-3.5 max-h-[88vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-pink-100 pb-3">
@@ -874,7 +822,6 @@
     </div>
   </div>
 
-  <!-- 共有・同期・リセットモーダル -->
   <div id="sync-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-xs p-4">
     <div class="bg-white/95 backdrop-blur-md w-full max-w-md rounded-3xl p-5 border-2 border-pink-200 shadow-xl space-y-4">
       <div class="flex items-center justify-between border-b border-pink-100 pb-3">
@@ -924,7 +871,6 @@
     </div>
   </div>
 
-  <!-- 画面下部トースト -->
   <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
     <div class="bg-[#3E2A33]/95 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 whitespace-nowrap">
       <span>💖</span>
@@ -932,13 +878,21 @@
     </div>
   </div>
 
-  <!-- Firebase & Application Logic -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // 合言葉の正規化（iPhoneの「〜」U+301C・Androidの「～」U+FF5E・半角「~」を統一し、ターゲット「無限ら～めん」を検証）
+    const firebaseConfig = {
+      apiKey: "AIzaSyDmqfzl43omkCuZlGmEO2AMlkKZkJf0gaM",
+      authDomain: "sk-wishlist-d6035.firebaseapp.com",
+      projectId: "sk-wishlist-d6035",
+      storageBucket: "sk-wishlist-d6035.firebasestorage.app",
+      messagingSenderId: "925550527831",
+      appId: "1:925550527831:web:41acafd8a06d94af1e6a12",
+      measurementId: "G-6X45KH15T7"
+    };
+
     const TARGET_PASSPHRASE_NORM = "無限ら〜めん";
     function normalizePassphrase(raw) {
       return (raw || "")
@@ -956,484 +910,189 @@
       return "room_" + encoded;
     }
 
-    // ==========================================
-    // 1. 四季（1月〜12月・完全自動）＆限定イベント背景システム（イベント当日訪問でアンロック）
-    // ==========================================
     const EVENT_THEMES = [
       {
-        id: "evt_newyear",
-        category: "event",
-        dateLabel: "1月1日〜1月3日",
-        icon: "🎍",
-        statusEmoji: "🎍",
-        name: "お正月スペシャル・初日の出ゴールド",
-        desc: "紅白と黄金の初日の出がきらめく、おめでたい新春限定背景だよ🎍✨",
-        base: "#FFFBF0",
-        g1: "#FFD6DC",
-        g2: "#FFE999",
-        g3: "#FFC7D1",
-        aurora1: "rgba(255, 208, 0, 0.58)",
-        aurora2: "rgba(230, 57, 70, 0.32)",
-        aurora3: "rgba(255, 238, 150, 0.52)",
-        orb1: "rgba(255, 215, 0, 0.42)",
-        orb2: "rgba(255, 117, 143, 0.35)",
-        dotRgb: "212, 175, 55",
-        flakes: ["🎍", "🌸", "✨", "💛", "🪁"],
-        dusts: ["✦", "✧", "✨", "🌟"],
-        colors: ["#D4AF37", "#E63946", "#FFB703", "#FF8FA3"],
-        shootingStars: false
+        id: "evt_newyear", category: "event", dateLabel: "1月1日〜1月3日", icon: "🎍", statusEmoji: "🎍",
+        name: "お正月スペシャル・初日の出ゴールド", desc: "紅白と黄金の初日の出がきらめく、おめでたい新春限定背景だよ🎍✨",
+        base: "#FFFBF0", g1: "#FFD6DC", g2: "#FFE999", g3: "#FFC7D1",
+        aurora1: "rgba(255, 208, 0, 0.58)", aurora2: "rgba(230, 57, 70, 0.32)", aurora3: "rgba(255, 238, 150, 0.52)",
+        orb1: "rgba(255, 215, 0, 0.42)", orb2: "rgba(255, 117, 143, 0.35)", dotRgb: "212, 175, 55",
+        flakes: ["🎍", "🌸", "✨", "💛", "🪁"], dusts: ["✦", "✧", "✨", "🌟"],
+        colors: ["#D4AF37", "#E63946", "#FFB703", "#FF8FA3"], shootingStars: false
       },
       {
-        id: "evt_valentine",
-        category: "event",
-        dateLabel: "2月14日",
-        icon: "💝",
-        statusEmoji: "💝",
-        name: "バレンタインスペシャル・スイートショコラ",
-        desc: "甘いショコラローズとたくさんのハートが舞うバレンタイン限定仕様💝",
-        base: "#FFEFF4",
-        g1: "#FFC4D6",
-        g2: "#F5D0C0",
-        g3: "#FFAEC7",
-        aurora1: "rgba(255, 100, 155, 0.48)",
-        aurora2: "rgba(181, 101, 118, 0.35)",
-        aurora3: "rgba(255, 200, 150, 0.45)",
-        orb1: "rgba(255, 117, 166, 0.40)",
-        orb2: "rgba(255, 180, 190, 0.42)",
-        dotRgb: "232, 67, 121",
-        flakes: ["💝", "💖", "🍫", "💗", "🌹"],
-        dusts: ["♡", "♥", "✦", "✨"],
-        colors: ["#FF4D6D", "#FF758F", "#D4AF37", "#C9184A"],
-        shootingStars: false
+        id: "evt_valentine", category: "event", dateLabel: "2月14日", icon: "💝", statusEmoji: "💝",
+        name: "バレンタインスペシャル・スイートショコラ", desc: "甘いショコラローズとたくさんのハートが舞うバレンタイン限定仕様💝",
+        base: "#FFEFF4", g1: "#FFC4D6", g2: "#F5D0C0", g3: "#FFAEC7",
+        aurora1: "rgba(255, 100, 155, 0.48)", aurora2: "rgba(181, 101, 118, 0.35)", aurora3: "rgba(255, 200, 150, 0.45)",
+        orb1: "rgba(255, 117, 166, 0.40)", orb2: "rgba(255, 180, 190, 0.42)", dotRgb: "232, 67, 121",
+        flakes: ["💝", "💖", "🍫", "💗", "🌹"], dusts: ["♡", "♥", "✦", "✨"],
+        colors: ["#FF4D6D", "#FF758F", "#D4AF37", "#C9184A"], shootingStars: false
       },
       {
-        id: "evt_hinamatsuri",
-        category: "event",
-        dateLabel: "3月3日",
-        icon: "🎎",
-        statusEmoji: "🎎",
-        name: "ひな祭りスペシャル・桃の花とぼんぼり",
-        desc: "やさしい桃の花とぼんぼりの灯りがともるひな祭り限定背景🎎🌸",
-        base: "#FFF2F7",
-        g1: "#FFD1E3",
-        g2: "#D8F3DC",
-        g3: "#FFECB8",
-        aurora1: "rgba(255, 160, 198, 0.52)",
-        aurora2: "rgba(165, 224, 185, 0.44)",
-        aurora3: "rgba(255, 215, 90, 0.45)",
-        orb1: "rgba(255, 175, 204, 0.44)",
-        orb2: "rgba(183, 228, 199, 0.42)",
-        dotRgb: "230, 120, 160",
-        flakes: ["🌸", "🎎", "🍡", "✨", "💗"],
-        dusts: ["✦", "🌸", "✧", "✨"],
-        colors: ["#FF8FAB", "#F72585", "#95D5B2", "#D4AF37"],
-        shootingStars: false
+        id: "evt_hinamatsuri", category: "event", dateLabel: "3月3日", icon: "🎎", statusEmoji: "🎎",
+        name: "ひな祭りスペシャル・桃の花とぼんぼり", desc: "やさしい桃の花とぼんぼりの灯りがともるひな祭り限定背景🎎🌸",
+        base: "#FFF2F7", g1: "#FFD1E3", g2: "#D8F3DC", g3: "#FFECB8",
+        aurora1: "rgba(255, 160, 198, 0.52)", aurora2: "rgba(165, 224, 185, 0.44)", aurora3: "rgba(255, 215, 90, 0.45)",
+        orb1: "rgba(255, 175, 204, 0.44)", orb2: "rgba(183, 228, 199, 0.42)", dotRgb: "230, 120, 160",
+        flakes: ["🌸", "🎎", "🍡", "✨", "💗"], dusts: ["✦", "🌸", "✧", "✨"],
+        colors: ["#FF8FAB", "#F72585", "#95D5B2", "#D4AF37"], shootingStars: false
       },
       {
-        id: "evt_whiteday",
-        category: "event",
-        dateLabel: "3月14日",
-        icon: "🤍",
-        statusEmoji: "🤍",
-        name: "ホワイトデースペシャル・プラチナブルー",
-        desc: "純白のレースとサムシングブルーの宝石が輝くホワイトデー限定背景🤍💎",
-        base: "#EFF7FF",
-        g1: "#CCE8FF",
-        g2: "#FFF3D6",
-        g3: "#DCEBFF",
-        aurora1: "rgba(120, 214, 239, 0.52)",
-        aurora2: "rgba(255, 255, 255, 0.62)",
-        aurora3: "rgba(212, 175, 55, 0.42)",
-        orb1: "rgba(144, 224, 239, 0.44)",
-        orb2: "rgba(255, 230, 150, 0.36)",
-        dotRgb: "72, 202, 228",
-        flakes: ["🤍", "💎", "🕊️", "✨", "🩵"],
-        dusts: ["✦", "✧", "💎", "✨"],
-        colors: ["#48CAE4", "#90E0EF", "#D4AF37", "#A2D2FF"],
-        shootingStars: false
+        id: "evt_whiteday", category: "event", dateLabel: "3月14日", icon: "🤍", statusEmoji: "🤍",
+        name: "ホワイトデースペシャル・プラチナブルー", desc: "純白のレースとサムシングブルーの宝石が輝くホワイトデー限定背景🤍💎",
+        base: "#EFF7FF", g1: "#CCE8FF", g2: "#FFF3D6", g3: "#DCEBFF",
+        aurora1: "rgba(120, 214, 239, 0.52)", aurora2: "rgba(255, 255, 255, 0.62)", aurora3: "rgba(212, 175, 55, 0.42)",
+        orb1: "rgba(144, 224, 239, 0.44)", orb2: "rgba(255, 230, 150, 0.36)", dotRgb: "72, 202, 228",
+        flakes: ["🤍", "💎", "🕊️", "✨", "🩵"], dusts: ["✦", "✧", "💎", "✨"],
+        colors: ["#48CAE4", "#90E0EF", "#D4AF37", "#A2D2FF"], shootingStars: false
       },
       {
-        id: "evt_tanabata",
-        category: "event",
-        dateLabel: "7月7日",
-        icon: "🌌",
-        statusEmoji: "🌌",
-        name: "七夕スペシャル・天の川と願い星",
-        desc: "ミルキーウェイと流れ星が夜空いっぱいにきらめく七夕限定背景🌌🎋",
-        base: "#ECEFFF",
-        g1: "#CCD6FF",
-        g2: "#FFEDB3",
-        g3: "#DEC9FF",
-        aurora1: "rgba(120, 214, 239, 0.50)",
-        aurora2: "rgba(175, 160, 255, 0.48)",
-        aurora3: "rgba(255, 215, 90, 0.52)",
-        orb1: "rgba(160, 180, 255, 0.44)",
-        orb2: "rgba(255, 223, 107, 0.40)",
-        dotRgb: "120, 130, 220",
-        flakes: ["🎋", "⭐", "🌠", "✨", "💫"],
-        dusts: ["✦", "★", "☆", "✨"],
-        colors: ["#7209B7", "#4CC9F0", "#FFD166", "#D4AF37"],
-        shootingStars: true
+        id: "evt_tanabata", category: "event", dateLabel: "7月7日", icon: "🌌", statusEmoji: "🌌",
+        name: "七夕スペシャル・天の川と願い星", desc: "ミルキーウェイと流れ星が夜空いっぱいにきらめく七夕限定背景🌌🎋",
+        base: "#ECEFFF", g1: "#CCD6FF", g2: "#FFEDB3", g3: "#DEC9FF",
+        aurora1: "rgba(120, 214, 239, 0.50)", aurora2: "rgba(175, 160, 255, 0.48)", aurora3: "rgba(255, 215, 90, 0.52)",
+        orb1: "rgba(160, 180, 255, 0.44)", orb2: "rgba(255, 223, 107, 0.40)", dotRgb: "120, 130, 220",
+        flakes: ["🎋", "⭐", "🌠", "✨", "💫"], dusts: ["✦", "★", "☆", "✨"],
+        colors: ["#7209B7", "#4CC9F0", "#FFD166", "#D4AF37"], shootingStars: true
       },
       {
-        id: "evt_halloween",
-        category: "event",
-        dateLabel: "10月31日",
-        icon: "🎃",
-        statusEmoji: "🎃",
-        name: "ハロウィンスペシャル・ロイヤルナイト",
-        desc: "魔法のランタンとロイヤルパープルが幻想的に輝くハロウィン限定背景🎃✨",
-        base: "#F5EEFF",
-        g1: "#E0C6FF",
-        g2: "#FFD8A8",
-        g3: "#EEC2FF",
-        aurora1: "rgba(157, 78, 221, 0.44)",
-        aurora2: "rgba(255, 158, 0, 0.38)",
-        aurora3: "rgba(247, 37, 133, 0.34)",
-        orb1: "rgba(180, 120, 240, 0.40)",
-        orb2: "rgba(255, 180, 90, 0.38)",
-        dotRgb: "157, 78, 221",
-        flakes: ["🎃", "🍬", "🦇", "✨", "🔮"],
-        dusts: ["✦", "✧", "✨", "🌟"],
-        colors: ["#9D4EDD", "#FF9E00", "#D4AF37", "#F72585"],
-        shootingStars: true
+        id: "evt_halloween", category: "event", dateLabel: "10月31日", icon: "🎃", statusEmoji: "🎃",
+        name: "ハロウィンスペシャル・ロイヤルナイト", desc: "魔法のランタンとロイヤルパープルが幻想的に輝くハロウィン限定背景🎃✨",
+        base: "#F5EEFF", g1: "#E0C6FF", g2: "#FFD8A8", g3: "#EEC2FF",
+        aurora1: "rgba(157, 78, 221, 0.44)", aurora2: "rgba(255, 158, 0, 0.38)", aurora3: "rgba(247, 37, 133, 0.34)",
+        orb1: "rgba(180, 120, 240, 0.40)", orb2: "rgba(255, 180, 90, 0.38)", dotRgb: "157, 78, 221",
+        flakes: ["🎃", "🍬", "🦇", "✨", "🔮"], dusts: ["✦", "✧", "✨", "🌟"],
+        colors: ["#9D4EDD", "#FF9E00", "#D4AF37", "#F72585"], shootingStars: true
       },
       {
-        id: "evt_christmas",
-        category: "event",
-        dateLabel: "12月24日〜12月25日",
-        icon: "🎄",
-        statusEmoji: "🎄",
-        name: "クリスマススペシャル・聖夜のゴールドスノー",
-        desc: "聖夜のイルミネーションと粉雪・黄金のベルがきらめくクリスマス限定背景🎄✨",
-        base: "#FFF4F2",
-        g1: "#FFD4D4",
-        g2: "#D4F0E0",
-        g3: "#FFECB3",
-        aurora1: "rgba(255, 210, 0, 0.56)",
-        aurora2: "rgba(230, 57, 70, 0.34)",
-        aurora3: "rgba(46, 196, 182, 0.34)",
-        orb1: "rgba(255, 215, 0, 0.44)",
-        orb2: "rgba(255, 140, 150, 0.36)",
-        dotRgb: "212, 175, 55",
-        flakes: ["🎄", "❄️", "🔔", "✨", "🎁"],
-        dusts: ["❄️", "✦", "✨", "🌟"],
-        colors: ["#D4AF37", "#E63946", "#2D6A4F", "#FFB703"],
-        shootingStars: true
+        id: "evt_christmas", category: "event", dateLabel: "12月24日〜12月25日", icon: "🎄", statusEmoji: "🎄",
+        name: "クリスマススペシャル・聖夜のゴールドスノー", desc: "聖夜のイルミネーションと粉雪・黄金のベルがきらめくクリスマス限定背景🎄✨",
+        base: "#FFF4F2", g1: "#FFD4D4", g2: "#D4F0E0", g3: "#FFECB3",
+        aurora1: "rgba(255, 210, 0, 0.56)", aurora2: "rgba(230, 57, 70, 0.34)", aurora3: "rgba(46, 196, 182, 0.34)",
+        orb1: "rgba(255, 215, 0, 0.44)", orb2: "rgba(255, 140, 150, 0.36)", dotRgb: "212, 175, 55",
+        flakes: ["🎄", "❄️", "🔔", "✨", "🎁"], dusts: ["❄️", "✦", "✨", "🌟"],
+        colors: ["#D4AF37", "#E63946", "#2D6A4F", "#FFB703"], shootingStars: true
       },
       {
-        id: "evt_newyear_eve",
-        category: "event",
-        dateLabel: "12月31日",
-        icon: "🥂",
-        statusEmoji: "🥂",
-        name: "大晦日スペシャル・カウントダウンゴールド",
-        desc: "一年の思い出に感謝してシャンパンゴールドが舞う大晦日限定背景🥂✨",
-        base: "#FFFBF0",
-        g1: "#FAE09E",
-        g2: "#FFDCE8",
-        g3: "#FFEDB3",
-        aurora1: "rgba(255, 215, 90, 0.60)",
-        aurora2: "rgba(255, 183, 3, 0.42)",
-        aurora3: "rgba(255, 143, 163, 0.38)",
-        orb1: "rgba(255, 215, 0, 0.46)",
-        orb2: "rgba(255, 170, 190, 0.36)",
-        dotRgb: "212, 175, 55",
-        flakes: ["✨", "🥂", "💛", "🌟", "👑"],
-        dusts: ["✦", "✧", "✨", "🌟"],
-        colors: ["#D4AF37", "#FFB703", "#F4A261", "#FF758F"],
-        shootingStars: true
+        id: "evt_newyear_eve", category: "event", dateLabel: "12月31日", icon: "🥂", statusEmoji: "🥂",
+        name: "大晦日スペシャル・カウントダウンゴールド", desc: "一年の思い出に感謝してシャンパンゴールドが舞う大晦日限定背景🥂✨",
+        base: "#FFFBF0", g1: "#FAE09E", g2: "#FFDCE8", g3: "#FFEDB3",
+        aurora1: "rgba(255, 215, 90, 0.60)", aurora2: "rgba(255, 183, 3, 0.42)", aurora3: "rgba(255, 143, 163, 0.38)",
+        orb1: "rgba(255, 215, 0, 0.46)", orb2: "rgba(255, 170, 190, 0.36)", dotRgb: "212, 175, 55",
+        flakes: ["✨", "🥂", "💛", "🌟", "👑"], dusts: ["✦", "✧", "✨", "🌟"],
+        colors: ["#D4AF37", "#FFB703", "#F4A261", "#FF758F"], shootingStars: true
       }
     ];
 
     const MONTHLY_SEASONS = [
       {
-        month: 1,
-        id: "m_1",
-        category: "month",
-        dateLabel: "1月（冬）",
-        icon: "🎍",
-        statusEmoji: "🎍",
-        name: "1月・新春と紅白の梅の花",
-        desc: "澄んだ冬の空気にかわいい梅の花と金箔が舞う1月の背景だよ🎍🌸",
-        base: "#FFF3F6",
-        g1: "#FFD9E3",
-        g2: "#FFEEBA",
-        g3: "#FCD5CE",
-        aurora1: "rgba(255, 170, 190, 0.48)",
-        aurora2: "rgba(255, 215, 90, 0.44)",
-        aurora3: "rgba(255, 255, 255, 0.50)",
-        orb1: "rgba(255, 183, 197, 0.44)",
-        orb2: "rgba(255, 223, 107, 0.38)",
-        dotRgb: "212, 175, 55",
-        flakes: ["🌸", "❄️", "✨", "🎍"],
-        dusts: ["✦", "✧", "✨"],
-        colors: ["#FF758F", "#D4AF37", "#FFB3C6"],
-        shootingStars: false
+        month: 1, id: "m_1", category: "month", dateLabel: "1月（冬）", icon: "🎍", statusEmoji: "🎍",
+        name: "1月・新春と紅白の梅の花", desc: "澄んだ冬の空気にかわいい梅の花と金箔が舞う1月の背景だよ🎍🌸",
+        base: "#FFF3F6", g1: "#FFD9E3", g2: "#FFEEBA", g3: "#FCD5CE",
+        aurora1: "rgba(255, 170, 190, 0.48)", aurora2: "rgba(255, 215, 90, 0.44)", aurora3: "rgba(255, 255, 255, 0.50)",
+        orb1: "rgba(255, 183, 197, 0.44)", orb2: "rgba(255, 223, 107, 0.38)", dotRgb: "212, 175, 55",
+        flakes: ["🌸", "❄️", "✨", "🎍"], dusts: ["✦", "✧", "✨"],
+        colors: ["#FF758F", "#D4AF37", "#FFB3C6"], shootingStars: false
       },
       {
-        month: 2,
-        id: "m_2",
-        category: "month",
-        dateLabel: "2月（早春）",
-        icon: "🍫",
-        statusEmoji: "🍫",
-        name: "2月・スイートメルヘンと春待ちハート",
-        desc: "甘くてやさしいピンクとほのかな春の気配を感じる2月の背景だよ🍫💖",
-        base: "#FFF0F5",
-        g1: "#FFD4E2",
-        g2: "#FFEBC2",
-        g3: "#F8C2D6",
-        aurora1: "rgba(255, 130, 155, 0.46)",
-        aurora2: "rgba(255, 205, 150, 0.42)",
-        aurora3: "rgba(255, 180, 200, 0.46)",
-        orb1: "rgba(255, 150, 175, 0.42)",
-        orb2: "rgba(255, 214, 165, 0.38)",
-        dotRgb: "225, 110, 150",
-        flakes: ["💗", "🌸", "🍫", "✨"],
-        dusts: ["♡", "✦", "✧"],
-        colors: ["#FF8FAB", "#D4AF37", "#FFB3C6"],
-        shootingStars: false
+        month: 2, id: "m_2", category: "month", dateLabel: "2月（早春）", icon: "🍫", statusEmoji: "🍫",
+        name: "2月・スイートメルヘンと春待ちハート", desc: "甘くてやさしいピンクとほのかな春の気配を感じる2月の背景だよ🍫💖",
+        base: "#FFF0F5", g1: "#FFD4E2", g2: "#FFEBC2", g3: "#F8C2D6",
+        aurora1: "rgba(255, 130, 155, 0.46)", aurora2: "rgba(255, 205, 150, 0.42)", aurora3: "rgba(255, 180, 200, 0.46)",
+        orb1: "rgba(255, 150, 175, 0.42)", orb2: "rgba(255, 214, 165, 0.38)", dotRgb: "225, 110, 150",
+        flakes: ["💗", "🌸", "🍫", "✨"], dusts: ["♡", "✦", "✧"],
+        colors: ["#FF8FAB", "#D4AF37", "#FFB3C6"], shootingStars: false
       },
       {
-        month: 3,
-        id: "m_3",
-        category: "month",
-        dateLabel: "3月（春）",
-        icon: "🌸",
-        statusEmoji: "🌸",
-        name: "3月・春爛漫の桜ふぶき",
-        desc: "やわらかな桜の花びらがひらひら舞い踊る春いっぱいの3月の背景だよ🌸✨",
-        base: "#FFF1F6",
-        g1: "#FFD1E3",
-        g2: "#FFEEB8",
-        g3: "#FFBDD0",
-        aurora1: "rgba(255, 165, 198, 0.54)",
-        aurora2: "rgba(255, 215, 228, 0.55)",
-        aurora3: "rgba(246, 205, 90, 0.42)",
-        orb1: "rgba(255, 175, 204, 0.46)",
-        orb2: "rgba(255, 215, 140, 0.38)",
-        dotRgb: "235, 130, 170",
-        flakes: ["🌸", "🌸", "🌷", "✨"],
-        dusts: ["🌸", "✦", "✧"],
-        colors: ["#FF8FAB", "#FFB3C6", "#D4AF37"],
-        shootingStars: false
+        month: 3, id: "m_3", category: "month", dateLabel: "3月（春）", icon: "🌸", statusEmoji: "🌸",
+        name: "3月・春爛漫の桜ふぶき", desc: "やわらかな桜の花びらがひらひら舞い踊る春いっぱいの3月の背景だよ🌸✨",
+        base: "#FFF1F6", g1: "#FFD1E3", g2: "#FFEEB8", g3: "#FFBDD0",
+        aurora1: "rgba(255, 165, 198, 0.54)", aurora2: "rgba(255, 215, 228, 0.55)", aurora3: "rgba(246, 205, 90, 0.42)",
+        orb1: "rgba(255, 175, 204, 0.46)", orb2: "rgba(255, 215, 140, 0.38)", dotRgb: "235, 130, 170",
+        flakes: ["🌸", "🌸", "🌷", "✨"], dusts: ["🌸", "✦", "✧"],
+        colors: ["#FF8FAB", "#FFB3C6", "#D4AF37"], shootingStars: false
       },
       {
-        month: 4,
-        id: "m_4",
-        category: "month",
-        dateLabel: "4月（春）",
-        icon: "🌷",
-        statusEmoji: "🌷",
-        name: "4月・春のお花畑とちょうちょ",
-        desc: "チューリップとパステルのお花畑にちょうちょが舞う4月の背景だよ🌷🦋",
-        base: "#FFF4EE",
-        g1: "#FFDEC7",
-        g2: "#D8F3E0",
-        g3: "#FFD6E3",
-        aurora1: "rgba(255, 170, 165, 0.48)",
-        aurora2: "rgba(165, 224, 185, 0.48)",
-        aurora3: "rgba(255, 215, 90, 0.42)",
-        orb1: "rgba(255, 183, 178, 0.42)",
-        orb2: "rgba(183, 228, 199, 0.42)",
-        dotRgb: "212, 175, 55",
-        flakes: ["🌷", "🦋", "🌼", "🌸"],
-        dusts: ["✦", "✧", "🌸"],
-        colors: ["#FF8FAB", "#74C69D", "#FFB703"],
-        shootingStars: false
+        month: 4, id: "m_4", category: "month", dateLabel: "4月（春）", icon: "🌷", statusEmoji: "🌷",
+        name: "4月・春のお花畑とちょうちょ", desc: "チューリップとパステルのお花畑にちょうちょが舞う4月の背景だよ🌷🦋",
+        base: "#FFF4EE", g1: "#FFDEC7", g2: "#D8F3E0", g3: "#FFD6E3",
+        aurora1: "rgba(255, 170, 165, 0.48)", aurora2: "rgba(165, 224, 185, 0.48)", aurora3: "rgba(255, 215, 90, 0.42)",
+        orb1: "rgba(255, 183, 178, 0.42)", orb2: "rgba(183, 228, 199, 0.42)", dotRgb: "212, 175, 55",
+        flakes: ["🌷", "🦋", "🌼", "🌸"], dusts: ["✦", "✧", "🌸"],
+        colors: ["#FF8FAB", "#74C69D", "#FFB703"], shootingStars: false
       },
       {
-        month: 5,
-        id: "m_5",
-        category: "month",
-        dateLabel: "5月（初夏）",
-        icon: "🍀",
-        statusEmoji: "🍀",
-        name: "5月・さわやか新緑とクローバー",
-        desc: "きらめく木漏れ日と四つ葉のクローバーがさわやかな5月の背景だよ🌿🍀",
-        base: "#EEFAF3",
-        g1: "#C9F0DA",
-        g2: "#FFF0BA",
-        g3: "#D4F0EE",
-        aurora1: "rgba(95, 190, 145, 0.48)",
-        aurora2: "rgba(255, 215, 90, 0.44)",
-        aurora3: "rgba(120, 214, 239, 0.38)",
-        orb1: "rgba(116, 198, 157, 0.44)",
-        orb2: "rgba(255, 223, 107, 0.38)",
-        dotRgb: "82, 183, 136",
-        flakes: ["🌿", "🍀", "🌼", "✨"],
-        dusts: ["✦", "✧", "✨"],
-        colors: ["#52B788", "#95D5B2", "#D4AF37"],
-        shootingStars: false
+        month: 5, id: "m_5", category: "month", dateLabel: "5月（初夏）", icon: "🍀", statusEmoji: "🍀",
+        name: "5月・さわやか新緑とクローバー", desc: "きらめく木漏れ日と四つ葉のクローバーがさわやかな5月の背景だよ🌿🍀",
+        base: "#EEFAF3", g1: "#C9F0DA", g2: "#FFF0BA", g3: "#D4F0EE",
+        aurora1: "rgba(95, 190, 145, 0.48)", aurora2: "rgba(255, 215, 90, 0.44)", aurora3: "rgba(120, 214, 239, 0.38)",
+        orb1: "rgba(116, 198, 157, 0.44)", orb2: "rgba(255, 223, 107, 0.38)", dotRgb: "82, 183, 136",
+        flakes: ["🌿", "🍀", "🌼", "✨"], dusts: ["✦", "✧", "✨"],
+        colors: ["#52B788", "#95D5B2", "#D4AF37"], shootingStars: false
       },
       {
-        month: 6,
-        id: "m_6",
-        category: "month",
-        dateLabel: "6月（初夏）",
-        icon: "☔",
-        statusEmoji: "☔",
-        name: "6月・あじさいと虹色のしずく",
-        desc: "パステルパープルの紫陽花とキラキラの雨粒・虹が輝く6月の背景だよ☔🌈",
-        base: "#F0F4FF",
-        g1: "#D4E0FF",
-        g2: "#E6D4FF",
-        g3: "#D0F0F7",
-        aurora1: "rgba(145, 200, 255, 0.50)",
-        aurora2: "rgba(195, 165, 215, 0.50)",
-        aurora3: "rgba(120, 214, 239, 0.42)",
-        orb1: "rgba(162, 210, 255, 0.44)",
-        orb2: "rgba(205, 180, 219, 0.44)",
-        dotRgb: "130, 150, 220",
-        flakes: ["💧", "💠", "🌈", "✨"],
-        dusts: ["✦", "💧", "✧"],
-        colors: ["#9D4EDD", "#48CAE4", "#A2D2FF"],
-        shootingStars: false
+        month: 6, id: "m_6", category: "month", dateLabel: "6月（初夏）", icon: "☔", statusEmoji: "☔",
+        name: "6月・あじさいと虹色のしずく", desc: "パステルパープルの紫陽花とキラキラの雨粒・虹が輝く6月の背景だよ☔🌈",
+        base: "#F0F4FF", g1: "#D4E0FF", g2: "#E6D4FF", g3: "#D0F0F7",
+        aurora1: "rgba(145, 200, 255, 0.50)", aurora2: "rgba(195, 165, 215, 0.50)", aurora3: "rgba(120, 214, 239, 0.42)",
+        orb1: "rgba(162, 210, 255, 0.44)", orb2: "rgba(205, 180, 219, 0.44)", dotRgb: "130, 150, 220",
+        flakes: ["💧", "💠", "🌈", "✨"], dusts: ["✦", "💧", "✧"],
+        colors: ["#9D4EDD", "#48CAE4", "#A2D2FF"], shootingStars: false
       },
       {
-        month: 7,
-        id: "m_7",
-        category: "month",
-        dateLabel: "7月（夏）",
-        icon: "🎋",
-        statusEmoji: "🎋",
-        name: "7月・天の川とサマーアクア",
-        desc: "澄んだ夏の夜空の星屑とアクアブルーが涼しげな7月の背景だよ🎋💫",
-        base: "#EBF7FF",
-        g1: "#C7EAFF",
-        g2: "#FFEEBA",
-        g3: "#DBD4FF",
-        aurora1: "rgba(55, 195, 225, 0.48)",
-        aurora2: "rgba(175, 165, 255, 0.44)",
-        aurora3: "rgba(255, 215, 90, 0.44)",
-        orb1: "rgba(72, 202, 228, 0.42)",
-        orb2: "rgba(189, 178, 255, 0.42)",
-        dotRgb: "72, 202, 228",
-        flakes: ["⭐", "💫", "🩵", "✨"],
-        dusts: ["✦", "★", "✧"],
-        colors: ["#00B4D8", "#90E0EF", "#D4AF37"],
-        shootingStars: true
+        month: 7, id: "m_7", category: "month", dateLabel: "7月（夏）", icon: "🎋", statusEmoji: "🎋",
+        name: "7月・天の川とサマーアクア", desc: "澄んだ夏の夜空の星屑とアクアブルーが涼しげな7月の背景だよ🎋💫",
+        base: "#EBF7FF", g1: "#C7EAFF", g2: "#FFEEBA", g3: "#DBD4FF",
+        aurora1: "rgba(55, 195, 225, 0.48)", aurora2: "rgba(175, 165, 255, 0.44)", aurora3: "rgba(255, 215, 90, 0.44)",
+        orb1: "rgba(72, 202, 228, 0.42)", orb2: "rgba(189, 178, 255, 0.42)", dotRgb: "72, 202, 228",
+        flakes: ["⭐", "💫", "🩵", "✨"], dusts: ["✦", "★", "✧"],
+        colors: ["#00B4D8", "#90E0EF", "#D4AF37"], shootingStars: true
       },
       {
-        month: 8,
-        id: "m_8",
-        category: "month",
-        dateLabel: "8月（真夏）",
-        icon: "🎆",
-        statusEmoji: "🎆",
-        name: "8月・真夏の夜空と打ち上げ花火",
-        desc: "華やかな打ち上げ花火とひまわりゴールドがきらめく8月の背景だよ🎆🌻",
-        base: "#FFF4EC",
-        g1: "#FFDDBB",
-        g2: "#DCD9FF",
-        g3: "#FFE9A8",
-        aurora1: "rgba(255, 175, 0, 0.50)",
-        aurora2: "rgba(247, 37, 133, 0.36)",
-        aurora3: "rgba(114, 9, 183, 0.34)",
-        orb1: "rgba(255, 183, 3, 0.42)",
-        orb2: "rgba(247, 37, 133, 0.34)",
-        dotRgb: "230, 160, 40",
-        flakes: ["🎆", "🌻", "✨", "🌟"],
-        dusts: ["✦", "✨", "🌟"],
-        colors: ["#FFB703", "#F72585", "#4CC9F0", "#D4AF37"],
-        shootingStars: true
+        month: 8, id: "m_8", category: "month", dateLabel: "8月（真夏）", icon: "🎆", statusEmoji: "🎆",
+        name: "8月・真夏の夜空と打ち上げ花火", desc: "華やかな打ち上げ花火とひまわりゴールドがきらめく8月の背景だよ🎆🌻",
+        base: "#FFF4EC", g1: "#FFDDBB", g2: "#DCD9FF", g3: "#FFE9A8",
+        aurora1: "rgba(255, 175, 0, 0.50)", aurora2: "rgba(247, 37, 133, 0.36)", aurora3: "rgba(114, 9, 183, 0.34)",
+        orb1: "rgba(255, 183, 3, 0.42)", orb2: "rgba(247, 37, 133, 0.34)", dotRgb: "230, 160, 40",
+        flakes: ["🎆", "🌻", "✨", "🌟"], dusts: ["✦", "✨", "🌟"],
+        colors: ["#FFB703", "#F72585", "#4CC9F0", "#D4AF37"], shootingStars: true
       },
       {
-        month: 9,
-        id: "m_9",
-        category: "month",
-        dateLabel: "9月（初秋）",
-        icon: "🌕",
-        statusEmoji: "🌕",
-        name: "9月・お月見ナイトとコスモス",
-        desc: "やさしい満月の光と秋桜（コスモス）が揺れる9月の背景だよ🌕🐇",
-        base: "#F5F0FF",
-        g1: "#E6D4FF",
-        g2: "#FFEBB3",
-        g3: "#FFD6E8",
-        aurora1: "rgba(255, 215, 90, 0.54)",
-        aurora2: "rgba(195, 165, 215, 0.48)",
-        aurora3: "rgba(255, 165, 198, 0.42)",
-        orb1: "rgba(255, 209, 102, 0.44)",
-        orb2: "rgba(205, 180, 219, 0.42)",
-        dotRgb: "212, 175, 55",
-        flakes: ["🌕", "🌸", "🐇", "✨"],
-        dusts: ["✦", "✧", "✨"],
-        colors: ["#FFD166", "#CDB4DB", "#FF8FAB"],
-        shootingStars: true
+        month: 9, id: "m_9", category: "month", dateLabel: "9月（初秋）", icon: "🌕", statusEmoji: "🌕",
+        name: "9月・お月見ナイトとコスモス", desc: "やさしい満月の光と秋桜（コスモス）が揺れる9月の背景だよ🌕🐇",
+        base: "#F5F0FF", g1: "#E6D4FF", g2: "#FFEBB3", g3: "#FFD6E8",
+        aurora1: "rgba(255, 215, 90, 0.54)", aurora2: "rgba(195, 165, 215, 0.48)", aurora3: "rgba(255, 165, 198, 0.42)",
+        orb1: "rgba(255, 209, 102, 0.44)", orb2: "rgba(205, 180, 219, 0.42)", dotRgb: "212, 175, 55",
+        flakes: ["🌕", "🌸", "🐇", "✨"], dusts: ["✦", "✧", "✨"],
+        colors: ["#FFD166", "#CDB4DB", "#FF8FAB"], shootingStars: true
       },
       {
-        month: 10,
-        id: "m_10",
-        category: "month",
-        dateLabel: "10月（秋）",
-        icon: "🍁",
-        statusEmoji: "🍁",
-        name: "10月・秋の紅葉と金木犀",
-        desc: "甘く香る金木犀と色鮮やかなもみじが舞う10月の背景だよ🍁🧡",
-        base: "#FFF3EA",
-        g1: "#FFD9BA",
-        g2: "#FFE9B0",
-        g3: "#FFC9B5",
-        aurora1: "rgba(244, 150, 80, 0.50)",
-        aurora2: "rgba(231, 100, 70, 0.38)",
-        aurora3: "rgba(255, 200, 90, 0.48)",
-        orb1: "rgba(244, 162, 97, 0.44)",
-        orb2: "rgba(255, 209, 102, 0.40)",
-        dotRgb: "220, 130, 50",
-        flakes: ["🍁", "🍂", "🌼", "✨"],
-        dusts: ["✦", "✧", "🍂"],
-        colors: ["#F4A261", "#E76F51", "#D4AF37"],
-        shootingStars: false
+        month: 10, id: "m_10", category: "month", dateLabel: "10月（秋）", icon: "🍁", statusEmoji: "🍁",
+        name: "10月・秋の紅葉と金木犀", desc: "甘く香る金木犀と色鮮やかなもみじが舞う10月の背景だよ🍁🧡",
+        base: "#FFF3EA", g1: "#FFD9BA", g2: "#FFE9B0", g3: "#FFC9B5",
+        aurora1: "rgba(244, 150, 80, 0.50)", aurora2: "rgba(231, 100, 70, 0.38)", aurora3: "rgba(255, 200, 90, 0.48)",
+        orb1: "rgba(244, 162, 97, 0.44)", orb2: "rgba(255, 209, 102, 0.40)", dotRgb: "220, 130, 50",
+        flakes: ["🍁", "🍂", "🌼", "✨"], dusts: ["✦", "✧", "🍂"],
+        colors: ["#F4A261", "#E76F51", "#D4AF37"], shootingStars: false
       },
       {
-        month: 11,
-        id: "m_11",
-        category: "month",
-        dateLabel: "11月（晩秋）",
-        icon: "🌰",
-        statusEmoji: "🌰",
-        name: "11月・晩秋の琥珀とアンティークローズ",
-        desc: "落ち着いたアンティークローズと琥珀ゴールドが大人可愛い11月の背景だよ🌰🌹",
-        base: "#FAF0ED",
-        g1: "#F2D4CA",
-        g2: "#FFEBBD",
-        g3: "#EFCAD0",
-        aurora1: "rgba(212, 175, 55, 0.48)",
-        aurora2: "rgba(205, 130, 128, 0.42)",
-        aurora3: "rgba(255, 215, 170, 0.48)",
-        orb1: "rgba(212, 175, 55, 0.42)",
-        orb2: "rgba(229, 152, 155, 0.40)",
-        dotRgb: "197, 145, 44",
-        flakes: ["🍂", "🌰", "✨", "💛"],
-        dusts: ["✦", "✧", "✨"],
-        colors: ["#C5912C", "#E5989B", "#FFB703"],
-        shootingStars: false
+        month: 11, id: "m_11", category: "month", dateLabel: "11月（晩秋）", icon: "🌰", statusEmoji: "🌰",
+        name: "11月・晩秋の琥珀とアンティークローズ", desc: "落ち着いたアンティークローズと琥珀ゴールドが大人可愛い11月の背景だよ🌰🌹",
+        base: "#FAF0ED", g1: "#F2D4CA", g2: "#FFEBBD", g3: "#EFCAD0",
+        aurora1: "rgba(212, 175, 55, 0.48)", aurora2: "rgba(205, 130, 128, 0.42)", aurora3: "rgba(255, 215, 170, 0.48)",
+        orb1: "rgba(212, 175, 55, 0.42)", orb2: "rgba(229, 152, 155, 0.40)", dotRgb: "197, 145, 44",
+        flakes: ["🍂", "🌰", "✨", "💛"], dusts: ["✦", "✧", "✨"],
+        colors: ["#C5912C", "#E5989B", "#FFB703"], shootingStars: false
       },
       {
-        month: 12,
-        id: "m_12",
-        category: "month",
-        dateLabel: "12月（冬）",
-        icon: "⛄",
-        statusEmoji: "⛄",
-        name: "12月・冬の粉雪とイルミネーション",
-        desc: "ふわふわの雪の結晶とシャンパンゴールドのイルミネーションが輝く12月の背景だよ⛄✨",
-        base: "#F0F6FF",
-        g1: "#D1E4FF",
-        g2: "#FFECB8",
-        g3: "#FFD9E6",
-        aurora1: "rgba(255, 215, 90, 0.54)",
-        aurora2: "rgba(145, 200, 255, 0.50)",
-        aurora3: "rgba(255, 180, 200, 0.42)",
-        orb1: "rgba(162, 210, 255, 0.46)",
-        orb2: "rgba(255, 223, 107, 0.42)",
-        dotRgb: "212, 175, 55",
-        flakes: ["❄️", "⛄", "✨", "🔔"],
-        dusts: ["❄️", "✦", "✨"],
-        colors: ["#90E0EF", "#D4AF37", "#FF8FAB"],
-        shootingStars: true
+        month: 12, id: "m_12", category: "month", dateLabel: "12月（冬）", icon: "⛄", statusEmoji: "⛄",
+        name: "12月・冬の粉雪とイルミネーション", desc: "ふわふわの雪の結晶とシャンパンゴールドのイルミネーションが輝く12月の背景だよ⛄✨",
+        base: "#F0F6FF", g1: "#D1E4FF", g2: "#FFECB8", g3: "#FFD9E6",
+        aurora1: "rgba(255, 215, 90, 0.54)", aurora2: "rgba(145, 200, 255, 0.50)", aurora3: "rgba(255, 180, 200, 0.42)",
+        orb1: "rgba(162, 210, 255, 0.46)", orb2: "rgba(255, 223, 107, 0.42)", dotRgb: "212, 175, 55",
+        flakes: ["❄️", "⛄", "✨", "🔔"], dusts: ["❄️", "✦", "✨"],
+        colors: ["#90E0EF", "#D4AF37", "#FF8FAB"], shootingStars: true
       }
     ];
 
@@ -1680,9 +1339,6 @@
       }
     }
 
-    // ==========================================
-    // 2. 1,500パターンの優しい労い・癒やし言葉エンジン（季節連動付き）
-    // ==========================================
     const GENTLE_OPENERS_GENERAL = [
       "今日も一日、本当におつかれさま♡",
       "いつも見えないところまで気配りしてて、本当にえらいね。",
@@ -1798,9 +1454,6 @@
       };
     }
 
-    // ==========================================
-    // 3. 1レベルごとにゲットできる「全100種の小さな装飾品」カタログ
-    // ==========================================
     const ACCESSORY_SLOTS = [
       { slot: "earL", label: "左耳飾り" },
       { slot: "earR", label: "右耳飾り" },
@@ -1828,16 +1481,8 @@
     ];
 
     const ACCESSORY_SHAPES = [
-      "ぷっくりハート",
-      "お花ブローチ",
-      "きらきら星屑",
-      "リボンチャーム",
-      "ティアドロップ宝石",
-      "ティアラ飾り",
-      "ティーパーティ小物",
-      "フェアリーチャーム",
-      "プリンセス紋章",
-      "ゴッデス神聖飾り"
+      "ぷっくりハート", "お花ブローチ", "きらきら星屑", "リボンチャーム", "ティアドロップ宝石",
+      "ティアラ飾り", "ティーパーティ小物", "フェアリーチャーム", "プリンセス紋章", "ゴッデス神聖飾り"
     ];
 
     const SMALL_ACCESSORIES = Array.from({ length: 100 }, (_, idx) => {
@@ -1847,16 +1492,10 @@
       const col = ACCESSORY_COLORS[(tier + (idx % 3)) % ACCESSORY_COLORS.length];
       const shape = ACCESSORY_SHAPES[tier];
       return {
-        id: `acc_${lv}`,
-        lv,
-        slot: slotInfo.slot,
-        slotLabel: slotInfo.label,
+        id: `acc_${lv}`, lv, slot: slotInfo.slot, slotLabel: slotInfo.label,
         name: `${col.theme}の${shape}（${slotInfo.label}）`,
         shortName: `${col.icon} ${col.theme}${shape}`,
-        c1: col.c1,
-        c2: col.c2,
-        tier,
-        icon: col.icon
+        c1: col.c1, c2: col.c2, tier, icon: col.icon
       };
     });
 
@@ -1864,131 +1503,18 @@
       return SMALL_ACCESSORIES.find(a => a.id === id) || null;
     }
 
-    // ==========================================
-    // 4. 歴代ディズニープリンセス風衣装コレクション（Lv.0〜Lv.100）
-    // ==========================================
     const PRINCESS_OUTFITS = [
-      {
-        id: "baby",
-        unlockLv: 0,
-        era: "初期コーデ",
-        name: "ふわふわベビー＆ハートリボン",
-        desc: "マイメロ風たれ耳フード×シェリーメイ風ふわふわぬいぐるみ♡ 1個ごとに装飾品、10個ごとにプリンセス衣装が解放されるよ！",
-        hood: "#FFB3C6",
-        plush: "#E5B89B",
-        ribbon: "#FF75A6",
-        earStyle: "bunny"
-      },
-      {
-        id: "snowwhite",
-        unlockLv: 10,
-        era: "1937年モチーフ",
-        name: "白雪姫風・アップルパフドレス",
-        desc: "紺色のベルベット身頃とパフスリーブ、鮮やかなイエロースカート＆真っ赤なりんご・おリボンコーデ♡",
-        hood: "#FAD2E1",
-        plush: "#DDA886",
-        ribbon: "#D90429",
-        earStyle: "bear"
-      },
-      {
-        id: "cinderella",
-        unlockLv: 20,
-        era: "1950年モチーフ",
-        name: "シンデレラ風・ガラスの舞踏会ドレス",
-        desc: "きらめくアイスブルーのふんわりシフォン舞踏会ドレスに黒チョーカー＆ガラスの靴モチーフ♡",
-        hood: "#FFC2D1",
-        plush: "#E6B89C",
-        ribbon: "#4CC9F0",
-        earStyle: "bunny"
-      },
-      {
-        id: "aurora",
-        unlockLv: 30,
-        era: "1959年モチーフ",
-        name: "オーロラ姫風・ローズピンクドレス",
-        desc: "オフショルダーのローズピンクドレスに黄金のプリンセスティアラと真紅の薔薇を添えたお姫様コーデ♡",
-        hood: "#FF9EBB",
-        plush: "#D9A07B",
-        ribbon: "#E84379",
-        earStyle: "bear"
-      },
-      {
-        id: "ariel",
-        unlockLv: 40,
-        era: "1989年モチーフ",
-        name: "アリエル風・マーメイド＆エメラルドドレス",
-        desc: "貝殻モチーフのビスチェと海色に輝くエメラルドマーメイドドレス、真珠の飾り付き♡",
-        hood: "#F4ACB7",
-        plush: "#E5B89B",
-        ribbon: "#2EC4B6",
-        earStyle: "bunny"
-      },
-      {
-        id: "belle",
-        unlockLv: 50,
-        era: "1991年モチーフ",
-        name: "ベル風・黄金の薔薇ボールガウン",
-        desc: "幾重にも重なるメタリックゴールドのドレープボールガウンと魔法の赤い薔薇が輝く舞踏会衣装♡",
-        hood: "#FFCAD4",
-        plush: "#CFA07E",
-        ribbon: "#D49B2A",
-        earStyle: "bear"
-      },
-      {
-        id: "jasmine",
-        unlockLv: 60,
-        era: "1992年モチーフ",
-        name: "ジャスミン風・アラビアンターコイズドレス",
-        desc: "エメラルドターコイズと黄金の宝石装飾がエキゾチックに輝くアラビアンプリンセス＆魔法のランプ♡",
-        hood: "#FFB3C6",
-        plush: "#E5B89B",
-        ribbon: "#00B4D8",
-        earStyle: "bunny"
-      },
-      {
-        id: "tiana",
-        unlockLv: 70,
-        era: "2009年モチーフ",
-        name: "ティアナ風・睡蓮のグリーンプリンセスドレス",
-        desc: "みずみずしい睡蓮（スイレン）の花びらが重なるパステルグリーンドレスと葉っぱのティアラ♡",
-        hood: "#FAD2E1",
-        plush: "#D49B78",
-        ribbon: "#52B788",
-        earStyle: "bear"
-      },
-      {
-        id: "rapunzel",
-        unlockLv: 80,
-        era: "2010年モチーフ",
-        name: "ラプンツェル風・編み込みフラワードレス",
-        desc: "お花がいっぱい咲いた編み込み飾り＆ラベンダーレースドレス、夜空に浮かぶ光のランタン付き♡",
-        hood: "#E2CFEA",
-        plush: "#E5B89B",
-        ribbon: "#9D4EDD",
-        earStyle: "bunny"
-      },
-      {
-        id: "frozen",
-        unlockLv: 90,
-        era: "2013年モチーフ",
-        name: "アナ＆エルサ風・氷の結晶＆ノルディックドレス",
-        desc: "雪の結晶がきらめくオーロラマントと霜ブルー×マゼンタの気品あふれるノルディック王女ドレス♡",
-        hood: "#FFE5EC",
-        plush: "#D9A07B",
-        ribbon: "#48CAE4",
-        earStyle: "bear"
-      },
-      {
-        id: "goddess",
-        unlockLv: 100,
-        era: "Lv.100 グランドフィナーレ",
-        name: "エターナル・ラブ・ゴッデス（愛の女神ドレス）",
-        desc: "純白×鏡面ゴールドの羽衣と6枚の輝く天使翼、まばゆい黄金の後光をまとった永遠の愛の女神様♡",
-        hood: "#FFF0F5",
-        plush: "#E5B89B",
-        ribbon: "#C9184A",
-        earStyle: "bunny"
-      }
+      { id: "baby", unlockLv: 0, era: "初期コーデ", name: "ふわふわベビー＆ハートリボン", desc: "マイメロ風たれ耳フード×シェリーメイ風ふわふわぬいぐるみ♡ 1個ごとに装飾品、10個ごとにプリンセス衣装が解放されるよ！", hood: "#FFB3C6", plush: "#E5B89B", ribbon: "#FF75A6", earStyle: "bunny" },
+      { id: "snowwhite", unlockLv: 10, era: "1937年モチーフ", name: "白雪姫風・アップルパフドレス", desc: "紺色のベルベット身頃とパフスリーブ、鮮やかなイエロースカート＆真っ赤なりんご・おリボンコーデ♡", hood: "#FAD2E1", plush: "#DDA886", ribbon: "#D90429", earStyle: "bear" },
+      { id: "cinderella", unlockLv: 20, era: "1950年モチーフ", name: "シンデレラ風・ガラスの舞踏会ドレス", desc: "きらめくアイスブルーのふんわりシフォン舞踏会ドレスに黒チョーカー＆ガラスの靴モチーフ♡", hood: "#FFC2D1", plush: "#E6B89C", ribbon: "#4CC9F0", earStyle: "bunny" },
+      { id: "aurora", unlockLv: 30, era: "1959年モチーフ", name: "オーロラ姫風・ローズピンクドレス", desc: "オフショルダーのローズピンクドレスに黄金のプリンセスティアラと真紅の薔薇を添えたお姫様コーデ♡", hood: "#FF9EBB", plush: "#D9A07B", ribbon: "#E84379", earStyle: "bear" },
+      { id: "ariel", unlockLv: 40, era: "1989年モチーフ", name: "アリエル風・マーメイド＆エメラルドドレス", desc: "貝殻モチーフのビスチェと海色に輝くエメラルドマーメイドドレス、真珠の飾り付き♡", hood: "#F4ACB7", plush: "#E5B89B", ribbon: "#2EC4B6", earStyle: "bunny" },
+      { id: "belle", unlockLv: 50, era: "1991年モチーフ", name: "ベル風・黄金の薔薇ボールガウン", desc: "幾重にも重なるメタリックゴールドのドレープボールガウンと魔法の赤い薔薇が輝く舞踏会衣装♡", hood: "#FFCAD4", plush: "#CFA07E", ribbon: "#D49B2A", earStyle: "bear" },
+      { id: "jasmine", unlockLv: 60, era: "1992年モチーフ", name: "ジャスミン風・アラビアンターコイズドレス", desc: "エメラルドターコイズと黄金の宝石装飾がエキゾチックに輝くアラビアンプリンセス＆魔法のランプ♡", hood: "#FFB3C6", plush: "#E5B89B", ribbon: "#00B4D8", earStyle: "bunny" },
+      { id: "tiana", unlockLv: 70, era: "2009年モチーフ", name: "ティアナ風・睡蓮のグリーンプリンセスドレス", desc: "みずみずしい睡蓮（スイレン）の花びらが重なるパステルグリーンドレスと葉っぱのティアラ♡", hood: "#FAD2E1", plush: "#D49B78", ribbon: "#52B788", earStyle: "bear" },
+      { id: "rapunzel", unlockLv: 80, era: "2010年モチーフ", name: "ラプンツェル風・編み込みフラワードレス", desc: "お花がいっぱい咲いた編み込み飾り＆ラベンダーレースドレス、夜空に浮かぶ光のランタン付き♡", hood: "#E2CFEA", plush: "#E5B89B", ribbon: "#9D4EDD", earStyle: "bunny" },
+      { id: "frozen", unlockLv: 90, era: "2013年モチーフ", name: "アナ＆エルサ風・氷の結晶＆ノルディックドレス", desc: "雪の結晶がきらめくオーロラマントと霜ブルー×マゼンタの気品あふれるノルディック王女ドレス♡", hood: "#FFE5EC", plush: "#D9A07B", ribbon: "#48CAE4", earStyle: "bear" },
+      { id: "goddess", unlockLv: 100, era: "Lv.100 グランドフィナーレ", name: "エターナル・ラブ・ゴッデス（愛の女神ドレス）", desc: "純白×鏡面ゴールドの羽衣と6枚の輝く天使翼、まばゆい黄金の後光をまとった永遠の愛の女神様♡", hood: "#FFF0F5", plush: "#E5B89B", ribbon: "#C9184A", earStyle: "bunny" }
     ];
 
     function getOutfitById(id) {
@@ -2019,60 +1545,34 @@
 
         switch (acc.slot) {
           case "earL":
-            frontLayer += `<g transform="translate(${47 - offset}, 65)">
-              <circle cx="0" cy="0" r="3.4" fill="${acc.c1}" stroke="url(#gold_${uid})" stroke-width="1.2"/>
-              <circle cx="0" cy="4.2" r="2.2" fill="${acc.c2}" stroke="url(#gold_${uid})" stroke-width="0.9"/>
-            </g>`;
+            frontLayer += `<g transform="translate(${47 - offset}, 65)"><circle cx="0" cy="0" r="3.4" fill="${acc.c1}" stroke="url(#gold_${uid})" stroke-width="1.2"/><circle cx="0" cy="4.2" r="2.2" fill="${acc.c2}" stroke="url(#gold_${uid})" stroke-width="0.9"/></g>`;
             break;
           case "earR":
-            frontLayer += `<g transform="translate(${113 + offset}, 65)">
-              <circle cx="0" cy="0" r="3.4" fill="${acc.c1}" stroke="url(#gold_${uid})" stroke-width="1.2"/>
-              <circle cx="0" cy="4.2" r="2.2" fill="${acc.c2}" stroke="url(#gold_${uid})" stroke-width="0.9"/>
-            </g>`;
+            frontLayer += `<g transform="translate(${113 + offset}, 65)"><circle cx="0" cy="0" r="3.4" fill="${acc.c1}" stroke="url(#gold_${uid})" stroke-width="1.2"/><circle cx="0" cy="4.2" r="2.2" fill="${acc.c2}" stroke="url(#gold_${uid})" stroke-width="0.9"/></g>`;
             break;
           case "neck":
-            frontLayer += `<path d="M62 90 Q80 102 98 90" fill="none" stroke="${acc.c1}" stroke-width="2.4" stroke-dasharray="3 2"/>
-              <circle cx="80" cy="96" r="3.5" fill="${acc.c2}" stroke="url(#gold_${uid})" stroke-width="1.2"/>`;
+            frontLayer += `<path d="M62 90 Q80 102 98 90" fill="none" stroke="${acc.c1}" stroke-width="2.4" stroke-dasharray="3 2"/><circle cx="80" cy="96" r="3.5" fill="${acc.c2}" stroke="url(#gold_${uid})" stroke-width="1.2"/>`;
             break;
           case "cheeks":
-            frontLayer += `<circle cx="56" cy="68" r="2.6" fill="${acc.c1}" stroke="#FFFFFF" stroke-width="0.8"/>
-              <circle cx="104" cy="68" r="2.6" fill="${acc.c1}" stroke="#FFFFFF" stroke-width="0.8"/>`;
+            frontLayer += `<circle cx="56" cy="68" r="2.6" fill="${acc.c1}" stroke="#FFFFFF" stroke-width="0.8"/><circle cx="104" cy="68" r="2.6" fill="${acc.c1}" stroke="#FFFFFF" stroke-width="0.8"/>`;
             break;
           case "handL":
-            frontLayer += `<g transform="translate(${35 - offset}, 96)">
-              <line x1="0" y1="8" x2="0" y2="-8" stroke="url(#gold_${uid})" stroke-width="2.2" stroke-linecap="round"/>
-              <circle cx="0" cy="-10" r="5.5" fill="${acc.c1}" stroke="url(#gold_${uid})" stroke-width="1.3"/>
-              <circle cx="0" cy="-10" r="2.2" fill="${acc.c2}"/>
-            </g>`;
+            frontLayer += `<g transform="translate(${35 - offset}, 96)"><line x1="0" y1="8" x2="0" y2="-8" stroke="url(#gold_${uid})" stroke-width="2.2" stroke-linecap="round"/><circle cx="0" cy="-10" r="5.5" fill="${acc.c1}" stroke="url(#gold_${uid})" stroke-width="1.3"/><circle cx="0" cy="-10" r="2.2" fill="${acc.c2}"/></g>`;
             break;
           case "handR":
-            frontLayer += `<g transform="translate(${125 + offset}, 96)">
-              <circle cx="0" cy="0" r="6" fill="${acc.c2}" stroke="${acc.c1}" stroke-width="1.5"/>
-              <path d="M0 -3 L1 -1 L3 -1 L1.5 0.5 L2 2.5 L0 1.2 L-2 2.5 L-1.5 0.5 L-3 -1 L-1 -1 Z" fill="${acc.c1}"/>
-            </g>`;
+            frontLayer += `<g transform="translate(${125 + offset}, 96)"><circle cx="0" cy="0" r="6" fill="${acc.c2}" stroke="${acc.c1}" stroke-width="1.5"/><path d="M0 -3 L1 -1 L3 -1 L1.5 0.5 L2 2.5 L0 1.2 L-2 2.5 L-1.5 0.5 L-3 -1 L-1 -1 Z" fill="${acc.c1}"/></g>`;
             break;
           case "petL":
-            frontLayer += `<g transform="translate(21, ${50 + offset * 3})">
-              <circle cx="-3" cy="-6" r="2.6" fill="${acc.c1}"/><circle cx="3" cy="-6" r="2.6" fill="${acc.c1}"/>
-              <circle cx="0" cy="0" r="6.5" fill="${acc.c2}" stroke="url(#gold_${uid})" stroke-width="1.3"/>
-              <circle cx="-2" cy="-1" r="1" fill="#3E2A33"/><circle cx="2" cy="-1" r="1" fill="#3E2A33"/>
-            </g>`;
+            frontLayer += `<g transform="translate(21, ${50 + offset * 3})"><circle cx="-3" cy="-6" r="2.6" fill="${acc.c1}"/><circle cx="3" cy="-6" r="2.6" fill="${acc.c1}"/><circle cx="0" cy="0" r="6.5" fill="${acc.c2}" stroke="url(#gold_${uid})" stroke-width="1.3"/><circle cx="-2" cy="-1" r="1" fill="#3E2A33"/><circle cx="2" cy="-1" r="1" fill="#3E2A33"/></g>`;
             break;
           case "petR":
-            frontLayer += `<g transform="translate(139, ${50 + offset * 3})">
-              <circle cx="-4" cy="-5" r="2.6" fill="${acc.c1}"/><circle cx="4" cy="-5" r="2.6" fill="${acc.c1}"/>
-              <circle cx="0" cy="0" r="6.5" fill="${acc.c2}" stroke="url(#gold_${uid})" stroke-width="1.3"/>
-              <circle cx="-2" cy="-1" r="1" fill="#3E2A33"/><circle cx="2" cy="-1" r="1" fill="#3E2A33"/>
-            </g>`;
+            frontLayer += `<g transform="translate(139, ${50 + offset * 3})"><circle cx="-4" cy="-5" r="2.6" fill="${acc.c1}"/><circle cx="4" cy="-5" r="2.6" fill="${acc.c1}"/><circle cx="0" cy="0" r="6.5" fill="${acc.c2}" stroke="url(#gold_${uid})" stroke-width="1.3"/><circle cx="-2" cy="-1" r="1" fill="#3E2A33"/><circle cx="2" cy="-1" r="1" fill="#3E2A33"/></g>`;
             break;
           case "aura":
             backLayer += `<circle cx="80" cy="82" r="${64 + offset * 2}" fill="none" stroke="${acc.c1}" stroke-width="2" stroke-dasharray="5 3" opacity="0.9"/>`;
             break;
           case "wings":
-            backLayer += `<g fill="${acc.c2}" stroke="${acc.c1}" stroke-width="1.8" opacity="0.92">
-              <path d="M46 84 C12 52, 8 88, 36 98 Z"/>
-              <path d="M114 84 C148 52, 152 88, 124 98 Z"/>
-            </g>`;
+            backLayer += `<g fill="${acc.c2}" stroke="${acc.c1}" stroke-width="1.8" opacity="0.92"><path d="M46 84 C12 52, 8 88, 36 98 Z"/><path d="M114 84 C148 52, 152 88, 124 98 Z"/></g>`;
             break;
         }
       });
@@ -2102,99 +1602,36 @@
 
       let outfitBackSVG = "";
       if (outfit.id === "frozen") {
-        outfitBackSVG += `
-          <path d="M44 95 L22 132 Q80 144 138 132 L116 95 Z" fill="#CAF0F8" opacity="0.7" stroke="url(#gold_${uid})" stroke-width="1.5"/>
-          <text x="24" y="46" font-size="14" fill="#90E0EF">❄️</text>
-          <text x="122" y="46" font-size="14" fill="#90E0EF">❄️</text>
-        `;
+        outfitBackSVG += `<path d="M44 95 L22 132 Q80 144 138 132 L116 95 Z" fill="#CAF0F8" opacity="0.7" stroke="url(#gold_${uid})" stroke-width="1.5"/><text x="24" y="46" font-size="14" fill="#90E0EF">❄️</text><text x="122" y="46" font-size="14" fill="#90E0EF">❄️</text>`;
       } else if (outfit.id === "rapunzel") {
-        outfitBackSVG += `
-          <rect x="18" y="34" width="10" height="14" rx="2" fill="#FFD166" stroke="#E76F51" stroke-width="1"/>
-          <rect x="132" y="30" width="10" height="14" rx="2" fill="#FFD166" stroke="#E76F51" stroke-width="1"/>
-        `;
+        outfitBackSVG += `<rect x="18" y="34" width="10" height="14" rx="2" fill="#FFD166" stroke="#E76F51" stroke-width="1"/><rect x="132" y="30" width="10" height="14" rx="2" fill="#FFD166" stroke="#E76F51" stroke-width="1"/>`;
       } else if (outfit.id === "goddess") {
-        outfitBackSVG += `
-          <circle cx="80" cy="74" r="74" fill="none" stroke="url(#gold_${uid})" stroke-width="3.5"/>
-          <path d="M18 76 C6 42, 42 18, 80 18 C118 18, 154 42, 142 76 C152 104, 134 128, 114 120" fill="none" stroke="url(#gold_${uid})" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
-          <path d="M18 76 C8 104, 26 128, 46 120" fill="none" stroke="url(#gold_${uid})" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
-          <g fill="#FFFDF7" stroke="url(#gold_${uid})" stroke-width="2.2">
-            <path d="M48 84 C8 44, 2 84, 34 98 Z"/><path d="M112 84 C152 44, 158 84, 126 98 Z"/>
-            <path d="M46 98 C6 76, 8 112, 38 116 Z"/><path d="M114 98 C154 76, 152 112, 122 116 Z"/>
-            <path d="M50 112 C16 108, 22 134, 52 126 Z"/><path d="M110 112 C144 108, 138 134, 108 126 Z"/>
-          </g>
-        `;
+        outfitBackSVG += `<circle cx="80" cy="74" r="74" fill="none" stroke="url(#gold_${uid})" stroke-width="3.5"/><path d="M18 76 C6 42, 42 18, 80 18 C118 18, 154 42, 142 76 C152 104, 134 128, 114 120" fill="none" stroke="url(#gold_${uid})" stroke-width="5" stroke-linecap="round" opacity="0.85"/><path d="M18 76 C8 104, 26 128, 46 120" fill="none" stroke="url(#gold_${uid})" stroke-width="5" stroke-linecap="round" opacity="0.85"/><g fill="#FFFDF7" stroke="url(#gold_${uid})" stroke-width="2.2"><path d="M48 84 C8 44, 2 84, 34 98 Z"/><path d="M112 84 C152 44, 158 84, 126 98 Z"/><path d="M46 98 C6 76, 8 112, 38 116 Z"/><path d="M114 98 C154 76, 152 112, 122 116 Z"/><path d="M50 112 C16 108, 22 134, 52 126 Z"/><path d="M110 112 C144 108, 138 134, 108 126 Z"/></g>`;
       }
 
       let earsSVG = "";
       if (outfit.earStyle === "bunny") {
-        earsSVG = `
-          <g stroke="url(#gold_${uid})" stroke-width="2">
-            <ellipse cx="55" cy="24" rx="10" ry="22" transform="rotate(-10 55 24)" fill="${outfit.hood}"/>
-            <ellipse cx="55" cy="25" rx="5" ry="13" transform="rotate(-10 55 25)" fill="#FFF0F5" stroke="none"/>
-            <path d="M98 33 C107 12, 128 15, 124 37 C122 47, 111 50, 105 42 Z" fill="${outfit.hood}"/>
-            <path d="M103 33 C109 20, 120 22, 118 34 C116 40, 110 42, 106 37 Z" fill="#FFF0F5" stroke="none"/>
-          </g>
-          <g transform="translate(49, 39)">
-            <circle cx="0" cy="-4.5" r="4.2" fill="#FFF8D6" stroke="#C5912C" stroke-width="0.9"/>
-            <circle cx="4.5" cy="0" r="4.2" fill="#FFF8D6" stroke="#C5912C" stroke-width="0.9"/>
-            <circle cx="0" cy="4.5" r="4.2" fill="#FFF8D6" stroke="#C5912C" stroke-width="0.9"/>
-            <circle cx="-4.5" cy="0" r="4.2" fill="#FFF8D6" stroke="#C5912C" stroke-width="0.9"/>
-            <circle cx="0" cy="0" r="3.4" fill="url(#gold_${uid})"/>
-          </g>
-        `;
+        earsSVG = `<g stroke="url(#gold_${uid})" stroke-width="2"><ellipse cx="55" cy="24" rx="10" ry="22" transform="rotate(-10 55 24)" fill="${outfit.hood}"/><ellipse cx="55" cy="25" rx="5" ry="13" transform="rotate(-10 55 25)" fill="#FFF0F5" stroke="none"/><path d="M98 33 C107 12, 128 15, 124 37 C122 47, 111 50, 105 42 Z" fill="${outfit.hood}"/><path d="M103 33 C109 20, 120 22, 118 34 C116 40, 110 42, 106 37 Z" fill="#FFF0F5" stroke="none"/></g><g transform="translate(49, 39)"><circle cx="0" cy="-4.5" r="4.2" fill="#FFF8D6" stroke="#C5912C" stroke-width="0.9"/><circle cx="4.5" cy="0" r="4.2" fill="#FFF8D6" stroke="#C5912C" stroke-width="0.9"/><circle cx="0" cy="4.5" r="4.2" fill="#FFF8D6" stroke="#C5912C" stroke-width="0.9"/><circle cx="-4.5" cy="0" r="4.2" fill="#FFF8D6" stroke="#C5912C" stroke-width="0.9"/><circle cx="0" cy="0" r="3.4" fill="url(#gold_${uid})"/></g>`;
       } else {
-        earsSVG = `
-          <g stroke="url(#gold_${uid})" stroke-width="2">
-            <circle cx="46" cy="34" r="13.5" fill="url(#plush_${uid})"/>
-            <circle cx="46" cy="34" r="7" fill="#FFF3E6" stroke="none"/>
-            <circle cx="114" cy="34" r="13.5" fill="url(#plush_${uid})"/>
-            <circle cx="114" cy="34" r="7" fill="#FFF3E6" stroke="none"/>
-          </g>
-        `;
+        earsSVG = `<g stroke="url(#gold_${uid})" stroke-width="2"><circle cx="46" cy="34" r="13.5" fill="url(#plush_${uid})"/><circle cx="46" cy="34" r="7" fill="#FFF3E6" stroke="none"/><circle cx="114" cy="34" r="13.5" fill="url(#plush_${uid})"/><circle cx="114" cy="34" r="7" fill="#FFF3E6" stroke="none"/></g>`;
       }
 
       let headGearSVG = "";
       if (outfit.id === "baby") {
-        headGearSVG = `<g transform="translate(80, 31)">
-          <path d="M0 0 L-10 -6 Q-12 0 -8 6 Z" fill="#FF9EBB" stroke="url(#gold_${uid})" stroke-width="1.2"/>
-          <path d="M0 0 L10 -6 Q12 0 8 6 Z" fill="#FF9EBB" stroke="url(#gold_${uid})" stroke-width="1.2"/>
-          <circle cx="0" cy="0" r="3" fill="#FFF8D6"/>
-        </g>`;
+        headGearSVG = `<g transform="translate(80, 31)"><path d="M0 0 L-10 -6 Q-12 0 -8 6 Z" fill="#FF9EBB" stroke="url(#gold_${uid})" stroke-width="1.2"/><path d="M0 0 L10 -6 Q12 0 8 6 Z" fill="#FF9EBB" stroke="url(#gold_${uid})" stroke-width="1.2"/><circle cx="0" cy="0" r="3" fill="#FFF8D6"/></g>`;
       } else if (outfit.id === "snowwhite") {
-        headGearSVG = `<g transform="translate(80, 29)">
-          <path d="M0 0 L-15 -10 Q-18 -1 -12 7 Z" fill="#D90429" stroke="url(#gold_${uid})" stroke-width="1.3"/>
-          <path d="M0 0 L15 -10 Q18 -1 12 7 Z" fill="#D90429" stroke="url(#gold_${uid})" stroke-width="1.3"/>
-          <circle cx="0" cy="0" r="3.5" fill="#D90429" stroke="url(#gold_${uid})" stroke-width="1.2"/>
-        </g>`;
+        headGearSVG = `<g transform="translate(80, 29)"><path d="M0 0 L-15 -10 Q-18 -1 -12 7 Z" fill="#D90429" stroke="url(#gold_${uid})" stroke-width="1.3"/><path d="M0 0 L15 -10 Q18 -1 12 7 Z" fill="#D90429" stroke="url(#gold_${uid})" stroke-width="1.3"/><circle cx="0" cy="0" r="3.5" fill="#D90429" stroke="url(#gold_${uid})" stroke-width="1.2"/></g>`;
       } else if (outfit.id === "cinderella") {
-        headGearSVG = `<g transform="translate(80, 28)">
-          <path d="M-20 4 Q0 -8 20 4" fill="none" stroke="#90E0EF" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M-20 4 Q0 -8 20 4" fill="none" stroke="url(#gold_${uid})" stroke-width="1.5" stroke-linecap="round"/>
-        </g>`;
+        headGearSVG = `<g transform="translate(80, 28)"><path d="M-20 4 Q0 -8 20 4" fill="none" stroke="#90E0EF" stroke-width="4.5" stroke-linecap="round"/><path d="M-20 4 Q0 -8 20 4" fill="none" stroke="url(#gold_${uid})" stroke-width="1.5" stroke-linecap="round"/></g>`;
       } else if (outfit.id === "ariel") {
-        headGearSVG = `<g transform="translate(106, 36)">
-          <polygon points="0,-8 2,-2 8,-2 3,2 5,8 0,4 -5,8 -3,2 -8,-2 -2,-2" fill="#FF9EBB" stroke="url(#gold_${uid})" stroke-width="1.1"/>
-        </g>`;
+        headGearSVG = `<g transform="translate(106, 36)"><polygon points="0,-8 2,-2 8,-2 3,2 5,8 0,4 -5,8 -3,2 -8,-2 -2,-2" fill="#FF9EBB" stroke="url(#gold_${uid})" stroke-width="1.1"/></g>`;
       } else if (outfit.id === "jasmine") {
-        headGearSVG = `<g transform="translate(80, 29)">
-          <path d="M-22 4 Q0 -6 22 4" fill="none" stroke="#00B4D8" stroke-width="5" stroke-linecap="round"/>
-          <ellipse cx="0" cy="0" rx="4.5" ry="6" fill="#0077B6" stroke="url(#gold_${uid})" stroke-width="1.6"/>
-        </g>`;
+        headGearSVG = `<g transform="translate(80, 29)"><path d="M-22 4 Q0 -6 22 4" fill="none" stroke="#00B4D8" stroke-width="5" stroke-linecap="round"/><ellipse cx="0" cy="0" rx="4.5" ry="6" fill="#0077B6" stroke="url(#gold_${uid})" stroke-width="1.6"/></g>`;
       } else if (outfit.id === "rapunzel") {
-        headGearSVG = `<g transform="translate(80, 30)">
-          <circle cx="-13" cy="2" r="4.5" fill="#FFAFCC" stroke="url(#gold_${uid})" stroke-width="1"/>
-          <circle cx="0" cy="-1" r="5" fill="#FFD166" stroke="url(#gold_${uid})" stroke-width="1.2"/>
-          <circle cx="13" cy="2" r="4.5" fill="#CDB4DB" stroke="url(#gold_${uid})" stroke-width="1"/>
-        </g>
-        <path d="M51 66 Q43 85 48 106" fill="none" stroke="#F4D35E" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="46" cy="80" r="2.8" fill="#FF8FAB"/><circle cx="46" cy="95" r="2.8" fill="#CDB4DB"/>`;
+        headGearSVG = `<g transform="translate(80, 30)"><circle cx="-13" cy="2" r="4.5" fill="#FFAFCC" stroke="url(#gold_${uid})" stroke-width="1"/><circle cx="0" cy="-1" r="5" fill="#FFD166" stroke="url(#gold_${uid})" stroke-width="1.2"/><circle cx="13" cy="2" r="4.5" fill="#CDB4DB" stroke="url(#gold_${uid})" stroke-width="1"/></g><path d="M51 66 Q43 85 48 106" fill="none" stroke="#F4D35E" stroke-width="5" stroke-linecap="round"/><circle cx="46" cy="80" r="2.8" fill="#FF8FAB"/><circle cx="46" cy="95" r="2.8" fill="#CDB4DB"/>`;
       } else {
         const isGrand = outfit.id === "goddess" || outfit.id === "frozen";
-        headGearSVG = `<g transform="translate(80, 25) scale(${isGrand ? 1.18 : 1})">
-          <path d="M-16 8 L-19 -6 L-8 1 L0 -12 L8 1 L19 -6 L16 8 Z" fill="url(#gold_${uid})" stroke="#7A500B" stroke-width="1.3"/>
-          <circle cx="0" cy="-3" r="3" fill="${outfit.id === "frozen" ? "#48CAE4" : outfit.id === "tiana" ? "#52B788" : "#E63946"}"/>
-          ${outfit.id === "goddess" ? `<ellipse cx="0" cy="-16" rx="22" ry="4.5" fill="none" stroke="url(#gold_${uid})" stroke-width="2.6"/>` : ""}
-        </g>`;
+        headGearSVG = `<g transform="translate(80, 25) scale(${isGrand ? 1.18 : 1})"><path d="M-16 8 L-19 -6 L-8 1 L0 -12 L8 1 L19 -6 L16 8 Z" fill="url(#gold_${uid})" stroke="#7A500B" stroke-width="1.3"/><circle cx="0" cy="-3" r="3" fill="${outfit.id === "frozen" ? "#48CAE4" : outfit.id === "tiana" ? "#52B788" : "#E63946"}"/><${outfit.id === "goddess" ? `ellipse cx="0" cy="-16" rx="22" ry="4.5" fill="none" stroke="url(#gold_${uid})" stroke-width="2.6"` : `g`}/></g>`;
       }
 
       let dressSVG = "";
@@ -2202,221 +1639,99 @@
 
       switch (outfit.id) {
         case "snowwhite":
-          dressSVG = `
-            <path d="M52 94 L108 94 L120 129 Q80 138 40 129 Z" fill="#FFD60A" stroke="url(#gold_${uid})" stroke-width="2"/>
-            <path d="M54 94 L106 94 L102 108 Q80 113 58 108 Z" fill="#1D3557" stroke="url(#gold_${uid})" stroke-width="1.5"/>
-            <circle cx="51" cy="96" r="6.5" fill="#4CC9F0" stroke="#D90429" stroke-width="1.5"/>
-            <circle cx="109" cy="96" r="6.5" fill="#4CC9F0" stroke="#D90429" stroke-width="1.5"/>
-          `;
-          propSVG = `<g transform="translate(120, 104)">
-            <circle cx="0" cy="0" r="7.5" fill="#E63946" stroke="url(#gold_${uid})" stroke-width="1.2"/>
-            <path d="M0 -7 Q4 -12 8 -9" fill="none" stroke="#52B788" stroke-width="2"/>
-          </g>`;
+          dressSVG = `<path d="M52 94 L108 94 L120 129 Q80 138 40 129 Z" fill="#FFD60A" stroke="url(#gold_${uid})" stroke-width="2"/><path d="M54 94 L106 94 L102 108 Q80 113 58 108 Z" fill="#1D3557" stroke="url(#gold_${uid})" stroke-width="1.5"/><circle cx="51" cy="96" r="6.5" fill="#4CC9F0" stroke="#D90429" stroke-width="1.5"/><circle cx="109" cy="96" r="6.5" fill="#4CC9F0" stroke="#D90429" stroke-width="1.5"/>`;
+          propSVG = `<g transform="translate(120, 104)"><circle cx="0" cy="0" r="7.5" fill="#E63946" stroke="url(#gold_${uid})" stroke-width="1.2"/><path d="M0 -7 Q4 -12 8 -9" fill="none" stroke="#52B788" stroke-width="2"/></g>`;
           break;
         case "cinderella":
-          dressSVG = `
-            <path d="M50 94 L110 94 L124 130 Q80 140 36 130 Z" fill="#90E0EF" stroke="url(#gold_${uid})" stroke-width="2.2"/>
-            <path d="M48 106 Q64 116 80 106 Q96 116 112 106" fill="#CAF0F8" stroke="#FFFFFF" stroke-width="2"/>
-            <path d="M38 123 Q59 133 80 123 Q101 133 122 123" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
-          `;
-          propSVG = `<g transform="translate(121, 104)">
-            <path d="M-7 4 L2 4 L7 -4 L9 -2 L4 7 L-7 7 Z" fill="#E0FBFC" stroke="#48CAE4" stroke-width="1.4"/>
-          </g>`;
+          dressSVG = `<path d="M50 94 L110 94 L124 130 Q80 140 36 130 Z" fill="#90E0EF" stroke="url(#gold_${uid})" stroke-width="2.2"/><path d="M48 106 Q64 116 80 106 Q96 116 112 106" fill="#CAF0F8" stroke="#FFFFFF" stroke-width="2"/><path d="M38 123 Q59 133 80 123 Q101 133 122 123" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>`;
+          propSVG = `<g transform="translate(121, 104)"><path d="M-7 4 L2 4 L7 -4 L9 -2 L4 7 L-7 7 Z" fill="#E0FBFC" stroke="#48CAE4" stroke-width="1.4"/></g>`;
           break;
         case "aurora":
-          dressSVG = `
-            <path d="M50 94 L110 94 L122 130 Q80 140 38 130 Z" fill="#FF75A6" stroke="url(#gold_${uid})" stroke-width="2.2"/>
-            <path d="M50 94 L80 104 L110 94 L106 102 L80 110 L54 102 Z" fill="#FFF0F5" stroke="url(#gold_${uid})" stroke-width="1.4"/>
-            <path d="M40 122 Q60 132 80 122 Q100 132 120 122" fill="none" stroke="#FFC2D1" stroke-width="2.5"/>
-          `;
-          propSVG = `<g transform="translate(121, 102)">
-            <line x1="0" y1="0" x2="0" y2="16" stroke="#52B788" stroke-width="2.2"/>
-            <circle cx="0" cy="-2" r="6" fill="#E63946" stroke="#FFC2D1" stroke-width="1.2"/>
-          </g>`;
+          dressSVG = `<path d="M50 94 L110 94 L122 130 Q80 140 38 130 Z" fill="#FF75A6" stroke="url(#gold_${uid})" stroke-width="2.2"/><path d="M50 94 L80 104 L110 94 L106 102 L80 110 L54 102 Z" fill="#FFF0F5" stroke="url(#gold_${uid})" stroke-width="1.4"/><path d="M40 122 Q60 132 80 122 Q100 132 120 122" fill="none" stroke="#FFC2D1" stroke-width="2.5"/>`;
+          propSVG = `<g transform="translate(121, 102)"><line x1="0" y1="0" x2="0" y2="16" stroke="#52B788" stroke-width="2.2"/><circle cx="0" cy="-2" r="6" fill="#E63946" stroke="#FFC2D1" stroke-width="1.2"/></g>`;
           break;
         case "ariel":
-          dressSVG = `
-            <path d="M54 94 L106 94 L118 128 Q80 138 42 128 Z" fill="#2EC4B6" stroke="url(#gold_${uid})" stroke-width="2.2"/>
-            <ellipse cx="71" cy="99" rx="8" ry="5.5" fill="#CDB4DB" stroke="#FFF0F5" stroke-width="1.2"/>
-            <ellipse cx="89" cy="99" rx="8" ry="5.5" fill="#CDB4DB" stroke="#FFF0F5" stroke-width="1.2"/>
-            <path d="M44 120 Q62 128 80 120 Q98 128 116 120" fill="none" stroke="#CBF3F0" stroke-width="2.4"/>
-          `;
-          propSVG = `<g transform="translate(120, 103)">
-            <path d="M-8 2 Q0 -10 8 2 Q0 10 -8 2 Z" fill="#FFF0F5" stroke="#FFAFCC" stroke-width="1.5"/>
-            <circle cx="0" cy="0" r="3" fill="#FFFDF5" stroke="#D4AF37" stroke-width="1"/>
-          </g>`;
+          dressSVG = `<path d="M54 94 L106 94 L118 128 Q80 138 42 128 Z" fill="#2EC4B6" stroke="url(#gold_${uid})" stroke-width="2.2"/><ellipse cx="71" cy="99" rx="8" ry="5.5" fill="#CDB4DB" stroke="#FFF0F5" stroke-width="1.2"/><ellipse cx="89" cy="99" rx="8" ry="5.5" fill="#CDB4DB" stroke="#FFF0F5" stroke-width="1.2"/><path d="M44 120 Q62 128 80 120 Q98 128 116 120" fill="none" stroke="#CBF3F0" stroke-width="2.4"/>`;
+          propSVG = `<g transform="translate(120, 103)"><path d="M-8 2 Q0 -10 8 2 Q0 10 -8 2 Z" fill="#FFF0F5" stroke="#FFAFCC" stroke-width="1.5"/><circle cx="0" cy="0" r="3" fill="#FFFDF5" stroke="#D4AF37" stroke-width="1"/></g>`;
           break;
         case "belle":
-          dressSVG = `
-            <path d="M48 93 L112 93 L126 131 Q80 144 34 131 Z" fill="url(#gold_${uid})" stroke="#7A500B" stroke-width="2"/>
-            <path d="M44 111 Q62 122 80 111 Q98 122 116 111" fill="none" stroke="#FFFDF0" stroke-width="2.6"/>
-            <path d="M36 123 Q58 135 80 123 Q102 135 124 123" fill="none" stroke="#FFFDF0" stroke-width="2.6"/>
-            <circle cx="62" cy="116" r="3" fill="#D90429"/><circle cx="98" cy="116" r="3" fill="#D90429"/>
-          `;
-          propSVG = `<g transform="translate(121, 98)">
-            <line x1="0" y1="0" x2="0" y2="20" stroke="#2D6A4F" stroke-width="2.4"/>
-            <circle cx="0" cy="-3" r="6.5" fill="#D90429" stroke="url(#gold_${uid})" stroke-width="1.3"/>
-          </g>`;
+          dressSVG = `<path d="M48 93 L112 93 L126 131 Q80 144 34 131 Z" fill="url(#gold_${uid})" stroke="#7A500B" stroke-width="2"/><path d="M44 111 Q62 122 80 111 Q98 122 116 111" fill="none" stroke="#FFFDF0" stroke-width="2.6"/><path d="M36 123 Q58 135 80 123 Q102 135 124 123" fill="none" stroke="#FFFDF0" stroke-width="2.6"/><circle cx="62" cy="116" r="3" fill="#D90429"/><circle cx="98" cy="116" r="3" fill="#D90429"/>`;
+          propSVG = `<g transform="translate(121, 98)"><line x1="0" y1="0" x2="0" y2="20" stroke="#2D6A4F" stroke-width="2.4"/><circle cx="0" cy="-3" r="6.5" fill="#D90429" stroke="url(#gold_${uid})" stroke-width="1.3"/></g>`;
           break;
         case "jasmine":
-          dressSVG = `
-            <path d="M52 94 L108 94 L120 129 Q80 139 40 129 Z" fill="#00B4D8" stroke="url(#gold_${uid})" stroke-width="2.4"/>
-            <path d="M62 94 L80 107 L98 94" fill="none" stroke="url(#gold_${uid})" stroke-width="2.5"/>
-            <path d="M42 121 Q61 130 80 121 Q99 130 118 121" fill="none" stroke="url(#gold_${uid})" stroke-width="2.2"/>
-          `;
-          propSVG = `<g transform="translate(121, 104)">
-            <path d="M-8 3 Q0 8 8 1 L11 -3 L7 -2 Q0 -5 -7 0 Z" fill="url(#gold_${uid})" stroke="#7A500B" stroke-width="1.2"/>
-          </g>`;
+          dressSVG = `<path d="M52 94 L108 94 L120 129 Q80 139 40 129 Z" fill="#00B4D8" stroke="url(#gold_${uid})" stroke-width="2.4"/><path d="M62 94 L80 107 L98 94" fill="none" stroke="url(#gold_${uid})" stroke-width="2.5"/><path d="M42 121 Q61 130 80 121 Q99 130 118 121" fill="none" stroke="url(#gold_${uid})" stroke-width="2.2"/>`;
+          propSVG = `<g transform="translate(121, 104)"><path d="M-8 3 Q0 8 8 1 L11 -3 L7 -2 Q0 -5 -7 0 Z" fill="url(#gold_${uid})" stroke="#7A500B" stroke-width="1.2"/></g>`;
           break;
         case "tiana":
-          dressSVG = `
-            <path d="M50 94 L110 94 L123 130 Q80 141 37 130 Z" fill="#95D5B2" stroke="url(#gold_${uid})" stroke-width="2.2"/>
-            <path d="M48 108 L64 118 L80 108 L96 118 L112 108" fill="#D8F3DC" stroke="#52B788" stroke-width="1.6"/>
-            <circle cx="80" cy="103" r="4" fill="#FFF3B0" stroke="#52B788" stroke-width="1.2"/>
-          `;
-          propSVG = `<g transform="translate(120, 103)">
-            <ellipse cx="0" cy="0" rx="8" ry="4" fill="#FFCAD4" stroke="#52B788" stroke-width="1.4"/>
-            <circle cx="0" cy="-1" r="2.5" fill="#FFD166"/>
-          </g>`;
+          dressSVG = `<path d="M50 94 L110 94 L123 130 Q80 141 37 130 Z" fill="#95D5B2" stroke="url(#gold_${uid})" stroke-width="2.2"/><path d="M48 108 L64 118 L80 108 L96 118 L112 108" fill="#D8F3DC" stroke="#52B788" stroke-width="1.6"/><circle cx="80" cy="103" r="4" fill="#FFF3B0" stroke="#52B788" stroke-width="1.2"/>`;
+          propSVG = `<g transform="translate(120, 103)"><ellipse cx="0" cy="0" rx="8" ry="4" fill="#FFCAD4" stroke="#52B788" stroke-width="1.4"/><circle cx="0" cy="-1" r="2.5" fill="#FFD166"/></g>`;
           break;
         case "rapunzel":
-          dressSVG = `
-            <path d="M50 94 L110 94 L123 130 Q80 141 37 130 Z" fill="#CDB4DB" stroke="url(#gold_${uid})" stroke-width="2.2"/>
-            <path d="M68 95 L92 103 M92 95 L68 103 M68 103 L92 111 M92 103 L68 111" stroke="#FF8FAB" stroke-width="1.8"/>
-            <path d="M39 122 Q60 132 80 122 Q100 132 121 122" fill="none" stroke="#FFC8DD" stroke-width="2.5"/>
-          `;
-          propSVG = `<g transform="translate(121, 96)">
-            <line x1="0" y1="-12" x2="0" y2="24" stroke="url(#gold_${uid})" stroke-width="3"/>
-            <circle cx="0" cy="-14" r="7" fill="#FFD166" stroke="url(#gold_${uid})" stroke-width="1.4"/>
-          </g>`;
+          dressSVG = `<path d="M50 94 L110 94 L123 130 Q80 141 37 130 Z" fill="#CDB4DB" stroke="url(#gold_${uid})" stroke-width="2.2"/><path d="M68 95 L92 103 M92 95 L68 103 M68 103 L92 111 M92 103 L68 111" stroke="#FF8FAB" stroke-width="1.8"/><path d="M39 122 Q60 132 80 122 Q100 132 121 122" fill="none" stroke="#FFC8DD" stroke-width="2.5"/>`;
+          propSVG = `<g transform="translate(121, 96)"><line x1="0" y1="-12" x2="0" y2="24" stroke="url(#gold_${uid})" stroke-width="3"/><circle cx="0" cy="-14" r="7" fill="#FFD166" stroke="url(#gold_${uid})" stroke-width="1.4"/></g>`;
           break;
         case "frozen":
-          dressSVG = `
-            <path d="M50 94 L110 94 L124 131 Q80 142 36 131 Z" fill="#48CAE4" stroke="url(#gold_${uid})" stroke-width="2.4"/>
-            <path d="M66 95 L80 112 L94 95" fill="#B5179E" stroke="url(#gold_${uid})" stroke-width="1.5"/>
-            <path d="M38 122 Q59 133 80 122 Q101 133 122 122" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>
-          `;
-          propSVG = `<g transform="translate(121, 95)">
-            <line x1="0" y1="-14" x2="0" y2="26" stroke="#90E0EF" stroke-width="3.5" stroke-linecap="round"/>
-            <circle cx="0" cy="-16" r="7.5" fill="#CAF0F8" stroke="#FFFFFF" stroke-width="1.6"/>
-          </g>`;
+          dressSVG = `<path d="M50 94 L110 94 L124 131 Q80 142 36 131 Z" fill="#48CAE4" stroke="url(#gold_${uid})" stroke-width="2.4"/><path d="M66 95 L80 112 L94 95" fill="#B5179E" stroke="url(#gold_${uid})" stroke-width="1.5"/><path d="M38 122 Q59 133 80 122 Q101 133 122 122" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>`;
+          propSVG = `<g transform="translate(121, 95)"><line x1="0" y1="-14" x2="0" y2="26" stroke="#90E0EF" stroke-width="3.5" stroke-linecap="round"/><circle cx="0" cy="-16" r="7.5" fill="#CAF0F8" stroke="#FFFFFF" stroke-width="1.6"/></g>`;
           break;
         case "goddess":
-          dressSVG = `
-            <path d="M48 93 L112 93 L127 132 Q80 145 33 132 Z" fill="#FFFFFF" stroke="url(#gold_${uid})" stroke-width="3"/>
-            <path d="M42 112 Q61 123 80 112 Q99 123 118 112" fill="none" stroke="url(#gold_${uid})" stroke-width="2.8"/>
-            <path d="M35 124 Q58 136 80 124 Q102 136 125 124" fill="none" stroke="url(#gold_${uid})" stroke-width="2.8"/>
-            <circle cx="80" cy="105" r="4" fill="#E63946" stroke="url(#gold_${uid})" stroke-width="1.5"/>
-          `;
-          propSVG = `<g transform="translate(122, 94) rotate(12)">
-            <line x1="0" y1="-18" x2="0" y2="30" stroke="url(#gold_${uid})" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="0" cy="-21" r="8.5" fill="url(#gold_${uid})" stroke="#FFFDF0" stroke-width="1.5"/>
-            <path d="M0 -16 C0 -16 -7 -22 -7 -26 C-7 -29 -4 -30 -2 -28 C-1 -27 0 -25 0 -25 C0 -25 1 -27 2 -28 C4 -30 7 -29 7 -26 C7 -22 0 -16 0 -16 Z" fill="#E63946"/>
-          </g>`;
+          dressSVG = `<path d="M48 93 L112 93 L127 132 Q80 145 33 132 Z" fill="#FFFFFF" stroke="url(#gold_${uid})" stroke-width="3"/><path d="M42 112 Q61 123 80 112 Q99 123 118 112" fill="none" stroke="url(#gold_${uid})" stroke-width="2.8"/><path d="M35 124 Q58 136 80 124 Q102 136 125 124" fill="none" stroke="url(#gold_${uid})" stroke-width="2.8"/><circle cx="80" cy="105" r="4" fill="#E63946" stroke="url(#gold_${uid})" stroke-width="1.5"/>`;
+          propSVG = `<g transform="translate(122, 94) rotate(12)"><line x1="0" y1="-18" x2="0" y2="30" stroke="url(#gold_${uid})" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="-21" r="8.5" fill="url(#gold_${uid})" stroke="#FFFDF0" stroke-width="1.5"/><path d="M0 -16 C0 -16 -7 -22 -7 -26 C-7 -29 -4 -30 -2 -28 C-1 -27 0 -25 0 -25 C0 -25 1 -27 2 -28 C4 -30 7 -29 7 -26 C7 -22 0 -16 0 -16 Z" fill="#E63946"/></g>`;
           break;
         default:
-          dressSVG = `
-            <path d="M56 95 L104 95 L108 122 Q80 130 52 122 Z" fill="#FFF0F5" stroke="url(#gold_${uid})" stroke-width="2"/>
-            <circle cx="80" cy="108" r="2.2" fill="#FF9EBB"/><circle cx="80" cy="116" r="2.2" fill="#FF9EBB"/>
-          `;
+          dressSVG = `<path d="M56 95 L104 95 L108 122 Q80 130 52 122 Z" fill="#FFF0F5" stroke="url(#gold_${uid})" stroke-width="2"/><circle cx="80" cy="108" r="2.2" fill="#FF9EBB"/><circle cx="80" cy="116" r="2.2" fill="#FF9EBB"/>`;
           propSVG = `<circle cx="118" cy="105" r="5" fill="#FF9EBB" stroke="url(#gold_${uid})" stroke-width="1.4"/>`;
           break;
       }
 
       return `<svg viewBox="0 0 160 160" width="100%" height="100%">
         <defs>${defsSVG}</defs>
-
         ${accBack}
         ${outfitBackSVG}
-
         ${earsSVG}
         ${headGearSVG}
-
         <ellipse cx="80" cy="112" rx="27" ry="23" fill="url(#plush_${uid})" stroke="url(#gold_${uid})" stroke-width="2.2"/>
         ${dressSVG}
-
         <ellipse cx="44" cy="103" rx="8.5" ry="6.8" transform="rotate(-22 44 103)" fill="url(#plush_${uid})" stroke="url(#gold_${uid})" stroke-width="2"/>
         <ellipse cx="116" cy="103" rx="8.5" ry="6.8" transform="rotate(22 116 103)" fill="url(#plush_${uid})" stroke="url(#gold_${uid})" stroke-width="2"/>
-
-        <g transform="translate(59, 134)">
-          <ellipse cx="0" cy="0" rx="11.5" ry="9" fill="#FFF7EE" stroke="url(#gold_${uid})" stroke-width="1.8"/>
-          <ellipse cx="0" cy="1.8" rx="4.8" ry="3.2" fill="#D49B78"/>
-          <circle cx="-4.2" cy="-3" r="1.5" fill="#D49B78"/><circle cx="0" cy="-4.2" r="1.5" fill="#D49B78"/><circle cx="4.2" cy="-3" r="1.5" fill="#D49B78"/>
-        </g>
-        <g transform="translate(101, 134)">
-          <ellipse cx="0" cy="0" rx="11.5" ry="9" fill="#FFF7EE" stroke="url(#gold_${uid})" stroke-width="1.8"/>
-          <ellipse cx="0" cy="1.8" rx="4.8" ry="3.2" fill="#D49B78"/>
-          <circle cx="-4.2" cy="-3" r="1.5" fill="#D49B78"/><circle cx="0" cy="-4.2" r="1.5" fill="#D49B78"/><circle cx="4.2" cy="-3" r="1.5" fill="#D49B78"/>
-        </g>
-
-        <g transform="translate(80, 95)">
-          <path d="M0 0 L-14 -8 Q-17 0 -12 9 Z" fill="${outfit.ribbon}" stroke="url(#gold_${uid})" stroke-width="1.4"/>
-          <path d="M0 0 L14 -8 Q17 0 12 9 Z" fill="${outfit.ribbon}" stroke="url(#gold_${uid})" stroke-width="1.4"/>
-          <rect x="-3.8" y="-4" width="7.6" height="8" rx="2.8" fill="url(#gold_${uid})"/>
-        </g>
-
+        <g transform="translate(59, 134)"><ellipse cx="0" cy="0" rx="11.5" ry="9" fill="#FFF7EE" stroke="url(#gold_${uid})" stroke-width="1.8"/><ellipse cx="0" cy="1.8" rx="4.8" ry="3.2" fill="#D49B78"/><circle cx="-4.2" cy="-3" r="1.5" fill="#D49B78"/><circle cx="0" cy="-4.2" r="1.5" fill="#D49B78"/><circle cx="4.2" cy="-3" r="1.5" fill="#D49B78"/></g>
+        <g transform="translate(101, 134)"><ellipse cx="0" cy="0" rx="11.5" ry="9" fill="#FFF7EE" stroke="url(#gold_${uid})" stroke-width="1.8"/><ellipse cx="0" cy="1.8" rx="4.8" ry="3.2" fill="#D49B78"/><circle cx="-4.2" cy="-3" r="1.5" fill="#D49B78"/><circle cx="0" cy="-4.2" r="1.5" fill="#D49B78"/><circle cx="4.2" cy="-3" r="1.5" fill="#D49B78"/></g>
+        <g transform="translate(80, 95)"><path d="M0 0 L-14 -8 Q-17 0 -12 9 Z" fill="${outfit.ribbon}" stroke="url(#gold_${uid})" stroke-width="1.4"/><path d="M0 0 L14 -8 Q17 0 12 9 Z" fill="${outfit.ribbon}" stroke="url(#gold_${uid})" stroke-width="1.4"/><rect x="-3.8" y="-4" width="7.6" height="8" rx="2.8" fill="url(#gold_${uid})"/></g>
         ${propSVG}
-
         <circle cx="80" cy="62" r="30.5" fill="${outfit.earStyle === "bunny" ? outfit.hood : "url(#plush_" + uid + ")"}" stroke="url(#gold_${uid})" stroke-width="2.6"/>
         <path d="M80 90 C80 90 52 75 52 57 C52 48 59 43 67 43 C73 43 77 47 80 51 C83 47 87 43 93 43 C101 43 108 48 108 57 C108 75 80 90 80 90 Z" fill="#FFF9F2" stroke="url(#gold_${uid})" stroke-width="1.1"/>
-
-        <line x1="61" y1="58" x2="57" y2="55" stroke="#2B2D42" stroke-width="1.8" stroke-linecap="round"/>
-        <line x1="99" y1="58" x2="103" y2="55" stroke="#2B2D42" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="61" y1="58" x2="57" y2="55" stroke="#2B2D42" stroke-width="1.8" stroke-linecap="round"/><line x1="99" y1="58" x2="103" y2="55" stroke="#2B2D42" stroke-width="1.8" stroke-linecap="round"/>
         <circle cx="67" cy="61" r="4.8" fill="#1D3557"/><circle cx="93" cy="61" r="4.8" fill="#1D3557"/>
         <circle cx="65.5" cy="59.2" r="1.9" fill="#FFFFFF"/><circle cx="91.5" cy="59.2" r="1.9" fill="#FFFFFF"/>
-
-        <ellipse cx="58" cy="68" rx="5.5" ry="3.2" fill="#FF75A6" opacity="0.45"/>
-        <ellipse cx="102" cy="68" rx="5.5" ry="3.2" fill="#FF75A6" opacity="0.45"/>
+        <ellipse cx="58" cy="68" rx="5.5" ry="3.2" fill="#FF75A6" opacity="0.45"/><ellipse cx="102" cy="68" rx="5.5" ry="3.2" fill="#FF75A6" opacity="0.45"/>
         <ellipse cx="80" cy="66.5" rx="3.4" ry="2.4" fill="#6D4C41"/>
         <path d="M74 71.5 Q80 77 86 71.5" fill="none" stroke="#3E2A33" stroke-width="2.3" stroke-linecap="round"/>
-
         ${accFront}
       </svg>`;
     }
 
-    // うるうる涙目表情のマスコットSVG（未接続・オフライン案内用）
     function renderTearyMascotSVG() {
       const uid = "teary_mascot_svg";
       return `<svg viewBox="0 0 160 160" width="100%" height="100%">
-        <defs>
-          <linearGradient id="gold_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#FFFDF0"/>
-            <stop offset="50%" stop-color="#E6B545"/>
-            <stop offset="100%" stop-color="#FFF7CC"/>
-          </linearGradient>
-        </defs>
-        <g stroke="url(#gold_${uid})" stroke-width="2">
-          <ellipse cx="52" cy="30" rx="10" ry="22" transform="rotate(-24 52 30)" fill="#FFB3C6"/>
-          <ellipse cx="52" cy="31" rx="5" ry="13" transform="rotate(-24 52 31)" fill="#FFF0F5" stroke="none"/>
-          <path d="M100 35 C112 18, 130 24, 124 44 C121 53, 110 54, 105 46 Z" fill="#FFB3C6"/>
-          <path d="M104 36 C112 25, 122 29, 118 40 C116 46, 110 47, 106 42 Z" fill="#FFF0F5" stroke="none"/>
-        </g>
+        <defs><linearGradient id="gold_${uid}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFDF0"/><stop offset="50%" stop-color="#E6B545"/><stop offset="100%" stop-color="#FFF7CC"/></linearGradient></defs>
+        <g stroke="url(#gold_${uid})" stroke-width="2"><ellipse cx="52" cy="30" rx="10" ry="22" transform="rotate(-24 52 30)" fill="#FFB3C6"/><ellipse cx="52" cy="31" rx="5" ry="13" transform="rotate(-24 52 31)" fill="#FFF0F5" stroke="none"/><path d="M100 35 C112 18, 130 24, 124 44 C121 53, 110 54, 105 46 Z" fill="#FFB3C6"/><path d="M104 36 C112 25, 122 29, 118 40 C116 46, 110 47, 106 42 Z" fill="#FFF0F5" stroke="none"/></g>
         <ellipse cx="80" cy="114" rx="25" ry="21" fill="#E5B89B" stroke="url(#gold_${uid})" stroke-width="2"/>
         <path d="M56 97 L104 97 L108 123 Q80 130 52 123 Z" fill="#FFF0F5" stroke="url(#gold_${uid})" stroke-width="1.8"/>
         <ellipse cx="64" cy="100" rx="8" ry="6.5" transform="rotate(20 64 100)" fill="#E5B89B" stroke="url(#gold_${uid})" stroke-width="1.8"/>
         <ellipse cx="96" cy="100" rx="8" ry="6.5" transform="rotate(-20 96 100)" fill="#E5B89B" stroke="url(#gold_${uid})" stroke-width="1.8"/>
         <circle cx="80" cy="64" r="30" fill="#FFB3C6" stroke="url(#gold_${uid})" stroke-width="2.4"/>
         <path d="M80 91 C80 91 52 76 52 59 C52 50 59 45 67 45 C73 45 77 49 80 53 C83 49 87 45 93 45 C101 45 108 50 108 59 C108 76 80 91 80 91 Z" fill="#FFF9F2" stroke="url(#gold_${uid})" stroke-width="1"/>
-        <line x1="60" y1="54" x2="68" y2="51" stroke="#3E2A33" stroke-width="2" stroke-linecap="round"/>
-        <line x1="100" y1="54" x2="92" y2="51" stroke="#3E2A33" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="67" cy="62" r="5.4" fill="#1D3557"/>
-        <circle cx="93" cy="62" r="5.4" fill="#1D3557"/>
-        <circle cx="65" cy="59.8" r="2.3" fill="#FFFFFF"/>
-        <circle cx="91" cy="59.8" r="2.3" fill="#FFFFFF"/>
-        <circle cx="69" cy="64" r="1.4" fill="#90E0EF"/>
-        <circle cx="95" cy="64" r="1.4" fill="#90E0EF"/>
-        <path d="M59 66 Q55 72 59 75 Q63 72 59 66 Z" fill="#4CC9F0" stroke="#FFFFFF" stroke-width="0.8"/>
-        <path d="M101 66 Q97 72 101 75 Q105 72 101 66 Z" fill="#4CC9F0" stroke="#FFFFFF" stroke-width="0.8"/>
-        <ellipse cx="57" cy="69" rx="5" ry="3" fill="#FF75A6" opacity="0.45"/>
-        <ellipse cx="103" cy="69" rx="5" ry="3" fill="#FF75A6" opacity="0.45"/>
+        <line x1="60" y1="54" x2="68" y2="51" stroke="#3E2A33" stroke-width="2" stroke-linecap="round"/><line x1="100" y1="54" x2="92" y2="51" stroke="#3E2A33" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="67" cy="62" r="5.4" fill="#1D3557"/><circle cx="93" cy="62" r="5.4" fill="#1D3557"/>
+        <circle cx="65" cy="59.8" r="2.3" fill="#FFFFFF"/><circle cx="91" cy="59.8" r="2.3" fill="#FFFFFF"/>
+        <circle cx="69" cy="64" r="1.4" fill="#90E0EF"/><circle cx="95" cy="64" r="1.4" fill="#90E0EF"/>
+        <path d="M59 66 Q55 72 59 75 Q63 72 59 66 Z" fill="#4CC9F0" stroke="#FFFFFF" stroke-width="0.8"/><path d="M101 66 Q97 72 101 75 Q105 72 101 66 Z" fill="#4CC9F0" stroke="#FFFFFF" stroke-width="0.8"/>
+        <ellipse cx="57" cy="69" rx="5" ry="3" fill="#FF75A6" opacity="0.45"/><ellipse cx="103" cy="69" rx="5" ry="3" fill="#FF75A6" opacity="0.45"/>
         <ellipse cx="80" cy="68" rx="3.2" ry="2.2" fill="#6D4C41"/>
         <path d="M74 76 Q80 71 86 76" fill="none" stroke="#3E2A33" stroke-width="2.2" stroke-linecap="round"/>
       </svg>`;
     }
 
-    // ==========================================
-    // 5. アプリ状態 & Firebase リアルタイム同期（ローカル保存なし・クラウド専用）
-    // ==========================================
     let items = [];
     let equippedOutfitId = "baby";
     let equippedAccIds = [];
@@ -2427,7 +1742,7 @@
     let db = null;
     let currentUser = null;
     let isCloudConnected = false;
-    let appId = "sk-wishlist-app";
+    let appId = "sk-wishlist-d6035";
     let unsubscribeRoom = null;
     let deleteArmed = false;
     let deferredInstallPrompt = null;
@@ -2504,27 +1819,16 @@
 
     async function setupFirebase() {
       try {
-        if (typeof __firebase_config === "undefined" || !__firebase_config) {
-          updateConnectionUI(false, "しゅん…通信設定が見つからないみたい…🥺 電波状況を確認してねっ！");
-          return false;
-        }
-        const config = JSON.parse(__firebase_config);
-        appId = typeof __app_id !== "undefined" ? __app_id : "sk-wishlist-app";
-        const app = initializeApp(config);
+        appId = firebaseConfig.projectId || "sk-wishlist-d6035";
+        const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         db = getFirestore(app);
-
-        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
-          const cred = await signInWithCustomToken(auth, __initial_auth_token);
-          currentUser = cred.user;
-        } else {
-          const cred = await signInAnonymously(auth);
-          currentUser = cred.user;
-        }
+        const cred = await signInAnonymously(auth);
+        currentUser = cred.user;
         return true;
       } catch (err) {
         console.error("Firebase init failed:", err);
-        updateConnectionUI(false, "しゅん…うまく接続できなかったみたい…🥺 再接続ボタンを押してみてねっ！");
+        updateConnectionUI(false, "しゅん…うまく接続できなかったみたい…🥺 匿名ログインや設定を確認して再接続してみてねっ！");
         return false;
       }
     }
@@ -2636,9 +1940,6 @@
       return true;
     }
 
-    // ==========================================
-    // 6. UI描画＆リスト・クローゼット操作
-    // ==========================================
     function refreshUI() {
       const total = items.length;
       const doneCount = items.filter(i => i.done).length;
@@ -3018,9 +2319,6 @@
         .replace(/'/g, "&#039;");
     }
 
-    // ==========================================
-    // 7. イベントリスナー登録
-    // ==========================================
     function bindAllEvents() {
       document.getElementById("btn-install-pwa").addEventListener("click", openInstallModal);
       const closeInstall = () => {
@@ -3525,9 +2823,6 @@
       });
     }
 
-    // ==========================================
-    // 8. アプリ起動
-    // ==========================================
     async function bootApp() {
       setupPWAInstall();
       applySeasonalTheme(0, true);
