@@ -1,0 +1,3558 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="SK Wish List" />
+  <meta name="theme-color" content="#FFF5F8" />
+  <title>SK Wish List 100</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho:wght@600;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #F6F9FF;
+      --bg-grad-1: #D4E4FF;
+      --bg-grad-2: #FFECB8;
+      --bg-grad-3: #FFD6E5;
+      --dot-gold: rgba(212, 175, 55, 0.34);
+      --text-main: #3E2A33;
+      --text-sub: #7A5F6B;
+      --card-bg-1: rgba(255, 255, 255, 0.72);
+      --card-bg-2: rgba(255, 248, 251, 0.66);
+      --card-bg-3: rgba(255, 250, 236, 0.70);
+      --aurora-1: rgba(255, 215, 90, 0.55);
+      --aurora-2: rgba(130, 195, 255, 0.48);
+      --aurora-3: rgba(255, 165, 195, 0.45);
+      --orb-color-1: rgba(255, 223, 107, 0.45);
+      --orb-color-2: rgba(162, 210, 255, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 16%, var(--bg-grad-2) 0%, transparent 52%),
+        radial-gradient(circle at 88% 20%, var(--bg-grad-3) 0%, transparent 56%),
+        radial-gradient(circle at 50% 82%, var(--bg-grad-1) 0%, transparent 62%),
+        radial-gradient(var(--dot-gold) 1.8px, transparent 1.8px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+      background-attachment: fixed;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+      transition: background-color 0.85s ease, background-image 0.85s ease, color 0.6s ease;
+    }
+
+    .font-mincho {
+      font-family: 'Shippori Mincho', 'Zen Maru Gothic', serif;
+    }
+
+    /* 日本語IME（漢字変換）対応のCSS伏せ字マスク（iPhone / Android 両対応） */
+    .ime-masked {
+      -webkit-text-security: disc;
+      text-security: disc;
+    }
+    .ime-unmasked {
+      -webkit-text-security: none;
+      text-security: none;
+    }
+
+    /* 立体ベベル・メタリックゴールド文字 */
+    .gold-3d-text {
+      background: linear-gradient(
+        180deg,
+        #FFFDF2 0%,
+        #FCE38A 22%,
+        #D49B2A 48%,
+        #8A5908 52%,
+        #E8BC50 78%,
+        #FFF5C0 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 1px 0 #7A500B) drop-shadow(0 2px 4px rgba(138, 92, 14, 0.28));
+    }
+
+    /* 背景が透けて見える半透明フロストガラス・リッチゴールド枠カード */
+    .gold-card {
+      border: 2px solid transparent;
+      background-clip: padding-box, border-box;
+      background-origin: padding-box, border-box;
+      background-image:
+        linear-gradient(155deg, var(--card-bg-1) 0%, var(--card-bg-2) 55%, var(--card-bg-3) 100%),
+        linear-gradient(135deg, #FFF7CC 0%, #E6B545 20%, #8E6214 38%, #FFF2A6 54%, #C5912C 74%, #7A500B 88%, #FFE885 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow:
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.85),
+        0 10px 28px -6px rgba(173, 124, 28, 0.24),
+        0 4px 12px -2px rgba(255, 107, 157, 0.14);
+      transition: background-image 0.85s ease;
+    }
+
+    /* 半透明すりガラスパネル */
+    .frosted-panel {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .frosted-panel-done {
+      background: linear-gradient(135deg, rgba(255, 240, 246, 0.78), rgba(255, 255, 255, 0.72));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* 鏡面メタリックゴールド・バッジ */
+    @keyframes sheenMove {
+      0% { transform: translateX(-160%) skewX(-22deg); }
+      35%, 100% { transform: translateX(260%) skewX(-22deg); }
+    }
+    .gold-badge {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #FFFBE0 0%, #F7D368 38%, #C9932C 75%, #E8BD54 100%);
+      color: #462904;
+      border: 1.5px solid #FFF8D6;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.9), 0 3px 8px rgba(166, 118, 24, 0.28);
+    }
+    .gold-badge::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; width: 45%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.85), transparent);
+      animation: sheenMove 3.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* ガラスショーケース台座 */
+    .glass-showcase {
+      position: relative;
+      border-radius: 28px;
+      background: linear-gradient(165deg, rgba(255,255,255,0.84) 0%, rgba(255,248,230,0.62) 48%, rgba(255,235,244,0.72) 100%);
+      border: 2px solid rgba(224, 176, 62, 0.90);
+      box-shadow:
+        inset 0 2px 10px rgba(255,255,255,0.95),
+        inset 0 -10px 18px rgba(197,145,44,0.18),
+        0 10px 24px rgba(166,118,24,0.2);
+      overflow: hidden;
+    }
+    .glass-showcase::before {
+      content: "";
+      position: absolute;
+      top: -20%; left: -35%;
+      width: 65%; height: 140%;
+      background: linear-gradient(105deg, transparent 20%, rgba(255,255,255,0.72) 50%, transparent 80%);
+      transform: rotate(14deg);
+      pointer-events: none;
+      z-index: 12;
+    }
+
+    /* 後光回転アニメーション */
+    @keyframes rotateRays {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .sunburst-rays {
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(246, 211, 101, 0.36) 0deg 10deg,
+        rgba(255, 255, 255, 0) 10deg 20deg
+      );
+      animation: rotateRays 28s linear infinite;
+    }
+
+    /* マスコットアニメーション */
+    @keyframes mascotFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-6px) scale(1.025); }
+    }
+    .mascot-float {
+      animation: mascotFloat 2.8s ease-in-out infinite;
+    }
+
+    @keyframes mascotHop {
+      0% { transform: scale(1) translateY(0); }
+      25% { transform: scale(1.2, 0.84) translateY(5px); }
+      55% { transform: scale(0.92, 1.16) translateY(-18px) rotate(-5deg); }
+      80% { transform: scale(1.06, 0.96) translateY(-4px) rotate(4deg); }
+      100% { transform: scale(1) translateY(0) rotate(0); }
+    }
+    .mascot-hop {
+      animation: mascotHop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* 背面・存在感のある大きな季節ボケオーブ */
+    @keyframes orbDrift {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(18px, -22px) scale(1.12); }
+    }
+    .bg-bokeh-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(28px);
+      pointer-events: none;
+      z-index: 0;
+      animation: orbDrift var(--odur, 11s) ease-in-out infinite;
+    }
+
+    /* 浮遊ゴールドダスト */
+    @keyframes dustFloat {
+      0%, 100% { transform: translateY(0) scale(0.85) rotate(0deg); opacity: 0.45; }
+      50% { transform: translateY(-18px) scale(1.25) rotate(14deg); opacity: 0.98; }
+    }
+    .gold-dust {
+      position: fixed;
+      pointer-events: none;
+      animation: dustFloat var(--dur, 4s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* 舞い落ちる季節の花びら・雪・紅葉・ハート */
+    @keyframes seasonalDrift {
+      0% { transform: translateY(-28px) translateX(0) rotate(0deg); opacity: 0; }
+      12% { opacity: var(--max-op, 0.92); }
+      50% { transform: translateY(48vh) translateX(26px) rotate(180deg); }
+      88% { opacity: var(--max-op, 0.88); }
+      100% { transform: translateY(102vh) translateX(-20px) rotate(360deg); opacity: 0; }
+    }
+    .seasonal-flake {
+      position: fixed;
+      top: -24px;
+      pointer-events: none;
+      animation: seasonalDrift var(--sdur, 7.5s) linear infinite;
+      animation-delay: var(--sdelay, 0s);
+    }
+
+    /* 前面オーバーレイ（文字やカードの上から半透明で透けて舞うレイヤー） */
+    #foreground-veil-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 42;
+      overflow: hidden;
+    }
+
+    /* オーロラ＆季節ライト光彩レイヤー */
+    .ambient-aurora {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.58;
+      background:
+        radial-gradient(circle at 50% 18%, var(--aurora-1) 0%, transparent 62%),
+        radial-gradient(circle at 18% 68%, var(--aurora-2) 0%, transparent 58%),
+        radial-gradient(circle at 82% 72%, var(--aurora-3) 0%, transparent 58%);
+      transition: opacity 0.8s ease, background 0.85s ease;
+    }
+
+    /* 流星＆光の軌跡 */
+    @keyframes shootingStar {
+      0% { transform: translate(0, 0) rotate(-32deg) scaleX(0.3); opacity: 0; }
+      15% { opacity: 0.95; }
+      70% { opacity: 0.8; }
+      100% { transform: translate(-260px, 165px) rotate(-32deg) scaleX(1.2); opacity: 0; }
+    }
+    .shooting-star {
+      position: fixed;
+      width: 74px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #FFFDF5 0%, #F9DC7A 45%, transparent 100%);
+      box-shadow: 0 0 10px rgba(255, 223, 107, 0.9);
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      animation: shootingStar var(--sdur, 4.5s) ease-in-out infinite;
+      animation-delay: var(--sdelay, 0s);
+    }
+
+    /* ショーケース内ミニキラキラ */
+    @keyframes innerTwinkle {
+      0%, 100% { transform: scale(0.6) rotate(0deg); opacity: 0.25; }
+      50% { transform: scale(1.25) rotate(25deg); opacity: 1; }
+    }
+    .showcase-sparkle {
+      position: absolute;
+      pointer-events: none;
+      z-index: 11;
+      animation: innerTwinkle var(--idur, 2.4s) ease-in-out infinite;
+      animation-delay: var(--idelay, 0s);
+    }
+
+    /* バーストパーティクル */
+    @keyframes burstFly {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.5) rotate(0deg); }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.35) rotate(var(--rot)); }
+    }
+    .burst-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      animation: burstFly 1.15s ease-out forwards;
+    }
+
+    /* 黒シルエット（Lv.60以降未解放） */
+    .secret-silhouette svg {
+      filter: brightness(0) saturate(100%) opacity(0.92);
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- 背面：オーロラ・大玉ボケ・レベル＆季節キラキラダストレイヤー -->
+  <div id="ambient-aurora-layer" class="ambient-aurora" aria-hidden="true"></div>
+  <div id="dust-layer" aria-hidden="true"></div>
+
+  <!-- 前面：カードや文字の上から半透明で透けて舞い落ちる季節ヴェールレイヤー -->
+  <div id="foreground-veil-layer" aria-hidden="true"></div>
+
+  <!-- ルーム合言葉ログインモーダル（iPhone/Android両対応・日本語漢字IME入力＆CSS伏せ字マスク） -->
+  <div id="login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-gradient-to-br from-[#FFF0F5]/95 via-[#FFF9EB]/95 to-[#FFE4EC]/95 backdrop-blur-md p-4">
+    <div class="gold-card w-full max-w-md rounded-3xl p-6 text-center space-y-5">
+      <div class="glass-showcase w-36 h-36 mx-auto flex items-center justify-center p-2">
+        <div id="login-mascot-preview" class="w-32 h-32"></div>
+      </div>
+
+      <div class="space-y-1.5">
+        <span class="inline-block gold-badge text-[11px] font-black px-3.5 py-1 rounded-full">
+          ✨ MY WISH LIST &amp; DRESS-UP ♡
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-black tracking-wide gold-3d-text font-mincho">
+          SK Wish List 100
+        </h1>
+        <p class="text-xs text-[#7A5F6B] leading-relaxed">
+          合言葉を入力すると、クラウドでリストと<br>
+          プリンセス衣装クローゼットを同期できるよ♪
+        </p>
+      </div>
+
+      <form id="login-form" class="space-y-3 text-left">
+        <div>
+          <label for="login-passkey" class="block text-xs font-bold text-[#3E2A33] mb-1">
+            ルーム合言葉（漢字・ひらがな・英数字OK）
+          </label>
+          <div class="relative flex items-center">
+            <input
+              type="text"
+              id="login-passkey"
+              value=""
+              placeholder="秘密の合言葉を入力（非表示）"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              required
+              class="ime-masked w-full bg-white/85 border-2 border-pink-200 focus:border-[#FF6B9D] rounded-2xl pl-4 pr-12 py-3 text-sm font-bold text-center tracking-widest outline-none transition"
+            />
+            <button
+              type="button"
+              id="login-eye-btn"
+              aria-label="合言葉の表示切替"
+              class="absolute right-3 w-8 h-8 rounded-xl text-[#7A5F6B] hover:text-[#E84379] hover:bg-pink-50 flex items-center justify-center transition"
+            >
+              🙈
+            </button>
+          </div>
+          <p class="text-[11px] text-[#7A5F6B] mt-1.5 text-center leading-relaxed">
+            ※入力中は伏せ字表示（🙈タップで文字確認）になります<br>
+            ※iPhone・Androidどちらでも日本語変換のまま入力できます♡
+          </p>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#FF6B9D] to-[#FF8E72] text-white font-black text-sm shadow-md hover:opacity-95 active:scale-98 transition"
+        >
+          ✨ この合言葉で開く
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ヘッダー -->
+  <header class="sticky top-0 z-30 bg-white/75 backdrop-blur-md border-b-2 border-amber-300/70 shadow-2xs w-full">
+    <div class="max-w-4xl mx-auto px-3 py-2 flex items-center justify-between gap-1.5">
+      <div class="flex items-center gap-1.5 min-w-0">
+        <span class="text-lg shrink-0">👑</span>
+        <h1 class="text-base sm:text-lg font-black tracking-wide gold-3d-text font-mincho truncate">
+          SK Wish List 100
+        </h1>
+      </div>
+
+      <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+        <!-- ホーム画面に追加ボタン（PWA起動時は「アプリ版起動中✨」バッジに切替） -->
+        <button type="button" id="btn-install-pwa" class="flex items-center gap-1 bg-gradient-to-b from-[#FFFDF2] via-[#FFF3C4] to-[#F3D27A] text-[#4A3208] border border-amber-400/90 px-2.5 py-1.5 rounded-full text-[11px] font-black shadow-2xs active:scale-95 transition">
+          <span>📲</span>
+          <span id="install-btn-label" class="hidden min-[380px]:inline">ホーム画面に追加</span>
+          <span id="install-btn-label-short" class="min-[380px]:hidden">追加</span>
+        </button>
+
+        <!-- 使い方・iPhone対応ガイドボタン -->
+        <button type="button" id="btn-help" aria-label="使い方" class="flex items-center gap-1 bg-pink-50/95 hover:bg-pink-100 text-[#E84379] border border-pink-200 px-2.5 py-1.5 rounded-full text-[11px] font-black active:scale-95 transition">
+          <span>❓</span>
+          <span class="hidden sm:inline">使い方</span>
+        </button>
+
+        <!-- プリンセス図鑑ボタン -->
+        <button type="button" id="btn-dex" class="flex items-center gap-1 gold-badge px-2.5 py-1.5 rounded-full text-[11px] font-black active:scale-95 transition">
+          <span>📖</span>
+          <span>図鑑</span>
+        </button>
+
+        <!-- プライバシー配慮：文字なしの緑ドット＋季節アイコンのみ（12月は雪だるま⛄、未接続はグレー＋☁️） -->
+        <button type="button" id="btn-sync" aria-label="接続ステータス" class="flex items-center justify-center bg-white/90 hover:bg-gray-50 border border-gray-200 px-2.5 py-1.5 rounded-full shadow-2xs transition">
+          <span id="sync-dot" class="w-2.5 h-2.5 rounded-full bg-gray-400"></span>
+          <span id="sync-season-emoji" class="ml-1.5 text-sm leading-none select-none">☁️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- クラウド未接続時のうるうる涙目マスコット案内バナー -->
+  <div id="offline-banner" class="hidden relative z-20 w-full max-w-4xl mx-auto px-3.5 pt-3">
+    <div class="gold-card rounded-3xl p-4 border-2 border-pink-300 flex items-center gap-3.5 shadow-md">
+      <div id="offline-teary-mascot" class="w-20 h-20 shrink-0 mascot-float"></div>
+      <div class="flex-1 min-w-0 space-y-1.5">
+        <div class="flex items-center gap-1.5">
+          <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-pink-100 text-[#E84379]">☁️ オフライン</span>
+          <span class="text-xs font-black text-[#3E2A33]">しゅん…まだ繋がってないよ…🥺</span>
+        </div>
+        <p id="offline-banner-msg" class="text-xs font-bold text-[#6E470B] leading-relaxed">
+          しゅん…いまサーバーに繋がってないみたい…🥺 合言葉を入れてオンラインにしてねっ！
+        </p>
+        <div class="flex flex-wrap gap-2 pt-0.5">
+          <button type="button" id="btn-offline-open-login" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#FF6B9D] to-[#FF8E72] text-white text-[11px] font-black shadow-2xs active:scale-95 transition">
+            🔑 合言葉を入れて接続♡
+          </button>
+          <button type="button" id="btn-offline-retry" class="px-3 py-1.5 rounded-full bg-white/90 border border-pink-200 text-[#E84379] text-[11px] font-black hover:bg-pink-50 active:scale-95 transition">
+            🔄 再接続する
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- メインコンテンツ -->
+  <main class="relative z-10 w-full max-w-4xl mx-auto px-3.5 pt-3.5 space-y-4">
+
+    <!-- 季節・特別イベントステータスバー（月ごとの四季は自動限定！獲得済みイベント背景のみ切替可） -->
+    <section id="season-status-bar" class="w-full frosted-panel rounded-2xl px-3.5 py-2.5 border border-amber-300/90 shadow-2xs flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span id="season-bar-icon" class="text-xl shrink-0">⛄</span>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span id="season-bar-badge" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-pink-100/90 text-[#E84379]">今月の季節背景</span>
+            <span id="season-bar-title" class="text-xs font-black text-[#3E2A33] truncate">季節テーマ自動連動中</span>
+          </div>
+          <p id="season-bar-desc" class="text-[11px] font-bold text-[#7A5F6B] truncate">カレンダーに合わせて四季と特別記念日に自動で変わるよ♡</p>
+        </div>
+      </div>
+      <button type="button" id="btn-open-season-from-bar" class="shrink-0 text-[11px] font-black text-[#6E470B] bg-gradient-to-b from-[#FFFDF2] to-[#FCE8A6] border border-amber-400/80 px-2.5 py-1 rounded-full shadow-2xs active:scale-95 transition">
+        🎁 限定背景 (<span id="unlocked-bg-count">0</span>/8)
+      </button>
+    </section>
+
+    <!-- 説明書バナー -->
+    <section id="guide-banner" class="w-full frosted-panel rounded-2xl p-3.5 border border-amber-200/90 shadow-2xs">
+      <div class="flex items-start gap-2.5">
+        <span class="text-lg shrink-0 mt-0.5">💌</span>
+        <div class="flex-1 space-y-1">
+          <p class="text-xs font-bold text-[#3E2A33] leading-relaxed">
+            したいコトを気軽に書いていこう！達成したらメモも忘れずにね！<br>
+            事後で追加しても怒られないよ！ハートちゃんは1個達成する度に成長するよ。<span class="text-[#E84379] font-black">10個で超進化！</span>早く成長させてね！
+          </p>
+          <p class="text-[11px] font-bold text-[#6E470B]">
+            📱 iPhone・Androidどちらでも同じデザイン＆日本語変換で使えます。「📲 ホーム画面に追加」から全画面アプリのように使えます♡
+          </p>
+        </div>
+        <button type="button" id="btn-close-banner" aria-label="閉じる" class="shrink-0 text-pink-400 hover:text-[#FF6B9D] text-xs font-bold px-1">
+          ✕
+        </button>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 min-[860px]:grid-cols-12 gap-4 items-start">
+
+      <!-- 左カラム：ハートちゃん育成ガラスショーケース＆クローゼット -->
+      <section class="w-full min-[860px]:col-span-5 gold-card rounded-3xl p-4 sm:p-5 relative overflow-hidden">
+        <div class="absolute -left-10 -top-10 w-64 h-64 rounded-full sunburst-rays opacity-80 pointer-events-none"></div>
+        <div class="absolute right-3 top-2.5 text-amber-500/80 text-xl select-none pointer-events-none">✦</div>
+        <div class="absolute left-3 bottom-2.5 text-pink-300/80 text-xl select-none pointer-events-none">♡</div>
+
+        <div class="relative z-10 flex flex-col items-center text-center space-y-3">
+          <!-- ガラスショーケース枠 -->
+          <button type="button" id="btn-pet-mascot" aria-label="キャラクターをなでる" class="glass-showcase w-48 h-52 pt-2 pb-3 px-2 flex flex-col items-center justify-between focus:outline-none group">
+            <div id="showcase-sparkle-layer" class="absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+            <div class="w-20 h-1 rounded-full bg-gradient-to-r from-transparent via-amber-400 to-transparent opacity-85"></div>
+            <div id="mascot-container" class="relative z-10 w-40 h-40 mascot-float flex items-center justify-center"></div>
+            <div class="absolute bottom-3 w-36 h-6 rounded-full bg-gradient-to-b from-[#FFF3B0] via-[#D49B2A] to-[#7A500B] border border-[#FFFBE0] shadow-md"></div>
+            <span class="relative z-20 gold-badge text-[10px] font-black px-3.5 py-0.5 rounded-full">
+              タップでなでる♡
+            </span>
+          </button>
+
+          <!-- クローゼット着せ替えアクションボタン -->
+          <button type="button" id="btn-open-closet" class="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#FF6B9D] via-[#FF7EB3] to-[#D4AF37] text-white font-black text-xs sm:text-sm shadow-sm flex items-center justify-center gap-2 active:scale-98 transition">
+            <span>👗</span>
+            <span>クローゼット着せ替え（衣装 <span id="closet-unlocked-count">1</span>/11・装飾 <span id="closet-acc-count">0</span>/100）</span>
+          </button>
+
+          <!-- レベル・現在着用中の衣装バッジ -->
+          <div class="flex flex-wrap items-center justify-center gap-1.5">
+            <span id="badge-level-name" class="gold-badge text-xs font-black px-3.5 py-1 rounded-full">
+              Lv.0｜ふわふわベビー＆ハートリボン
+            </span>
+            <span id="badge-next-super" class="text-[11px] font-black text-[#6E470B] bg-gradient-to-b from-[#FFFDF2] to-[#FCE8A6] border border-amber-400/80 px-2.5 py-0.5 rounded-full shadow-2xs">
+              次の衣装解放(Lv.10)まであと 10個！
+            </span>
+          </div>
+
+          <!-- 着用衣装の説明 -->
+          <p id="mascot-desc" class="text-[11px] font-bold text-[#7A5F6B] leading-relaxed px-1">
+            マイメロ風たれ耳フード×シェリーメイ風ふわふわぬいぐるみ♡ 1個ごとに装飾品、10個ごとにプリンセス衣装が解放されるよ！
+          </p>
+
+          <!-- 1,500パターンの優しい労い吹き出し -->
+          <div class="w-full bg-white/80 backdrop-blur-sm border border-amber-300/90 rounded-2xl px-3.5 py-3 shadow-2xs relative">
+            <p id="mascot-speech" class="text-xs sm:text-sm font-bold text-[#3E2A33] leading-relaxed">
+              「今日もここまでよく頑張ったね♡ まずは1つ目の『したいコト』を気楽に書いてみよう♪」
+            </p>
+            <div class="mt-1.5 flex items-center justify-between text-[10px] font-bold text-[#7A5F6B]">
+              <span>💌 タップで優しい言葉をきく（1,500パターン）</span>
+              <span id="speech-mood-tag" class="text-[#E84379] bg-pink-50/90 px-2 py-0.5 rounded-full">癒やしモード♡</span>
+            </div>
+          </div>
+
+          <!-- 達成度ゲージ -->
+          <div class="w-full space-y-1 pt-0.5 text-left">
+            <div class="flex justify-between items-end text-xs font-bold">
+              <span class="text-[#7A5F6B]">現在のレベル（女神Lv.100目標）</span>
+              <span class="text-[#C5912C] text-sm font-black">
+                Lv.<span id="stat-done">0</span>
+                <span class="text-xs font-bold text-[#7A5F6B]">（登録 <span id="stat-total">0</span> / 100個）</span>
+              </span>
+            </div>
+            <div class="w-full h-4 bg-gradient-to-b from-amber-100/85 to-pink-100/75 rounded-full overflow-hidden p-0.5 border border-amber-400/80 shadow-inner">
+              <div id="progress-fill" class="h-full rounded-full bg-gradient-to-b from-[#FFF7CC] via-[#F6D365] to-[#C5912C] border border-white/80 transition-all duration-500 ease-out" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右カラム：追加フォーム＆リスト -->
+      <div class="w-full min-[860px]:col-span-7 space-y-4">
+
+        <!-- 新規追加フォーム -->
+        <section class="w-full frosted-panel rounded-3xl p-4 border border-amber-200/80 shadow-2xs space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-xs font-black text-[#3E2A33]">✍️ 新しい「したいコト」を追加</h2>
+            <span id="stat-remain" class="text-[11px] font-black text-[#E84379] bg-pink-50/90 px-2.5 py-0.5 rounded-full">
+              100個まであと 100個！
+            </span>
+          </div>
+
+          <form id="add-item-form" class="space-y-2">
+            <div class="flex gap-2">
+              <input
+                type="text"
+                id="input-new-title"
+                placeholder="例：夜景の見えるカフェに行く♡（事後追加もOK！）"
+                required
+                class="flex-1 min-w-0 bg-white/80 border border-pink-200 focus:border-[#FF6B9D] focus:ring-2 focus:ring-pink-200 rounded-2xl px-3.5 py-2.5 text-sm font-medium outline-none transition"
+              />
+              <button
+                type="submit"
+                class="shrink-0 bg-gradient-to-r from-[#FF6B9D] to-[#FF8E72] hover:opacity-95 active:scale-95 text-white font-black px-4 py-2.5 rounded-2xl text-sm shadow-xs transition"
+              >
+                ＋追加
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <input
+                type="text"
+                id="input-new-memo"
+                placeholder="達成メモ・場所・感想など（任意）"
+                class="flex-1 min-w-0 bg-white/75 border border-gray-200 focus:border-pink-300 rounded-xl px-3 py-1.5 text-xs outline-none transition"
+              />
+              <label class="shrink-0 inline-flex items-center gap-1.5 text-xs font-bold text-[#7A5F6B] cursor-pointer select-none px-2 py-1 rounded-xl hover:bg-pink-50/70">
+                <input type="checkbox" id="input-new-done" class="accent-[#FF6B9D] w-4 h-4 rounded" />
+                <span>すでに達成済み</span>
+              </label>
+            </div>
+          </form>
+        </section>
+
+        <!-- フィルター＆検索バー -->
+        <section class="w-full space-y-2">
+          <div class="flex frosted-panel p-1 rounded-2xl border border-pink-100 shadow-2xs w-full">
+            <button type="button" data-filter="all" class="filter-tab flex-1 py-2 text-xs font-black rounded-xl transition bg-[#FF6B9D] text-white shadow-2xs">
+              すべて (<span id="count-all">0</span>)
+            </button>
+            <button type="button" data-filter="todo" class="filter-tab flex-1 py-2 text-xs font-bold rounded-xl transition text-[#7A5F6B]">
+              未達成 (<span id="count-todo">0</span>)
+            </button>
+            <button type="button" data-filter="done" class="filter-tab flex-1 py-2 text-xs font-bold rounded-xl transition text-[#7A5F6B]">
+              達成済み♡ (<span id="count-done">0</span>)
+            </button>
+          </div>
+
+          <div class="relative w-full">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-pink-400 text-sm">🔍</span>
+            <input
+              type="text"
+              id="input-search"
+              placeholder="キーワードでメモや予定を検索..."
+              class="w-full frosted-panel border border-pink-100 focus:border-[#FF6B9D] rounded-2xl pl-9 pr-8 py-2 text-xs sm:text-sm outline-none shadow-2xs transition"
+            />
+            <button type="button" id="btn-clear-search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xs font-bold">
+              ✕
+            </button>
+          </div>
+        </section>
+
+        <!-- リスト一覧 -->
+        <section id="wish-list-container" class="w-full space-y-2.5"></section>
+
+        <!-- 0件・検索空状態表示 -->
+        <div id="empty-state" class="w-full text-center py-10 px-4 frosted-panel rounded-3xl border border-dashed border-amber-300 space-y-1.5">
+          <p class="text-3xl">🎀✨</p>
+          <p id="empty-title" class="text-sm font-black text-[#3E2A33]">まだリストは0件だよ！</p>
+          <p id="empty-subtitle" class="text-xs font-bold text-[#7A5F6B]">上のフォームから「したいコト」を気軽に書いていこう♡</p>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- 📲 ホーム画面に追加モーダル（iPhone Safari・Android Chrome 両対応ステップガイド＋ネイティブインストール） -->
+  <div id="install-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+    <div class="gold-card w-full max-w-md rounded-3xl p-5 space-y-3.5 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-amber-200 pb-2.5">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">📲</span>
+          <h3 class="text-base font-black text-[#3E2A33]">ホーム画面に追加する手順</h3>
+        </div>
+        <button type="button" id="btn-close-install" class="w-8 h-8 rounded-full bg-pink-50 text-[#7A5F6B] hover:bg-pink-100 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <div class="bg-gradient-to-r from-[#FFF8E7] to-[#FFF0F6] p-3.5 rounded-2xl border border-amber-200 space-y-1">
+        <p class="text-xs font-black text-[#6E470B]">✨ アプリのように全画面でサッと開けるよ！</p>
+        <p class="text-[11px] font-bold text-[#7A5F6B] leading-relaxed">
+          iPhoneでもAndroidでも同じデザイン・キラキラ演出・日本語入力でそのまま動きます。ホーム画面に追加するとブラウザの枠が消えて本物のアプリみたいに使えるよ♡
+        </p>
+      </div>
+
+      <!-- Android / Chrome ネイティブインストール対応時のみ表示される直接ボタン -->
+      <div id="native-install-box" class="hidden">
+        <button type="button" id="btn-trigger-native-install" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#FF6B9D] via-[#FF8E72] to-[#D4AF37] text-white font-black text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 active:scale-98 transition">
+          <span>✨</span>
+          <span>ワンタップでホーム画面にインストール！</span>
+        </button>
+      </div>
+
+      <!-- iPhone (Safari) 手順カード -->
+      <div class="bg-white/90 rounded-2xl p-3.5 border border-pink-200 space-y-2">
+        <div class="flex items-center gap-1.5">
+          <span class="text-sm">🍎</span>
+          <h4 class="text-xs font-black text-[#E84379]">iPhone（Safari）での追加方法</h4>
+        </div>
+        <ol class="text-xs font-bold text-[#3E2A33] space-y-1.5 pl-4 list-decimal leading-relaxed">
+          <li>画面いちばん下の真ん中にある<strong>共有ボタン（□に↑マーク）</strong>をタップ</li>
+          <li>メニューを少し下にスクロールして<strong>「ホーム画面に追加」</strong>をタップ</li>
+          <li>右上の<strong>「追加」</strong>をタップすれば完了！ホーム画面にアイコンができるよ♡</li>
+        </ol>
+      </div>
+
+      <!-- Android (Chrome) 手順カード -->
+      <div class="bg-white/90 rounded-2xl p-3.5 border border-amber-200 space-y-2">
+        <div class="flex items-center gap-1.5">
+          <span class="text-sm">🤖</span>
+          <h4 class="text-xs font-black text-[#C5912C]">Android（Chrome）での追加方法</h4>
+        </div>
+        <ol class="text-xs font-bold text-[#3E2A33] space-y-1.5 pl-4 list-decimal leading-relaxed">
+          <li>画面右上の<strong>メニューボタン（⋮）</strong>をタップ</li>
+          <li><strong>「ホーム画面に追加」</strong>または<strong>「アプリをインストール」</strong>をタップ</li>
+          <li>確認画面で<strong>「追加 / インストール」</strong>をタップすれば完了！</li>
+        </ol>
+      </div>
+
+      <button type="button" id="btn-ok-install" class="w-full py-2.5 rounded-2xl bg-[#3E2A33] text-white text-xs font-black shadow-xs">
+        とじる♡
+      </button>
+    </div>
+  </div>
+
+  <!-- 🎁 限定イベント背景コレクションモーダル（イベント日に訪問して獲得した背景のみ切替可！） -->
+  <div id="season-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+    <div class="gold-card w-full max-w-md rounded-3xl p-5 space-y-3 max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-amber-200 pb-2.5 shrink-0">
+        <div>
+          <h3 class="text-base font-black text-[#3E2A33]">🎁 限定イベント背景コレクション</h3>
+          <p class="text-[11px] font-bold text-[#7A5F6B]">特別イベント日に開いて獲得した背景だけ着せ替えできるよ♡</p>
+        </div>
+        <button type="button" id="btn-close-season" class="w-8 h-8 rounded-full bg-pink-50 text-[#7A5F6B] hover:bg-pink-100 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <button type="button" id="btn-season-auto" class="w-full py-2.5 px-3 rounded-2xl bg-gradient-to-r from-[#FF6B9D] to-[#D4AF37] text-white font-black text-xs shadow-xs flex items-center justify-center gap-1.5 shrink-0 active:scale-98 transition">
+        <span>📅</span>
+        <span>現在の季節・イベント（カレンダー自動）に戻す</span>
+      </button>
+
+      <div id="season-grid" class="space-y-2 overflow-y-auto pr-1 py-1"></div>
+    </div>
+  </div>
+
+  <!-- 👗 プリンセス衣装＆小さな装飾品クローゼット（2タブ・自由着せ替えモーダル） -->
+  <div id="closet-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+    <div class="gold-card w-full max-w-md rounded-3xl p-5 space-y-3 max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-amber-200 pb-2.5 shrink-0">
+        <div>
+          <h3 class="text-base font-black text-[#3E2A33]">👗 着せ替えクローゼット</h3>
+          <p class="text-[11px] font-bold text-[#7A5F6B]">ドレスと小さな装飾品を自由に組み合わせてお着替え♡</p>
+        </div>
+        <button type="button" id="btn-close-closet" class="w-8 h-8 rounded-full bg-pink-50 text-[#7A5F6B] hover:bg-pink-100 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <div class="flex bg-pink-50/90 p-1 rounded-2xl border border-pink-200 shrink-0">
+        <button type="button" id="tab-closet-dresses" class="flex-1 py-2 text-xs font-black rounded-xl transition bg-gradient-to-r from-[#FF6B9D] to-[#FF8E72] text-white shadow-2xs">
+          👗 プリンセスドレス (11着)
+        </button>
+        <button type="button" id="tab-closet-accs" class="flex-1 py-2 text-xs font-bold rounded-xl transition text-[#7A5F6B]">
+          🎀 小さな装飾品 (100種)
+        </button>
+      </div>
+
+      <div id="acc-toolbar" class="hidden items-center justify-between bg-amber-50/90 border border-amber-200 rounded-xl px-3 py-1.5 text-[11px] font-bold shrink-0">
+        <span class="text-[#6E470B]">着用中: <strong id="acc-equipped-num">0</strong>個（タップでON/OFF）</span>
+        <button type="button" id="btn-acc-clear" class="text-[#E84379] hover:underline font-black">すべて外す</button>
+      </div>
+
+      <div id="closet-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 overflow-y-auto pr-1 py-1"></div>
+    </div>
+  </div>
+
+  <!-- 📖 進化ずかんモーダル（Lv.60以降は黒シルエット！） -->
+  <div id="dex-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+    <div class="bg-white/95 backdrop-blur-md w-full max-w-md rounded-3xl p-5 border-2 border-pink-200 shadow-xl space-y-3 max-h-[86vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-pink-100 pb-2.5 shrink-0">
+        <h3 class="text-base font-black text-[#3E2A33]">📖 プリンセス衣装ずかん</h3>
+        <button type="button" id="btn-close-dex" class="w-8 h-8 rounded-full bg-pink-50 text-[#7A5F6B] hover:bg-pink-100 flex items-center justify-center font-bold">✕</button>
+      </div>
+      <p class="text-[11px] font-bold text-[#7A5F6B] shrink-0 leading-relaxed">
+        10個達成するごとに歴代プリンセス衣装がクローゼットに追加！<br>
+        <span class="text-[#E84379]">※Lv.60以降のドレスは達成するまで謎の黒シルエット…！</span>
+      </p>
+      <div id="dex-grid" class="grid grid-cols-3 gap-2.5 overflow-y-auto pr-1 py-1"></div>
+    </div>
+  </div>
+
+  <!-- レベルアップ・新アイテム＆ドレスアンロックお祝いモーダル -->
+  <div id="levelup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-xs p-4">
+    <div class="gold-card w-full max-w-sm rounded-3xl p-6 text-center space-y-4 relative overflow-hidden">
+      <div class="absolute inset-0 sunburst-rays opacity-45 pointer-events-none"></div>
+      <div id="levelup-badge" class="relative z-10 inline-block gold-badge text-xs font-black px-4 py-1 rounded-full">
+        ✨ LEVEL UP! 新しい装飾品をゲット ✨
+      </div>
+      <div id="levelup-mascot" class="relative z-10 w-44 h-44 mx-auto flex items-center justify-center"></div>
+      <div class="relative z-10 space-y-1">
+        <h3 id="levelup-title" class="text-lg font-black text-[#E84379]">Lv.1 ふわふわベビー＆ハートリボン</h3>
+        <p id="levelup-desc" class="text-xs font-bold text-[#7A5F6B] leading-relaxed">新しい小さな装飾品をゲットしたよ！</p>
+      </div>
+      <div class="relative z-10 bg-white/90 rounded-2xl p-3 border border-amber-200 text-xs font-bold text-[#3E2A33] space-y-1">
+        <p id="levelup-item-label" class="text-[#E84379] font-black">達成おめでとう♡</p>
+        <p id="levelup-gentle-msg" class="text-[11px] text-[#6E470B] leading-relaxed"></p>
+      </div>
+      <button type="button" id="btn-close-levelup" class="relative z-10 w-full py-3 rounded-2xl bg-gradient-to-r from-[#FF6B9D] via-[#FF8E72] to-[#D4AF37] text-white font-black text-sm shadow-md active:scale-98 transition">
+        やったー！閉じる♡
+      </button>
+    </div>
+  </div>
+
+  <!-- 編集モーダル -->
+  <div id="edit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-xs p-4">
+    <div class="bg-white/95 backdrop-blur-md w-full max-w-md rounded-3xl p-5 border-2 border-pink-200 shadow-xl space-y-4">
+      <div class="flex items-center justify-between border-b border-pink-100 pb-3">
+        <h3 class="text-base font-black text-[#3E2A33]">✏️ No.<span id="edit-no">1</span> を編集する</h3>
+        <button type="button" id="btn-close-edit" class="w-8 h-8 rounded-full bg-pink-50 text-[#7A5F6B] hover:bg-pink-100 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <form id="edit-item-form" class="space-y-3.5">
+        <input type="hidden" id="edit-id" />
+        <div>
+          <label class="block text-xs font-bold text-[#7A5F6B] mb-1">したいコトのタイトル</label>
+          <input type="text" id="edit-title" required class="w-full bg-[#FFF9FA] border border-pink-200 focus:border-[#FF6B9D] rounded-2xl px-3.5 py-2.5 text-sm font-bold outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[#7A5F6B] mb-1">達成メモ・感想・約束</label>
+          <textarea id="edit-memo" rows="3" placeholder="達成したときの感想や思い出を残そう♡" class="w-full bg-[#FFF9FA] border border-pink-200 focus:border-[#FF6B9D] rounded-2xl px-3.5 py-2 text-xs sm:text-sm outline-none resize-none"></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#7A5F6B] mb-1">達成日・予定日</label>
+            <input type="date" id="edit-date" class="w-full bg-[#FFF9FA] border border-pink-200 focus:border-[#FF6B9D] rounded-xl px-3 py-2 text-xs font-bold outline-none" />
+          </div>
+          <div class="flex items-end">
+            <label class="w-full flex items-center justify-center gap-2 bg-pink-50 border border-pink-200 rounded-xl py-2 px-3 cursor-pointer select-none">
+              <input type="checkbox" id="edit-done" class="accent-[#FF6B9D] w-4 h-4" />
+              <span class="text-xs font-bold text-[#E84379]">達成済みにする♡</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-pink-100">
+          <div class="flex gap-1.5">
+            <button type="button" id="btn-move-up" class="px-3 py-1.5 bg-gray-100 hover:bg-gray-200 rounded-xl text-xs font-bold text-gray-700">↑ 上へ</button>
+            <button type="button" id="btn-move-down" class="px-3 py-1.5 bg-gray-100 hover:bg-gray-200 rounded-xl text-xs font-bold text-gray-700">↓ 下へ</button>
+          </div>
+          <button type="button" id="btn-delete-item" class="px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-500 rounded-xl text-xs font-bold transition">🗑️ 削除する</button>
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button type="button" id="btn-cancel-edit" class="flex-1 py-2.5 rounded-2xl border border-gray-200 text-xs font-bold text-gray-600 hover:bg-gray-50">キャンセル</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-2xl bg-gradient-to-r from-[#FF6B9D] to-[#FF8E72] text-white text-xs font-black shadow-sm">保存する♡</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 説明書モーダル（iPhone / Android 共通表示＆ホーム画面追加案内付き） -->
+  <div id="help-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-xs p-4">
+    <div class="bg-white/95 backdrop-blur-md w-full max-w-md rounded-3xl p-5 border-2 border-pink-200 shadow-xl space-y-3.5 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-pink-100 pb-3">
+        <h3 class="text-base font-black text-[#3E2A33]">💌 SK Wish List 100 のあそびかた</h3>
+        <button type="button" id="btn-close-help" class="w-8 h-8 rounded-full bg-pink-50 text-[#7A5F6B] hover:bg-pink-100 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <div class="bg-gradient-to-br from-[#FFF5F8] to-[#FFE8F0] p-3.5 rounded-2xl border border-pink-200">
+        <p class="text-xs sm:text-sm font-bold text-[#3E2A33] leading-relaxed">
+          したいコトを気軽に書いていこう！達成したらメモも忘れずにね！<br>
+          事後で追加しても怒られないよ！ハートちゃんは1個達成する度に成長するよ。<span class="text-[#E84379] font-black">10個で超進化！</span>早く成長させてね！
+        </p>
+      </div>
+
+      <div class="bg-gradient-to-r from-[#FFFDF2] to-[#FCE8A6]/45 p-3.5 rounded-2xl border border-amber-300/80 space-y-1.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-black text-[#6E470B]">📱 iPhone・Android 共通＆アプリ化</span>
+          <button type="button" id="btn-help-to-install" class="text-[11px] font-black text-white bg-gradient-to-r from-[#FF6B9D] to-[#D4AF37] px-2.5 py-1 rounded-full shadow-2xs active:scale-95 transition">
+            📲 追加手順を見る
+          </button>
+        </div>
+        <p class="text-[11px] font-bold text-[#3E2A33] leading-relaxed">
+          iPhone（Safari）でもAndroid（Chrome）でも同じデザイン・キラキラ演出・日本語の合言葉入力でそのまま使えるよ！上部の<strong>「📲 ホーム画面に追加」</strong>からホーム画面に登録すると、全画面アプリのようにサッと開けます♡
+        </p>
+      </div>
+
+      <ul class="text-xs text-[#7A5F6B] space-y-2 leading-relaxed">
+        <li>🌸 <strong>四季オート連動＆限定イベント背景：</strong>1〜12月の四季はカレンダーに合わせて自動で移り変わり、右上のステータスバッジも季節アイコン（12月は雪だるま⛄など）に変化！さらにお正月・バレンタイン・ひな祭り・ホワイトデー・七夕・ハロウィン・クリスマス・大晦日の当日に開くと、<strong>限定イベント背景</strong>をゲットできるよ🎁</li>
+        <li>🎀 <strong>1個ごとに小さな装飾品（全100種）：</strong>達成するたびにヘアアクセ・イヤリング・ティアラ・おともだち・羽根などがクローゼットに追加されるよ！</li>
+        <li>👗 <strong>10個ごとにプリンセス衣装（全11着）：</strong>白雪姫風・シンデレラ風・オーロラ姫風…など豪華ドレスが解放！好きな組み合わせで自由に着せ替え可能♪</li>
+        <li>💌 <strong>1,500パターンの優しいメッセージ：</strong>キャラをタップすると、季節や毎日の頑張りにそっと寄り添う優しい言葉をかけてくれるよ♡</li>
+      </ul>
+
+      <button type="button" id="btn-ok-help" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-[#FF6B9D] to-[#FF8E72] text-white text-xs font-black shadow-xs">
+        わかった♡
+      </button>
+    </div>
+  </div>
+
+  <!-- 共有・同期・リセットモーダル -->
+  <div id="sync-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-xs p-4">
+    <div class="bg-white/95 backdrop-blur-md w-full max-w-md rounded-3xl p-5 border-2 border-pink-200 shadow-xl space-y-4">
+      <div class="flex items-center justify-between border-b border-pink-100 pb-3">
+        <h3 class="text-base font-black text-[#3E2A33]">🟢 クラウド同期・ルーム設定</h3>
+        <button type="button" id="btn-close-sync" class="w-8 h-8 rounded-full bg-pink-50 text-[#7A5F6B] hover:bg-pink-100 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <div class="bg-gradient-to-r from-[#FFF5F8] to-[#FFF0F5] p-4 rounded-2xl border border-pink-200 space-y-2.5">
+        <p class="text-xs font-bold text-[#3E2A33] leading-relaxed">
+          同じ<strong class="text-[#E84379]">「合言葉」</strong>を入力すると、リストも着せ替えコーデもクラウド上で自動同期されるよ！（漢字・日本語OK）
+        </p>
+        <div class="bg-white rounded-xl p-3 border border-pink-200 flex items-center justify-between gap-2">
+          <div>
+            <span class="block text-[10px] font-bold text-[#7A5F6B]">現在の合言葉（伏せ字表示）</span>
+            <span id="display-room-key" data-masked="true" class="text-sm font-black text-[#E84379] tracking-widest">●●●●●●</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="btn-toggle-room-mask" class="w-8 h-8 rounded-xl bg-pink-50 hover:bg-pink-100 text-[#E84379] text-xs font-bold flex items-center justify-center transition">
+              🙈
+            </button>
+            <button type="button" id="btn-copy-room" class="bg-gradient-to-r from-[#FF6B9D] to-[#FF8E72] text-white text-xs font-black px-3 py-2 rounded-xl shadow-xs active:scale-95 transition">
+              📋 コピー
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <label class="block text-xs font-bold text-[#7A5F6B]">別の合言葉に切り替える（漢字・ひらがなOK）</label>
+        <div class="flex gap-2">
+          <div class="relative flex-1 flex items-center">
+            <input type="text" id="input-switch-room" value="" placeholder="新しい合言葉を入力..." autocomplete="off" class="ime-masked w-full bg-gray-50 border border-gray-200 focus:border-[#FF6B9D] rounded-xl pl-3 pr-9 py-2 text-xs font-bold tracking-widest outline-none" />
+            <button type="button" id="btn-switch-eye" class="absolute right-2 text-xs text-[#7A5F6B]">🙈</button>
+          </div>
+          <button type="button" id="btn-do-switch-room" class="px-4 py-2 bg-[#3E2A33] text-white rounded-xl text-xs font-bold">切替</button>
+        </div>
+      </div>
+
+      <div class="pt-2 border-t border-pink-100 flex items-center justify-between">
+        <span class="text-[11px] font-bold text-[#7A5F6B]">リストを空（0件）からやり直す：</span>
+        <button type="button" id="btn-reset-all" class="px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-500 rounded-xl text-xs font-bold transition">
+          🗑️ 0件にリセット
+        </button>
+      </div>
+
+      <div id="sync-modal-toast" class="hidden text-center text-xs font-bold text-[#E84379] bg-pink-50 py-2 px-3 rounded-xl border border-pink-200"></div>
+    </div>
+  </div>
+
+  <!-- 画面下部トースト -->
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
+    <div class="bg-[#3E2A33]/95 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 whitespace-nowrap">
+      <span>💖</span>
+      <span id="toast-msg">同期しました！</span>
+    </div>
+  </div>
+
+  <!-- Firebase & Application Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // 合言葉の正規化（iPhoneの「〜」U+301C・Androidの「～」U+FF5E・半角「~」を統一し、ターゲット「無限ら～めん」を検証）
+    const TARGET_PASSPHRASE_NORM = "無限ら〜めん";
+    function normalizePassphrase(raw) {
+      return (raw || "")
+        .trim()
+        .replace(/[\uFF5E\u301C~～〜]/g, "〜");
+    }
+
+    function isValidPassphrase(raw) {
+      return normalizePassphrase(raw) === TARGET_PASSPHRASE_NORM;
+    }
+
+    function toSafeDocId(rawPass) {
+      const normalized = normalizePassphrase(rawPass);
+      const encoded = encodeURIComponent(normalized).replace(/%/g, "_");
+      return "room_" + encoded;
+    }
+
+    // ==========================================
+    // 1. 四季（1月〜12月・完全自動）＆限定イベント背景システム（イベント当日訪問でアンロック）
+    // ==========================================
+    const EVENT_THEMES = [
+      {
+        id: "evt_newyear",
+        category: "event",
+        dateLabel: "1月1日〜1月3日",
+        icon: "🎍",
+        statusEmoji: "🎍",
+        name: "お正月スペシャル・初日の出ゴールド",
+        desc: "紅白と黄金の初日の出がきらめく、おめでたい新春限定背景だよ🎍✨",
+        base: "#FFFBF0",
+        g1: "#FFD6DC",
+        g2: "#FFE999",
+        g3: "#FFC7D1",
+        aurora1: "rgba(255, 208, 0, 0.58)",
+        aurora2: "rgba(230, 57, 70, 0.32)",
+        aurora3: "rgba(255, 238, 150, 0.52)",
+        orb1: "rgba(255, 215, 0, 0.42)",
+        orb2: "rgba(255, 117, 143, 0.35)",
+        dotRgb: "212, 175, 55",
+        flakes: ["🎍", "🌸", "✨", "💛", "🪁"],
+        dusts: ["✦", "✧", "✨", "🌟"],
+        colors: ["#D4AF37", "#E63946", "#FFB703", "#FF8FA3"],
+        shootingStars: false
+      },
+      {
+        id: "evt_valentine",
+        category: "event",
+        dateLabel: "2月14日",
+        icon: "💝",
+        statusEmoji: "💝",
+        name: "バレンタインスペシャル・スイートショコラ",
+        desc: "甘いショコラローズとたくさんのハートが舞うバレンタイン限定仕様💝",
+        base: "#FFEFF4",
+        g1: "#FFC4D6",
+        g2: "#F5D0C0",
+        g3: "#FFAEC7",
+        aurora1: "rgba(255, 100, 155, 0.48)",
+        aurora2: "rgba(181, 101, 118, 0.35)",
+        aurora3: "rgba(255, 200, 150, 0.45)",
+        orb1: "rgba(255, 117, 166, 0.40)",
+        orb2: "rgba(255, 180, 190, 0.42)",
+        dotRgb: "232, 67, 121",
+        flakes: ["💝", "💖", "🍫", "💗", "🌹"],
+        dusts: ["♡", "♥", "✦", "✨"],
+        colors: ["#FF4D6D", "#FF758F", "#D4AF37", "#C9184A"],
+        shootingStars: false
+      },
+      {
+        id: "evt_hinamatsuri",
+        category: "event",
+        dateLabel: "3月3日",
+        icon: "🎎",
+        statusEmoji: "🎎",
+        name: "ひな祭りスペシャル・桃の花とぼんぼり",
+        desc: "やさしい桃の花とぼんぼりの灯りがともるひな祭り限定背景🎎🌸",
+        base: "#FFF2F7",
+        g1: "#FFD1E3",
+        g2: "#D8F3DC",
+        g3: "#FFECB8",
+        aurora1: "rgba(255, 160, 198, 0.52)",
+        aurora2: "rgba(165, 224, 185, 0.44)",
+        aurora3: "rgba(255, 215, 90, 0.45)",
+        orb1: "rgba(255, 175, 204, 0.44)",
+        orb2: "rgba(183, 228, 199, 0.42)",
+        dotRgb: "230, 120, 160",
+        flakes: ["🌸", "🎎", "🍡", "✨", "💗"],
+        dusts: ["✦", "🌸", "✧", "✨"],
+        colors: ["#FF8FAB", "#F72585", "#95D5B2", "#D4AF37"],
+        shootingStars: false
+      },
+      {
+        id: "evt_whiteday",
+        category: "event",
+        dateLabel: "3月14日",
+        icon: "🤍",
+        statusEmoji: "🤍",
+        name: "ホワイトデースペシャル・プラチナブルー",
+        desc: "純白のレースとサムシングブルーの宝石が輝くホワイトデー限定背景🤍💎",
+        base: "#EFF7FF",
+        g1: "#CCE8FF",
+        g2: "#FFF3D6",
+        g3: "#DCEBFF",
+        aurora1: "rgba(120, 214, 239, 0.52)",
+        aurora2: "rgba(255, 255, 255, 0.62)",
+        aurora3: "rgba(212, 175, 55, 0.42)",
+        orb1: "rgba(144, 224, 239, 0.44)",
+        orb2: "rgba(255, 230, 150, 0.36)",
+        dotRgb: "72, 202, 228",
+        flakes: ["🤍", "💎", "🕊️", "✨", "🩵"],
+        dusts: ["✦", "✧", "💎", "✨"],
+        colors: ["#48CAE4", "#90E0EF", "#D4AF37", "#A2D2FF"],
+        shootingStars: false
+      },
+      {
+        id: "evt_tanabata",
+        category: "event",
+        dateLabel: "7月7日",
+        icon: "🌌",
+        statusEmoji: "🌌",
+        name: "七夕スペシャル・天の川と願い星",
+        desc: "ミルキーウェイと流れ星が夜空いっぱいにきらめく七夕限定背景🌌🎋",
+        base: "#ECEFFF",
+        g1: "#CCD6FF",
+        g2: "#FFEDB3",
+        g3: "#DEC9FF",
+        aurora1: "rgba(120, 214, 239, 0.50)",
+        aurora2: "rgba(175, 160, 255, 0.48)",
+        aurora3: "rgba(255, 215, 90, 0.52)",
+        orb1: "rgba(160, 180, 255, 0.44)",
+        orb2: "rgba(255, 223, 107, 0.40)",
+        dotRgb: "120, 130, 220",
+        flakes: ["🎋", "⭐", "🌠", "✨", "💫"],
+        dusts: ["✦", "★", "☆", "✨"],
+        colors: ["#7209B7", "#4CC9F0", "#FFD166", "#D4AF37"],
+        shootingStars: true
+      },
+      {
+        id: "evt_halloween",
+        category: "event",
+        dateLabel: "10月31日",
+        icon: "🎃",
+        statusEmoji: "🎃",
+        name: "ハロウィンスペシャル・ロイヤルナイト",
+        desc: "魔法のランタンとロイヤルパープルが幻想的に輝くハロウィン限定背景🎃✨",
+        base: "#F5EEFF",
+        g1: "#E0C6FF",
+        g2: "#FFD8A8",
+        g3: "#EEC2FF",
+        aurora1: "rgba(157, 78, 221, 0.44)",
+        aurora2: "rgba(255, 158, 0, 0.38)",
+        aurora3: "rgba(247, 37, 133, 0.34)",
+        orb1: "rgba(180, 120, 240, 0.40)",
+        orb2: "rgba(255, 180, 90, 0.38)",
+        dotRgb: "157, 78, 221",
+        flakes: ["🎃", "🍬", "🦇", "✨", "🔮"],
+        dusts: ["✦", "✧", "✨", "🌟"],
+        colors: ["#9D4EDD", "#FF9E00", "#D4AF37", "#F72585"],
+        shootingStars: true
+      },
+      {
+        id: "evt_christmas",
+        category: "event",
+        dateLabel: "12月24日〜12月25日",
+        icon: "🎄",
+        statusEmoji: "🎄",
+        name: "クリスマススペシャル・聖夜のゴールドスノー",
+        desc: "聖夜のイルミネーションと粉雪・黄金のベルがきらめくクリスマス限定背景🎄✨",
+        base: "#FFF4F2",
+        g1: "#FFD4D4",
+        g2: "#D4F0E0",
+        g3: "#FFECB3",
+        aurora1: "rgba(255, 210, 0, 0.56)",
+        aurora2: "rgba(230, 57, 70, 0.34)",
+        aurora3: "rgba(46, 196, 182, 0.34)",
+        orb1: "rgba(255, 215, 0, 0.44)",
+        orb2: "rgba(255, 140, 150, 0.36)",
+        dotRgb: "212, 175, 55",
+        flakes: ["🎄", "❄️", "🔔", "✨", "🎁"],
+        dusts: ["❄️", "✦", "✨", "🌟"],
+        colors: ["#D4AF37", "#E63946", "#2D6A4F", "#FFB703"],
+        shootingStars: true
+      },
+      {
+        id: "evt_newyear_eve",
+        category: "event",
+        dateLabel: "12月31日",
+        icon: "🥂",
+        statusEmoji: "🥂",
+        name: "大晦日スペシャル・カウントダウンゴールド",
+        desc: "一年の思い出に感謝してシャンパンゴールドが舞う大晦日限定背景🥂✨",
+        base: "#FFFBF0",
+        g1: "#FAE09E",
+        g2: "#FFDCE8",
+        g3: "#FFEDB3",
+        aurora1: "rgba(255, 215, 90, 0.60)",
+        aurora2: "rgba(255, 183, 3, 0.42)",
+        aurora3: "rgba(255, 143, 163, 0.38)",
+        orb1: "rgba(255, 215, 0, 0.46)",
+        orb2: "rgba(255, 170, 190, 0.36)",
+        dotRgb: "212, 175, 55",
+        flakes: ["✨", "🥂", "💛", "🌟", "👑"],
+        dusts: ["✦", "✧", "✨", "🌟"],
+        colors: ["#D4AF37", "#FFB703", "#F4A261", "#FF758F"],
+        shootingStars: true
+      }
+    ];
+
+    const MONTHLY_SEASONS = [
+      {
+        month: 1,
+        id: "m_1",
+        category: "month",
+        dateLabel: "1月（冬）",
+        icon: "🎍",
+        statusEmoji: "🎍",
+        name: "1月・新春と紅白の梅の花",
+        desc: "澄んだ冬の空気にかわいい梅の花と金箔が舞う1月の背景だよ🎍🌸",
+        base: "#FFF3F6",
+        g1: "#FFD9E3",
+        g2: "#FFEEBA",
+        g3: "#FCD5CE",
+        aurora1: "rgba(255, 170, 190, 0.48)",
+        aurora2: "rgba(255, 215, 90, 0.44)",
+        aurora3: "rgba(255, 255, 255, 0.50)",
+        orb1: "rgba(255, 183, 197, 0.44)",
+        orb2: "rgba(255, 223, 107, 0.38)",
+        dotRgb: "212, 175, 55",
+        flakes: ["🌸", "❄️", "✨", "🎍"],
+        dusts: ["✦", "✧", "✨"],
+        colors: ["#FF758F", "#D4AF37", "#FFB3C6"],
+        shootingStars: false
+      },
+      {
+        month: 2,
+        id: "m_2",
+        category: "month",
+        dateLabel: "2月（早春）",
+        icon: "🍫",
+        statusEmoji: "🍫",
+        name: "2月・スイートメルヘンと春待ちハート",
+        desc: "甘くてやさしいピンクとほのかな春の気配を感じる2月の背景だよ🍫💖",
+        base: "#FFF0F5",
+        g1: "#FFD4E2",
+        g2: "#FFEBC2",
+        g3: "#F8C2D6",
+        aurora1: "rgba(255, 130, 155, 0.46)",
+        aurora2: "rgba(255, 205, 150, 0.42)",
+        aurora3: "rgba(255, 180, 200, 0.46)",
+        orb1: "rgba(255, 150, 175, 0.42)",
+        orb2: "rgba(255, 214, 165, 0.38)",
+        dotRgb: "225, 110, 150",
+        flakes: ["💗", "🌸", "🍫", "✨"],
+        dusts: ["♡", "✦", "✧"],
+        colors: ["#FF8FAB", "#D4AF37", "#FFB3C6"],
+        shootingStars: false
+      },
+      {
+        month: 3,
+        id: "m_3",
+        category: "month",
+        dateLabel: "3月（春）",
+        icon: "🌸",
+        statusEmoji: "🌸",
+        name: "3月・春爛漫の桜ふぶき",
+        desc: "やわらかな桜の花びらがひらひら舞い踊る春いっぱいの3月の背景だよ🌸✨",
+        base: "#FFF1F6",
+        g1: "#FFD1E3",
+        g2: "#FFEEB8",
+        g3: "#FFBDD0",
+        aurora1: "rgba(255, 165, 198, 0.54)",
+        aurora2: "rgba(255, 215, 228, 0.55)",
+        aurora3: "rgba(246, 205, 90, 0.42)",
+        orb1: "rgba(255, 175, 204, 0.46)",
+        orb2: "rgba(255, 215, 140, 0.38)",
+        dotRgb: "235, 130, 170",
+        flakes: ["🌸", "🌸", "🌷", "✨"],
+        dusts: ["🌸", "✦", "✧"],
+        colors: ["#FF8FAB", "#FFB3C6", "#D4AF37"],
+        shootingStars: false
+      },
+      {
+        month: 4,
+        id: "m_4",
+        category: "month",
+        dateLabel: "4月（春）",
+        icon: "🌷",
+        statusEmoji: "🌷",
+        name: "4月・春のお花畑とちょうちょ",
+        desc: "チューリップとパステルのお花畑にちょうちょが舞う4月の背景だよ🌷🦋",
+        base: "#FFF4EE",
+        g1: "#FFDEC7",
+        g2: "#D8F3E0",
+        g3: "#FFD6E3",
+        aurora1: "rgba(255, 170, 165, 0.48)",
+        aurora2: "rgba(165, 224, 185, 0.48)",
+        aurora3: "rgba(255, 215, 90, 0.42)",
+        orb1: "rgba(255, 183, 178, 0.42)",
+        orb2: "rgba(183, 228, 199, 0.42)",
+        dotRgb: "212, 175, 55",
+        flakes: ["🌷", "🦋", "🌼", "🌸"],
+        dusts: ["✦", "✧", "🌸"],
+        colors: ["#FF8FAB", "#74C69D", "#FFB703"],
+        shootingStars: false
+      },
+      {
+        month: 5,
+        id: "m_5",
+        category: "month",
+        dateLabel: "5月（初夏）",
+        icon: "🍀",
+        statusEmoji: "🍀",
+        name: "5月・さわやか新緑とクローバー",
+        desc: "きらめく木漏れ日と四つ葉のクローバーがさわやかな5月の背景だよ🌿🍀",
+        base: "#EEFAF3",
+        g1: "#C9F0DA",
+        g2: "#FFF0BA",
+        g3: "#D4F0EE",
+        aurora1: "rgba(95, 190, 145, 0.48)",
+        aurora2: "rgba(255, 215, 90, 0.44)",
+        aurora3: "rgba(120, 214, 239, 0.38)",
+        orb1: "rgba(116, 198, 157, 0.44)",
+        orb2: "rgba(255, 223, 107, 0.38)",
+        dotRgb: "82, 183, 136",
+        flakes: ["🌿", "🍀", "🌼", "✨"],
+        dusts: ["✦", "✧", "✨"],
+        colors: ["#52B788", "#95D5B2", "#D4AF37"],
+        shootingStars: false
+      },
+      {
+        month: 6,
+        id: "m_6",
+        category: "month",
+        dateLabel: "6月（初夏）",
+        icon: "☔",
+        statusEmoji: "☔",
+        name: "6月・あじさいと虹色のしずく",
+        desc: "パステルパープルの紫陽花とキラキラの雨粒・虹が輝く6月の背景だよ☔🌈",
+        base: "#F0F4FF",
+        g1: "#D4E0FF",
+        g2: "#E6D4FF",
+        g3: "#D0F0F7",
+        aurora1: "rgba(145, 200, 255, 0.50)",
+        aurora2: "rgba(195, 165, 215, 0.50)",
+        aurora3: "rgba(120, 214, 239, 0.42)",
+        orb1: "rgba(162, 210, 255, 0.44)",
+        orb2: "rgba(205, 180, 219, 0.44)",
+        dotRgb: "130, 150, 220",
+        flakes: ["💧", "💠", "🌈", "✨"],
+        dusts: ["✦", "💧", "✧"],
+        colors: ["#9D4EDD", "#48CAE4", "#A2D2FF"],
+        shootingStars: false
+      },
+      {
+        month: 7,
+        id: "m_7",
+        category: "month",
+        dateLabel: "7月（夏）",
+        icon: "🎋",
+        statusEmoji: "🎋",
+        name: "7月・天の川とサマーアクア",
+        desc: "澄んだ夏の夜空の星屑とアクアブルーが涼しげな7月の背景だよ🎋💫",
+        base: "#EBF7FF",
+        g1: "#C7EAFF",
+        g2: "#FFEEBA",
+        g3: "#DBD4FF",
+        aurora1: "rgba(55, 195, 225, 0.48)",
+        aurora2: "rgba(175, 165, 255, 0.44)",
+        aurora3: "rgba(255, 215, 90, 0.44)",
+        orb1: "rgba(72, 202, 228, 0.42)",
+        orb2: "rgba(189, 178, 255, 0.42)",
+        dotRgb: "72, 202, 228",
+        flakes: ["⭐", "💫", "🩵", "✨"],
+        dusts: ["✦", "★", "✧"],
+        colors: ["#00B4D8", "#90E0EF", "#D4AF37"],
+        shootingStars: true
+      },
+      {
+        month: 8,
+        id: "m_8",
+        category: "month",
+        dateLabel: "8月（真夏）",
+        icon: "🎆",
+        statusEmoji: "🎆",
+        name: "8月・真夏の夜空と打ち上げ花火",
+        desc: "華やかな打ち上げ花火とひまわりゴールドがきらめく8月の背景だよ🎆🌻",
+        base: "#FFF4EC",
+        g1: "#FFDDBB",
+        g2: "#DCD9FF",
+        g3: "#FFE9A8",
+        aurora1: "rgba(255, 175, 0, 0.50)",
+        aurora2: "rgba(247, 37, 133, 0.36)",
+        aurora3: "rgba(114, 9, 183, 0.34)",
+        orb1: "rgba(255, 183, 3, 0.42)",
+        orb2: "rgba(247, 37, 133, 0.34)",
+        dotRgb: "230, 160, 40",
+        flakes: ["🎆", "🌻", "✨", "🌟"],
+        dusts: ["✦", "✨", "🌟"],
+        colors: ["#FFB703", "#F72585", "#4CC9F0", "#D4AF37"],
+        shootingStars: true
+      },
+      {
+        month: 9,
+        id: "m_9",
+        category: "month",
+        dateLabel: "9月（初秋）",
+        icon: "🌕",
+        statusEmoji: "🌕",
+        name: "9月・お月見ナイトとコスモス",
+        desc: "やさしい満月の光と秋桜（コスモス）が揺れる9月の背景だよ🌕🐇",
+        base: "#F5F0FF",
+        g1: "#E6D4FF",
+        g2: "#FFEBB3",
+        g3: "#FFD6E8",
+        aurora1: "rgba(255, 215, 90, 0.54)",
+        aurora2: "rgba(195, 165, 215, 0.48)",
+        aurora3: "rgba(255, 165, 198, 0.42)",
+        orb1: "rgba(255, 209, 102, 0.44)",
+        orb2: "rgba(205, 180, 219, 0.42)",
+        dotRgb: "212, 175, 55",
+        flakes: ["🌕", "🌸", "🐇", "✨"],
+        dusts: ["✦", "✧", "✨"],
+        colors: ["#FFD166", "#CDB4DB", "#FF8FAB"],
+        shootingStars: true
+      },
+      {
+        month: 10,
+        id: "m_10",
+        category: "month",
+        dateLabel: "10月（秋）",
+        icon: "🍁",
+        statusEmoji: "🍁",
+        name: "10月・秋の紅葉と金木犀",
+        desc: "甘く香る金木犀と色鮮やかなもみじが舞う10月の背景だよ🍁🧡",
+        base: "#FFF3EA",
+        g1: "#FFD9BA",
+        g2: "#FFE9B0",
+        g3: "#FFC9B5",
+        aurora1: "rgba(244, 150, 80, 0.50)",
+        aurora2: "rgba(231, 100, 70, 0.38)",
+        aurora3: "rgba(255, 200, 90, 0.48)",
+        orb1: "rgba(244, 162, 97, 0.44)",
+        orb2: "rgba(255, 209, 102, 0.40)",
+        dotRgb: "220, 130, 50",
+        flakes: ["🍁", "🍂", "🌼", "✨"],
+        dusts: ["✦", "✧", "🍂"],
+        colors: ["#F4A261", "#E76F51", "#D4AF37"],
+        shootingStars: false
+      },
+      {
+        month: 11,
+        id: "m_11",
+        category: "month",
+        dateLabel: "11月（晩秋）",
+        icon: "🌰",
+        statusEmoji: "🌰",
+        name: "11月・晩秋の琥珀とアンティークローズ",
+        desc: "落ち着いたアンティークローズと琥珀ゴールドが大人可愛い11月の背景だよ🌰🌹",
+        base: "#FAF0ED",
+        g1: "#F2D4CA",
+        g2: "#FFEBBD",
+        g3: "#EFCAD0",
+        aurora1: "rgba(212, 175, 55, 0.48)",
+        aurora2: "rgba(205, 130, 128, 0.42)",
+        aurora3: "rgba(255, 215, 170, 0.48)",
+        orb1: "rgba(212, 175, 55, 0.42)",
+        orb2: "rgba(229, 152, 155, 0.40)",
+        dotRgb: "197, 145, 44",
+        flakes: ["🍂", "🌰", "✨", "💛"],
+        dusts: ["✦", "✧", "✨"],
+        colors: ["#C5912C", "#E5989B", "#FFB703"],
+        shootingStars: false
+      },
+      {
+        month: 12,
+        id: "m_12",
+        category: "month",
+        dateLabel: "12月（冬）",
+        icon: "⛄",
+        statusEmoji: "⛄",
+        name: "12月・冬の粉雪とイルミネーション",
+        desc: "ふわふわの雪の結晶とシャンパンゴールドのイルミネーションが輝く12月の背景だよ⛄✨",
+        base: "#F0F6FF",
+        g1: "#D1E4FF",
+        g2: "#FFECB8",
+        g3: "#FFD9E6",
+        aurora1: "rgba(255, 215, 90, 0.54)",
+        aurora2: "rgba(145, 200, 255, 0.50)",
+        aurora3: "rgba(255, 180, 200, 0.42)",
+        orb1: "rgba(162, 210, 255, 0.46)",
+        orb2: "rgba(255, 223, 107, 0.42)",
+        dotRgb: "212, 175, 55",
+        flakes: ["❄️", "⛄", "✨", "🔔"],
+        dusts: ["❄️", "✦", "✨"],
+        colors: ["#90E0EF", "#D4AF37", "#FF8FAB"],
+        shootingStars: true
+      }
+    ];
+
+    let unlockedBgEvents = [];
+    let selectedEventBgId = null;
+    let activeSeasonTheme = null;
+    let lastSparkleKey = "";
+
+    function detectAutoSeasonTheme(dateObj = new Date()) {
+      const m = dateObj.getMonth() + 1;
+      const d = dateObj.getDate();
+
+      if (m === 1 && d >= 1 && d <= 3) return EVENT_THEMES.find(t => t.id === "evt_newyear");
+      if (m === 2 && d === 14) return EVENT_THEMES.find(t => t.id === "evt_valentine");
+      if (m === 3 && d === 3) return EVENT_THEMES.find(t => t.id === "evt_hinamatsuri");
+      if (m === 3 && d === 14) return EVENT_THEMES.find(t => t.id === "evt_whiteday");
+      if (m === 7 && d === 7) return EVENT_THEMES.find(t => t.id === "evt_tanabata");
+      if (m === 10 && d === 31) return EVENT_THEMES.find(t => t.id === "evt_halloween");
+      if (m === 12 && (d === 24 || d === 25)) return EVENT_THEMES.find(t => t.id === "evt_christmas");
+      if (m === 12 && d === 31) return EVENT_THEMES.find(t => t.id === "evt_newyear_eve");
+
+      return MONTHLY_SEASONS.find(t => t.month === m) || MONTHLY_SEASONS[0];
+    }
+
+    function applySeasonalTheme(level = 0, forceRender = false) {
+      const autoTheme = detectAutoSeasonTheme();
+      const canUseSelected = selectedEventBgId && unlockedBgEvents.includes(selectedEventBgId);
+      const theme = canUseSelected
+        ? (EVENT_THEMES.find(t => t.id === selectedEventBgId) || autoTheme)
+        : autoTheme;
+
+      activeSeasonTheme = theme;
+      const root = document.documentElement.style;
+      root.setProperty("--bg-base", theme.base);
+      root.setProperty("--bg-grad-1", theme.g1);
+      root.setProperty("--bg-grad-2", theme.g2);
+      root.setProperty("--bg-grad-3", theme.g3);
+      root.setProperty("--aurora-1", theme.aurora1);
+      root.setProperty("--aurora-2", theme.aurora2);
+      root.setProperty("--aurora-3", theme.aurora3);
+      root.setProperty("--orb-color-1", theme.orb1);
+      root.setProperty("--orb-color-2", theme.orb2);
+
+      const dotAlpha = Math.min(0.62, 0.28 + level * 0.003).toFixed(2);
+      root.setProperty("--dot-gold", `rgba(${theme.dotRgb}, ${dotAlpha})`);
+
+      const countEl = document.getElementById("unlocked-bg-count");
+      if (countEl) countEl.textContent = unlockedBgEvents.length;
+      document.getElementById("season-bar-icon").textContent = theme.icon;
+
+      if (isCloudConnected) {
+        const emojiEl = document.getElementById("sync-season-emoji");
+        if (emojiEl) emojiEl.textContent = theme.statusEmoji || theme.icon;
+      }
+
+      const badgeEl = document.getElementById("season-bar-badge");
+      if (canUseSelected) {
+        badgeEl.textContent = "🎁 獲得済み限定背景";
+        badgeEl.className = "text-[10px] font-black px-2 py-0.5 rounded-full bg-gradient-to-r from-[#FF6B9D] to-[#D4AF37] text-white";
+      } else if (theme.category === "event") {
+        badgeEl.textContent = "🎉 本日の特別イベント！";
+        badgeEl.className = "text-[10px] font-black px-2 py-0.5 rounded-full bg-gradient-to-r from-[#FF6B9D] to-[#D4AF37] text-white";
+      } else {
+        badgeEl.textContent = `今月の四季 (${theme.dateLabel})`;
+        badgeEl.className = "text-[10px] font-black px-2 py-0.5 rounded-full bg-pink-100/90 text-[#E84379]";
+      }
+      document.getElementById("season-bar-title").textContent = theme.name;
+      document.getElementById("season-bar-desc").textContent = theme.desc;
+
+      renderSeasonalAndLevelParticles(theme, level, forceRender);
+    }
+
+    function renderSeasonalAndLevelParticles(theme, level = 0, force = false) {
+      const key = `${theme.id}_${level}`;
+      if (!force && key === lastSparkleKey) return;
+      lastSparkleKey = key;
+
+      const layer = document.getElementById("dust-layer");
+      const fgLayer = document.getElementById("foreground-veil-layer");
+      const auroraLayer = document.getElementById("ambient-aurora-layer");
+      const showcaseLayer = document.getElementById("showcase-sparkle-layer");
+      if (!layer) return;
+
+      if (auroraLayer) {
+        const baseAurora = theme.category === "event" ? 0.65 : 0.52;
+        auroraLayer.style.opacity = Math.min(0.98, baseAurora + (level / 100) * 0.42).toFixed(2);
+      }
+
+      const dustCount = Math.min(95, 8 + level);
+      let backHtml = `
+        <div class="bg-bokeh-orb" style="width:220px;height:220px;left:4vw;top:12vh;background:${theme.orb1};--odur:11s;"></div>
+        <div class="bg-bokeh-orb" style="width:250px;height:250px;right:2vw;top:36vh;background:${theme.orb2};--odur:14s;"></div>
+        <div class="bg-bokeh-orb" style="width:200px;height:200px;left:22vw;bottom:8vh;background:${theme.orb1};--odur:12.5s;"></div>
+      `;
+
+      for (let i = 0; i < dustCount; i++) {
+        const left = ((i * 37.7 + 11) % 96).toFixed(1);
+        const top = ((i * 53.3 + 7) % 94).toFixed(1);
+        const baseSize = level >= 60 ? 14 : 12;
+        const size = baseSize + (i % 4) * 3;
+        const speedBoost = Math.max(1.8, 3.8 - level * 0.015);
+        const dur = (speedBoost + (i % 4) * 0.55).toFixed(2);
+        const delay = ((i % 7) * 0.35).toFixed(2);
+        const sym = theme.dusts[i % theme.dusts.length];
+        const col = theme.colors[i % theme.colors.length];
+        const glow = `text-shadow: 0 0 ${Math.min(14, 5 + Math.floor(level / 8))}px rgba(255, 215, 0, 0.8);`;
+        backHtml += `<span class="gold-dust" style="left:${left}vw;top:${top}vh;font-size:${size}px;color:${col};${glow}--dur:${dur}s;--delay:${delay}s;">${sym}</span>`;
+      }
+
+      const baseFlakes = theme.category === "event" ? 16 : 12;
+      const flakeCount = Math.min(32, baseFlakes + Math.floor(level / 5));
+      for (let f = 0; f < flakeCount; f++) {
+        const fLeft = ((f * 23.7 + 5) % 95).toFixed(1);
+        const fDur = (5.8 + (f % 4) * 1.15).toFixed(2);
+        const fDelay = (f * 0.38).toFixed(2);
+        const fSize = 16 + (f % 3) * 4;
+        const flakeSym = theme.flakes[f % theme.flakes.length];
+        backHtml += `<span class="seasonal-flake" style="left:${fLeft}vw;font-size:${fSize}px;--max-op:0.95;--sdur:${fDur}s;--sdelay:${fDelay}s;">${flakeSym}</span>`;
+      }
+
+      if (theme.shootingStars || level >= 60) {
+        const starCount = Math.min(12, 4 + Math.floor(level / 12));
+        for (let s = 0; s < starCount; s++) {
+          const sLeft = 25 + ((s * 29) % 72);
+          const sTop = 6 + ((s * 17) % 58);
+          const sDur = (3.6 + (s % 3) * 0.9).toFixed(2);
+          const sDelay = (s * 0.85).toFixed(2);
+          backHtml += `<span class="shooting-star" style="left:${sLeft}vw;top:${sTop}vh;--sdur:${sDur}s;--sdelay:${sDelay}s;"></span>`;
+        }
+      }
+
+      layer.innerHTML = backHtml;
+
+      if (fgLayer) {
+        const fgCount = Math.min(16, 7 + Math.floor(level / 14));
+        let fgHtml = "";
+        for (let g = 0; g < fgCount; g++) {
+          const gLeft = ((g * 31.3 + 9) % 94).toFixed(1);
+          const gDur = (7.2 + (g % 4) * 1.4).toFixed(2);
+          const gDelay = (g * 0.65).toFixed(2);
+          const gSize = 15 + (g % 3) * 4;
+          const gSym = theme.flakes[g % theme.flakes.length];
+          fgHtml += `<span class="seasonal-flake" style="left:${gLeft}vw;font-size:${gSize}px;filter:drop-shadow(0 2px 4px rgba(255,255,255,0.7));--max-op:0.42;--sdur:${gDur}s;--sdelay:${gDelay}s;">${gSym}</span>`;
+        }
+        fgLayer.innerHTML = fgHtml;
+      }
+
+      if (showcaseLayer) {
+        const innerCount = level === 0 ? 2 : Math.min(22, 2 + Math.ceil(level / 4.5));
+        let innerHtml = "";
+        for (let k = 0; k < innerCount; k++) {
+          const ix = 8 + ((k * 41) % 82);
+          const iy = 10 + ((k * 29) % 76);
+          const isize = 10 + (k % 3) * 3;
+          const idur = (1.9 + (k % 3) * 0.5).toFixed(2);
+          const idelay = (k * 0.25).toFixed(2);
+          const sym = k % 3 === 0 ? theme.flakes[0] : theme.dusts[k % theme.dusts.length];
+          innerHtml += `<span class="showcase-sparkle" style="left:${ix}%;top:${iy}%;font-size:${isize}px;color:#D4AF37;text-shadow:0 0 6px #FFF3B0;--idur:${idur}s;--idelay:${idelay}s;">${sym}</span>`;
+        }
+        showcaseLayer.innerHTML = innerHtml;
+      }
+    }
+
+    function renderSeasonModalGrid() {
+      const grid = document.getElementById("season-grid");
+      const currentId = activeSeasonTheme ? activeSeasonTheme.id : "";
+
+      const cardsHtml = EVENT_THEMES.map(t => {
+        const isUnlocked = unlockedBgEvents.includes(t.id);
+        const isCurrent = t.id === currentId;
+
+        if (!isUnlocked) {
+          return `
+            <div data-locked-event="${t.dateLabel}" class="w-full text-left rounded-2xl p-2.5 border border-gray-200 bg-gray-100/85 flex items-center gap-2.5 opacity-80 cursor-pointer">
+              <span class="w-10 h-10 rounded-xl flex items-center justify-center text-base shrink-0 bg-gray-200 text-gray-500">
+                🔒
+              </span>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-black text-gray-600 bg-gray-200 px-2 py-0.5 rounded-full">${t.dateLabel} 限定</span>
+                  <span class="text-[10px] font-bold text-gray-500">未獲得</span>
+                </div>
+                <div class="text-xs font-black text-gray-600 truncate mt-0.5">${t.name}</div>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <button type="button" data-select-season="${t.id}" class="w-full text-left rounded-2xl p-2.5 border-2 transition flex items-center gap-2.5 active:scale-98 ${
+            isCurrent
+              ? "border-amber-400 bg-gradient-to-r from-[#FFFDF2] to-[#FFEBF2] shadow-xs"
+              : "border-pink-100 bg-white hover:bg-pink-50/70"
+          }">
+            <span class="w-10 h-10 rounded-xl flex items-center justify-center text-xl shrink-0 border border-amber-200/80" style="background:${t.g1};">
+              ${t.icon}
+            </span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-black text-[#E84379] bg-pink-50 px-2 py-0.5 rounded-full">${t.dateLabel}</span>
+                <span class="text-[10px] font-black text-[#C5912C]">${isCurrent ? "✨ 適用中" : "🎁 獲得済み"}</span>
+              </div>
+              <div class="text-xs font-black text-[#3E2A33] truncate mt-0.5">${t.name}</div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      grid.innerHTML = `
+        <div class="bg-pink-50/80 border border-pink-200 rounded-2xl p-2.5 text-[11px] font-bold text-[#7A5F6B] leading-relaxed">
+          🌸 1月〜12月の四季はカレンダーに合わせて自動で移り変わるよ！<br>
+          🎁 下の<strong>特別イベント背景（全8種）</strong>は、記念日の当日にアプリを開くとコレクションに追加されていつでも着せ替えできるようになるよ♡
+        </div>
+        <div class="space-y-1.5 pt-1">${cardsHtml}</div>
+      `;
+    }
+
+    function openSeasonModal() {
+      renderSeasonModalGrid();
+      const modal = document.getElementById("season-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function spawnParticles(x, y, extraGold = false) {
+      const seasonIcon = activeSeasonTheme ? activeSeasonTheme.icon : "✨";
+      const icons = extraGold
+        ? [seasonIcon, "✨", "👑", "💛", "🌟", "💖", "👗"]
+        : [seasonIcon, "💖", "💕", "✨", "💛"];
+      const count = extraGold ? 16 : 10;
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("div");
+        el.className = "burst-particle text-lg";
+        el.textContent = icons[i % icons.length];
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        const angle = (Math.PI * 2 * i) / count;
+        const dist = 50 + Math.random() * 65;
+        el.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+        el.style.setProperty("--ty", `${Math.sin(angle) * dist - 25}px`);
+        el.style.setProperty("--rot", `${Math.random() * 60 - 30}deg`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1180);
+      }
+    }
+
+    // ==========================================
+    // 2. 1,500パターンの優しい労い・癒やし言葉エンジン（季節連動付き）
+    // ==========================================
+    const GENTLE_OPENERS_GENERAL = [
+      "今日も一日、本当におつかれさま♡",
+      "いつも見えないところまで気配りしてて、本当にえらいね。",
+      "毎日よく頑張ってるの、ちゃんと見てるからね♡",
+      "深呼吸して、肩の力をすーっと抜いていいんだよ♪",
+      "そのままのあなたで、十分すぎるくらい素敵だよ♡",
+      "小さなことでも一つずつこなしてるの、本当にすごいね！",
+      "忙しい毎日の中でも、優しい気持ちを忘れないところ大好きだよ。",
+      "頑張り屋さんだから、たまには自分を甘やかしてね♡",
+      "今日も無事に過ごせただけで100点満点だよ♪",
+      "無理しすぎてないかな？いつでもここで味方してるからね♡",
+      "あなたの笑顔がいちばんの宝物だよ。",
+      "焦らなくて大丈夫、自分のペースでゆっくりいこうね♪"
+    ];
+
+    const GENTLE_OPENERS_MORNING = [
+      "おはよう♡ 今日も無理しすぎず、マイペースにいこうね！",
+      "新しい朝だね♪ 今日もあなたに小さな幸せがたくさん訪れますように。",
+      "朝からおつかれさま！まずは好きな飲み物でホッと一息つこうね♡"
+    ];
+    const GENTLE_OPENERS_AFTERNOON = [
+      "お昼もよく頑張ってるね♡ ちょっと一休みして深呼吸しよっ！",
+      "午後からも応援してるよ♪ 無理しすぎないでね♡",
+      "ここまでこなしただけでもすごいよ！甘いものでも食べてね♪"
+    ];
+    const GENTLE_OPENERS_EVENING = [
+      "夕方まで本当におつかれさま♡ 今日もよく乗り切ったね！",
+      "一日頑張った心と体を、ゆっくり労わってあげてね♡",
+      "もうすぐリラックスタイムだね♪ 今日も本当にえらかったよ！"
+    ];
+    const GENTLE_OPENERS_NIGHT = [
+      "今日も一日本当におつかれさま♡ ゆっくり休んでいいんだよ。",
+      "夜遅くまで頑張り屋さんだね。あったかくしてリラックスしてね♡",
+      "今日の疲れがふわっと溶けて、穏やかな夢が見られますように♪"
+    ];
+
+    const GENTLE_MIDDLES = [
+      "やりたいことを楽しむ時間も、休む時間もどっちも大切だからね。",
+      "ひとつひとつの思い出が、キラキラの宝物になっていくよ。",
+      "誰かに気を遣いすぎた日は、ここで好きなだけ羽を伸ばしてね。",
+      "楽しい予定を思い浮かべるだけで、心がちょっと軽くなるよね♪",
+      "完璧じゃなくても全然いいんだよ、楽しく笑えるのがいちばん！",
+      "あなたがホッと安心できる場所が、ここにあるからね。",
+      "小さな「できた！」を一緒に喜べるのがとっても嬉しいな。",
+      "頑張った分だけ、きっと素敵なご褒美が待ってるよ♡",
+      "つらいときや疲れたときは、いつでもなでなでにきてね。",
+      "一歩ずつ進んでるあなたの姿、ほんとうにキラキラしてるよ！"
+    ];
+
+    const GENTLE_CLOSINGS = [
+      "いつも心から応援してるよ♡",
+      "今日も大好きだよ〜！ギュッ♡",
+      "おいしいもの食べて元気チャージしてね♪",
+      "のんびりいこうね、ずっと味方だよ♡",
+      "あなたの毎日が笑顔でいっぱいになりますように✨",
+      "ほっこり癒やされてね〜♡",
+      "無理せず、自分の心をいちばん大事にしてね♪",
+      "またいつでもお話ししようね♡",
+      "今日も本当にありがとう＆おつかれさま！",
+      "キラキラの笑顔がずっと続きますように♡"
+    ];
+
+    let recentMessages = [];
+
+    function generateGentleMessage(contextType = "pet") {
+      const hour = new Date().getHours();
+      let timePool = GENTLE_OPENERS_NIGHT;
+      let moodLabel = "おやすみ癒やし♡";
+      if (hour >= 5 && hour < 11) {
+        timePool = GENTLE_OPENERS_MORNING;
+        moodLabel = "朝の応援モード♪";
+      } else if (hour >= 11 && hour < 17) {
+        timePool = GENTLE_OPENERS_AFTERNOON;
+        moodLabel = "ほっと一息モード♡";
+      } else if (hour >= 17 && hour < 22) {
+        timePool = GENTLE_OPENERS_EVENING;
+        moodLabel = "おつかれさまモード♡";
+      }
+
+      const seasonalBonus = [];
+      if (activeSeasonTheme) {
+        if (activeSeasonTheme.id === "evt_christmas") {
+          seasonalBonus.push("メリークリスマス♡ 聖夜のキラキラがあなたにたくさんの幸せを運びますように🎄✨");
+        } else if (activeSeasonTheme.id === "evt_valentine") {
+          seasonalBonus.push("ハッピーバレンタイン♡ いつも頑張ってるあなたに甘いご褒美をどうぞ💝");
+        } else if (activeSeasonTheme.id === "evt_newyear") {
+          seasonalBonus.push("あけましておめでとう♡ 今年も楽しい思い出をいーっぱい作ろうね🎍✨");
+        } else if (activeSeasonTheme.id === "evt_tanabata") {
+          seasonalBonus.push("七夕の夜だね♡ あなたの願いごとが全部キラキラ叶いますように🌌🎋");
+        } else if (activeSeasonTheme.id === "evt_halloween") {
+          seasonalBonus.push("ハッピーハロウィン♡ お菓子を食べてほっこりリラックスしようね🎃🍬");
+        } else {
+          seasonalBonus.push(`${activeSeasonTheme.icon} ${activeSeasonTheme.name.split("・")[1] || "季節の移ろい"}を感じながら、今日も無理せずいこうね♡`);
+        }
+      }
+
+      const openers = [...GENTLE_OPENERS_GENERAL, ...timePool, ...seasonalBonus];
+      let candidate = "";
+      for (let attempt = 0; attempt < 15; attempt++) {
+        const o = openers[Math.floor(Math.random() * openers.length)];
+        const m = GENTLE_MIDDLES[Math.floor(Math.random() * GENTLE_MIDDLES.length)];
+        const c = GENTLE_CLOSINGS[Math.floor(Math.random() * GENTLE_CLOSINGS.length)];
+        candidate = `${o} ${m} ${c}`;
+        if (!recentMessages.includes(candidate)) break;
+      }
+      recentMessages.push(candidate);
+      if (recentMessages.length > 30) recentMessages.shift();
+
+      return {
+        text: `「${candidate}」`,
+        raw: candidate,
+        mood: contextType === "achieve" ? "達成お祝い♡" : moodLabel
+      };
+    }
+
+    // ==========================================
+    // 3. 1レベルごとにゲットできる「全100種の小さな装飾品」カタログ
+    // ==========================================
+    const ACCESSORY_SLOTS = [
+      { slot: "earL", label: "左耳飾り" },
+      { slot: "earR", label: "右耳飾り" },
+      { slot: "neck", label: "首元ジュエリー" },
+      { slot: "cheeks", label: "ほっぺチーク" },
+      { slot: "handL", label: "左手アイテム" },
+      { slot: "handR", label: "右手アイテム" },
+      { slot: "petL", label: "左おともだち" },
+      { slot: "petR", label: "右おともだち" },
+      { slot: "aura", label: "魔法陣オーラ" },
+      { slot: "wings", label: "きらめき翼・後光" }
+    ];
+
+    const ACCESSORY_COLORS = [
+      { theme: "サクラピンク", c1: "#FF8FAB", c2: "#FFE5EC", icon: "🌸" },
+      { theme: "シャンパンゴールド", c1: "#E6B545", c2: "#FFF7CC", icon: "✨" },
+      { theme: "アクアクリスタル", c1: "#4CC9F0", c2: "#CAF0F8", icon: "💎" },
+      { theme: "ルビーローズ", c1: "#E63946", c2: "#FFCCD5", icon: "🌹" },
+      { theme: "ラベンダーアメジスト", c1: "#9D4EDD", c2: "#E0AAFF", icon: "🔮" },
+      { theme: "エメラルドミント", c1: "#2EC4B6", c2: "#CBF3F0", icon: "🍀" },
+      { theme: "ハニーシトリン", c1: "#FFB703", c2: "#FFF3B0", icon: "🍯" },
+      { theme: "ピュアパール", c1: "#F8EDEB", c2: "#FFFFFF", icon: "🤍" },
+      { theme: "ピーチコーラル", c1: "#FF758F", c2: "#FFD6E0", icon: "🍑" },
+      { theme: "ロイヤルオーロラ", c1: "#F72585", c2: "#BDE0FE", icon: "👑" }
+    ];
+
+    const ACCESSORY_SHAPES = [
+      "ぷっくりハート",
+      "お花ブローチ",
+      "きらきら星屑",
+      "リボンチャーム",
+      "ティアドロップ宝石",
+      "ティアラ飾り",
+      "ティーパーティ小物",
+      "フェアリーチャーム",
+      "プリンセス紋章",
+      "ゴッデス神聖飾り"
+    ];
+
+    const SMALL_ACCESSORIES = Array.from({ length: 100 }, (_, idx) => {
+      const lv = idx + 1;
+      const slotInfo = ACCESSORY_SLOTS[idx % 10];
+      const tier = Math.floor(idx / 10);
+      const col = ACCESSORY_COLORS[(tier + (idx % 3)) % ACCESSORY_COLORS.length];
+      const shape = ACCESSORY_SHAPES[tier];
+      return {
+        id: `acc_${lv}`,
+        lv,
+        slot: slotInfo.slot,
+        slotLabel: slotInfo.label,
+        name: `${col.theme}の${shape}（${slotInfo.label}）`,
+        shortName: `${col.icon} ${col.theme}${shape}`,
+        c1: col.c1,
+        c2: col.c2,
+        tier,
+        icon: col.icon
+      };
+    });
+
+    function getAccessoryById(id) {
+      return SMALL_ACCESSORIES.find(a => a.id === id) || null;
+    }
+
+    // ==========================================
+    // 4. 歴代ディズニープリンセス風衣装コレクション（Lv.0〜Lv.100）
+    // ==========================================
+    const PRINCESS_OUTFITS = [
+      {
+        id: "baby",
+        unlockLv: 0,
+        era: "初期コーデ",
+        name: "ふわふわベビー＆ハートリボン",
+        desc: "マイメロ風たれ耳フード×シェリーメイ風ふわふわぬいぐるみ♡ 1個ごとに装飾品、10個ごとにプリンセス衣装が解放されるよ！",
+        hood: "#FFB3C6",
+        plush: "#E5B89B",
+        ribbon: "#FF75A6",
+        earStyle: "bunny"
+      },
+      {
+        id: "snowwhite",
+        unlockLv: 10,
+        era: "1937年モチーフ",
+        name: "白雪姫風・アップルパフドレス",
+        desc: "紺色のベルベット身頃とパフスリーブ、鮮やかなイエロースカート＆真っ赤なりんご・おリボンコーデ♡",
+        hood: "#FAD2E1",
+        plush: "#DDA886",
+        ribbon: "#D90429",
+        earStyle: "bear"
+      },
+      {
+        id: "cinderella",
+        unlockLv: 20,
+        era: "1950年モチーフ",
+        name: "シンデレラ風・ガラスの舞踏会ドレス",
+        desc: "きらめくアイスブルーのふんわりシフォン舞踏会ドレスに黒チョーカー＆ガラスの靴モチーフ♡",
+        hood: "#FFC2D1",
+        plush: "#E6B89C",
+        ribbon: "#4CC9F0",
+        earStyle: "bunny"
+      },
+      {
+        id: "aurora",
+        unlockLv: 30,
+        era: "1959年モチーフ",
+        name: "オーロラ姫風・ローズピンクドレス",
+        desc: "オフショルダーのローズピンクドレスに黄金のプリンセスティアラと真紅の薔薇を添えたお姫様コーデ♡",
+        hood: "#FF9EBB",
+        plush: "#D9A07B",
+        ribbon: "#E84379",
+        earStyle: "bear"
+      },
+      {
+        id: "ariel",
+        unlockLv: 40,
+        era: "1989年モチーフ",
+        name: "アリエル風・マーメイド＆エメラルドドレス",
+        desc: "貝殻モチーフのビスチェと海色に輝くエメラルドマーメイドドレス、真珠の飾り付き♡",
+        hood: "#F4ACB7",
+        plush: "#E5B89B",
+        ribbon: "#2EC4B6",
+        earStyle: "bunny"
+      },
+      {
+        id: "belle",
+        unlockLv: 50,
+        era: "1991年モチーフ",
+        name: "ベル風・黄金の薔薇ボールガウン",
+        desc: "幾重にも重なるメタリックゴールドのドレープボールガウンと魔法の赤い薔薇が輝く舞踏会衣装♡",
+        hood: "#FFCAD4",
+        plush: "#CFA07E",
+        ribbon: "#D49B2A",
+        earStyle: "bear"
+      },
+      {
+        id: "jasmine",
+        unlockLv: 60,
+        era: "1992年モチーフ",
+        name: "ジャスミン風・アラビアンターコイズドレス",
+        desc: "エメラルドターコイズと黄金の宝石装飾がエキゾチックに輝くアラビアンプリンセス＆魔法のランプ♡",
+        hood: "#FFB3C6",
+        plush: "#E5B89B",
+        ribbon: "#00B4D8",
+        earStyle: "bunny"
+      },
+      {
+        id: "tiana",
+        unlockLv: 70,
+        era: "2009年モチーフ",
+        name: "ティアナ風・睡蓮のグリーンプリンセスドレス",
+        desc: "みずみずしい睡蓮（スイレン）の花びらが重なるパステルグリーンドレスと葉っぱのティアラ♡",
+        hood: "#FAD2E1",
+        plush: "#D49B78",
+        ribbon: "#52B788",
+        earStyle: "bear"
+      },
+      {
+        id: "rapunzel",
+        unlockLv: 80,
+        era: "2010年モチーフ",
+        name: "ラプンツェル風・編み込みフラワードレス",
+        desc: "お花がいっぱい咲いた編み込み飾り＆ラベンダーレースドレス、夜空に浮かぶ光のランタン付き♡",
+        hood: "#E2CFEA",
+        plush: "#E5B89B",
+        ribbon: "#9D4EDD",
+        earStyle: "bunny"
+      },
+      {
+        id: "frozen",
+        unlockLv: 90,
+        era: "2013年モチーフ",
+        name: "アナ＆エルサ風・氷の結晶＆ノルディックドレス",
+        desc: "雪の結晶がきらめくオーロラマントと霜ブルー×マゼンタの気品あふれるノルディック王女ドレス♡",
+        hood: "#FFE5EC",
+        plush: "#D9A07B",
+        ribbon: "#48CAE4",
+        earStyle: "bear"
+      },
+      {
+        id: "goddess",
+        unlockLv: 100,
+        era: "Lv.100 グランドフィナーレ",
+        name: "エターナル・ラブ・ゴッデス（愛の女神ドレス）",
+        desc: "純白×鏡面ゴールドの羽衣と6枚の輝く天使翼、まばゆい黄金の後光をまとった永遠の愛の女神様♡",
+        hood: "#FFF0F5",
+        plush: "#E5B89B",
+        ribbon: "#C9184A",
+        earStyle: "bunny"
+      }
+    ];
+
+    function getOutfitById(id) {
+      return PRINCESS_OUTFITS.find(o => o.id === id) || PRINCESS_OUTFITS[0];
+    }
+
+    function getHighestUnlockedOutfit(doneCount) {
+      let best = PRINCESS_OUTFITS[0];
+      for (const o of PRINCESS_OUTFITS) {
+        if (doneCount >= o.unlockLv) best = o;
+      }
+      return best;
+    }
+
+    function getNextLockedOutfit(doneCount) {
+      return PRINCESS_OUTFITS.find(o => o.unlockLv > doneCount) || null;
+    }
+
+    function renderSelectedAccessoriesSVG(accIds, uid) {
+      let backLayer = "";
+      let frontLayer = "";
+      if (!Array.isArray(accIds) || accIds.length === 0) return { backLayer, frontLayer };
+
+      accIds.forEach((id, idx) => {
+        const acc = getAccessoryById(id);
+        if (!acc) return;
+        const offset = (idx % 3) * 1.5;
+
+        switch (acc.slot) {
+          case "earL":
+            frontLayer += `<g transform="translate(${47 - offset}, 65)">
+              <circle cx="0" cy="0" r="3.4" fill="${acc.c1}" stroke="url(#gold_${uid})" stroke-width="1.2"/>
+              <circle cx="0" cy="4.2" r="2.2" fill="${acc.c2}" stroke="url(#gold_${uid})" stroke-width="0.9"/>
+            </g>`;
+            break;
+          case "earR":
+            frontLayer += `<g transform="translate(${113 + offset}, 65)">
+              <circle cx="0" cy="0" r="3.4" fill="${acc.c1}" stroke="url(#gold_${uid})" stroke-width="1.2"/>
+              <circle cx="0" cy="4.2" r="2.2" fill="${acc.c2}" stroke="url(#gold_${uid})" stroke-width="0.9"/>
+            </g>`;
+            break;
+          case "neck":
+            frontLayer += `<path d="M62 90 Q80 102 98 90" fill="none" stroke="${acc.c1}" stroke-width="2.4" stroke-dasharray="3 2"/>
+              <circle cx="80" cy="96" r="3.5" fill="${acc.c2}" stroke="url(#gold_${uid})" stroke-width="1.2"/>`;
+            break;
+          case "cheeks":
+            frontLayer += `<circle cx="56" cy="68" r="2.6" fill="${acc.c1}" stroke="#FFFFFF" stroke-width="0.8"/>
+              <circle cx="104" cy="68" r="2.6" fill="${acc.c1}" stroke="#FFFFFF" stroke-width="0.8"/>`;
+            break;
+          case "handL":
+            frontLayer += `<g transform="translate(${35 - offset}, 96)">
+              <line x1="0" y1="8" x2="0" y2="-8" stroke="url(#gold_${uid})" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="0" cy="-10" r="5.5" fill="${acc.c1}" stroke="url(#gold_${uid})" stroke-width="1.3"/>
+              <circle cx="0" cy="-10" r="2.2" fill="${acc.c2}"/>
+            </g>`;
+            break;
+          case "handR":
+            frontLayer += `<g transform="translate(${125 + offset}, 96)">
+              <circle cx="0" cy="0" r="6" fill="${acc.c2}" stroke="${acc.c1}" stroke-width="1.5"/>
+              <path d="M0 -3 L1 -1 L3 -1 L1.5 0.5 L2 2.5 L0 1.2 L-2 2.5 L-1.5 0.5 L-3 -1 L-1 -1 Z" fill="${acc.c1}"/>
+            </g>`;
+            break;
+          case "petL":
+            frontLayer += `<g transform="translate(21, ${50 + offset * 3})">
+              <circle cx="-3" cy="-6" r="2.6" fill="${acc.c1}"/><circle cx="3" cy="-6" r="2.6" fill="${acc.c1}"/>
+              <circle cx="0" cy="0" r="6.5" fill="${acc.c2}" stroke="url(#gold_${uid})" stroke-width="1.3"/>
+              <circle cx="-2" cy="-1" r="1" fill="#3E2A33"/><circle cx="2" cy="-1" r="1" fill="#3E2A33"/>
+            </g>`;
+            break;
+          case "petR":
+            frontLayer += `<g transform="translate(139, ${50 + offset * 3})">
+              <circle cx="-4" cy="-5" r="2.6" fill="${acc.c1}"/><circle cx="4" cy="-5" r="2.6" fill="${acc.c1}"/>
+              <circle cx="0" cy="0" r="6.5" fill="${acc.c2}" stroke="url(#gold_${uid})" stroke-width="1.3"/>
+              <circle cx="-2" cy="-1" r="1" fill="#3E2A33"/><circle cx="2" cy="-1" r="1" fill="#3E2A33"/>
+            </g>`;
+            break;
+          case "aura":
+            backLayer += `<circle cx="80" cy="82" r="${64 + offset * 2}" fill="none" stroke="${acc.c1}" stroke-width="2" stroke-dasharray="5 3" opacity="0.9"/>`;
+            break;
+          case "wings":
+            backLayer += `<g fill="${acc.c2}" stroke="${acc.c1}" stroke-width="1.8" opacity="0.92">
+              <path d="M46 84 C12 52, 8 88, 36 98 Z"/>
+              <path d="M114 84 C148 52, 152 88, 124 98 Z"/>
+            </g>`;
+            break;
+        }
+      });
+
+      return { backLayer, frontLayer };
+    }
+
+    function renderMascotSVG(outfitId, accIds = []) {
+      const outfit = getOutfitById(outfitId);
+      const uid = `m_${outfit.id}_${Math.floor(Math.random() * 999999)}`;
+
+      const defsSVG = `
+        <linearGradient id="gold_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FFFDF0"/>
+          <stop offset="24%" stop-color="#F9DC7A"/>
+          <stop offset="50%" stop-color="#C5912C"/>
+          <stop offset="76%" stop-color="#8E6214"/>
+          <stop offset="100%" stop-color="#FFF7CC"/>
+        </linearGradient>
+        <linearGradient id="plush_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#F6D8C8"/>
+          <stop offset="100%" stop-color="${outfit.plush}"/>
+        </linearGradient>
+      `;
+
+      const { backLayer: accBack, frontLayer: accFront } = renderSelectedAccessoriesSVG(accIds, uid);
+
+      let outfitBackSVG = "";
+      if (outfit.id === "frozen") {
+        outfitBackSVG += `
+          <path d="M44 95 L22 132 Q80 144 138 132 L116 95 Z" fill="#CAF0F8" opacity="0.7" stroke="url(#gold_${uid})" stroke-width="1.5"/>
+          <text x="24" y="46" font-size="14" fill="#90E0EF">❄️</text>
+          <text x="122" y="46" font-size="14" fill="#90E0EF">❄️</text>
+        `;
+      } else if (outfit.id === "rapunzel") {
+        outfitBackSVG += `
+          <rect x="18" y="34" width="10" height="14" rx="2" fill="#FFD166" stroke="#E76F51" stroke-width="1"/>
+          <rect x="132" y="30" width="10" height="14" rx="2" fill="#FFD166" stroke="#E76F51" stroke-width="1"/>
+        `;
+      } else if (outfit.id === "goddess") {
+        outfitBackSVG += `
+          <circle cx="80" cy="74" r="74" fill="none" stroke="url(#gold_${uid})" stroke-width="3.5"/>
+          <path d="M18 76 C6 42, 42 18, 80 18 C118 18, 154 42, 142 76 C152 104, 134 128, 114 120" fill="none" stroke="url(#gold_${uid})" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+          <path d="M18 76 C8 104, 26 128, 46 120" fill="none" stroke="url(#gold_${uid})" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+          <g fill="#FFFDF7" stroke="url(#gold_${uid})" stroke-width="2.2">
+            <path d="M48 84 C8 44, 2 84, 34 98 Z"/><path d="M112 84 C152 44, 158 84, 126 98 Z"/>
+            <path d="M46 98 C6 76, 8 112, 38 116 Z"/><path d="M114 98 C154 76, 152 112, 122 116 Z"/>
+            <path d="M50 112 C16 108, 22 134, 52 126 Z"/><path d="M110 112 C144 108, 138 134, 108 126 Z"/>
+          </g>
+        `;
+      }
+
+      let earsSVG = "";
+      if (outfit.earStyle === "bunny") {
+        earsSVG = `
+          <g stroke="url(#gold_${uid})" stroke-width="2">
+            <ellipse cx="55" cy="24" rx="10" ry="22" transform="rotate(-10 55 24)" fill="${outfit.hood}"/>
+            <ellipse cx="55" cy="25" rx="5" ry="13" transform="rotate(-10 55 25)" fill="#FFF0F5" stroke="none"/>
+            <path d="M98 33 C107 12, 128 15, 124 37 C122 47, 111 50, 105 42 Z" fill="${outfit.hood}"/>
+            <path d="M103 33 C109 20, 120 22, 118 34 C116 40, 110 42, 106 37 Z" fill="#FFF0F5" stroke="none"/>
+          </g>
+          <g transform="translate(49, 39)">
+            <circle cx="0" cy="-4.5" r="4.2" fill="#FFF8D6" stroke="#C5912C" stroke-width="0.9"/>
+            <circle cx="4.5" cy="0" r="4.2" fill="#FFF8D6" stroke="#C5912C" stroke-width="0.9"/>
+            <circle cx="0" cy="4.5" r="4.2" fill="#FFF8D6" stroke="#C5912C" stroke-width="0.9"/>
+            <circle cx="-4.5" cy="0" r="4.2" fill="#FFF8D6" stroke="#C5912C" stroke-width="0.9"/>
+            <circle cx="0" cy="0" r="3.4" fill="url(#gold_${uid})"/>
+          </g>
+        `;
+      } else {
+        earsSVG = `
+          <g stroke="url(#gold_${uid})" stroke-width="2">
+            <circle cx="46" cy="34" r="13.5" fill="url(#plush_${uid})"/>
+            <circle cx="46" cy="34" r="7" fill="#FFF3E6" stroke="none"/>
+            <circle cx="114" cy="34" r="13.5" fill="url(#plush_${uid})"/>
+            <circle cx="114" cy="34" r="7" fill="#FFF3E6" stroke="none"/>
+          </g>
+        `;
+      }
+
+      let headGearSVG = "";
+      if (outfit.id === "baby") {
+        headGearSVG = `<g transform="translate(80, 31)">
+          <path d="M0 0 L-10 -6 Q-12 0 -8 6 Z" fill="#FF9EBB" stroke="url(#gold_${uid})" stroke-width="1.2"/>
+          <path d="M0 0 L10 -6 Q12 0 8 6 Z" fill="#FF9EBB" stroke="url(#gold_${uid})" stroke-width="1.2"/>
+          <circle cx="0" cy="0" r="3" fill="#FFF8D6"/>
+        </g>`;
+      } else if (outfit.id === "snowwhite") {
+        headGearSVG = `<g transform="translate(80, 29)">
+          <path d="M0 0 L-15 -10 Q-18 -1 -12 7 Z" fill="#D90429" stroke="url(#gold_${uid})" stroke-width="1.3"/>
+          <path d="M0 0 L15 -10 Q18 -1 12 7 Z" fill="#D90429" stroke="url(#gold_${uid})" stroke-width="1.3"/>
+          <circle cx="0" cy="0" r="3.5" fill="#D90429" stroke="url(#gold_${uid})" stroke-width="1.2"/>
+        </g>`;
+      } else if (outfit.id === "cinderella") {
+        headGearSVG = `<g transform="translate(80, 28)">
+          <path d="M-20 4 Q0 -8 20 4" fill="none" stroke="#90E0EF" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M-20 4 Q0 -8 20 4" fill="none" stroke="url(#gold_${uid})" stroke-width="1.5" stroke-linecap="round"/>
+        </g>`;
+      } else if (outfit.id === "ariel") {
+        headGearSVG = `<g transform="translate(106, 36)">
+          <polygon points="0,-8 2,-2 8,-2 3,2 5,8 0,4 -5,8 -3,2 -8,-2 -2,-2" fill="#FF9EBB" stroke="url(#gold_${uid})" stroke-width="1.1"/>
+        </g>`;
+      } else if (outfit.id === "jasmine") {
+        headGearSVG = `<g transform="translate(80, 29)">
+          <path d="M-22 4 Q0 -6 22 4" fill="none" stroke="#00B4D8" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="0" cy="0" rx="4.5" ry="6" fill="#0077B6" stroke="url(#gold_${uid})" stroke-width="1.6"/>
+        </g>`;
+      } else if (outfit.id === "rapunzel") {
+        headGearSVG = `<g transform="translate(80, 30)">
+          <circle cx="-13" cy="2" r="4.5" fill="#FFAFCC" stroke="url(#gold_${uid})" stroke-width="1"/>
+          <circle cx="0" cy="-1" r="5" fill="#FFD166" stroke="url(#gold_${uid})" stroke-width="1.2"/>
+          <circle cx="13" cy="2" r="4.5" fill="#CDB4DB" stroke="url(#gold_${uid})" stroke-width="1"/>
+        </g>
+        <path d="M51 66 Q43 85 48 106" fill="none" stroke="#F4D35E" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="46" cy="80" r="2.8" fill="#FF8FAB"/><circle cx="46" cy="95" r="2.8" fill="#CDB4DB"/>`;
+      } else {
+        const isGrand = outfit.id === "goddess" || outfit.id === "frozen";
+        headGearSVG = `<g transform="translate(80, 25) scale(${isGrand ? 1.18 : 1})">
+          <path d="M-16 8 L-19 -6 L-8 1 L0 -12 L8 1 L19 -6 L16 8 Z" fill="url(#gold_${uid})" stroke="#7A500B" stroke-width="1.3"/>
+          <circle cx="0" cy="-3" r="3" fill="${outfit.id === "frozen" ? "#48CAE4" : outfit.id === "tiana" ? "#52B788" : "#E63946"}"/>
+          ${outfit.id === "goddess" ? `<ellipse cx="0" cy="-16" rx="22" ry="4.5" fill="none" stroke="url(#gold_${uid})" stroke-width="2.6"/>` : ""}
+        </g>`;
+      }
+
+      let dressSVG = "";
+      let propSVG = "";
+
+      switch (outfit.id) {
+        case "snowwhite":
+          dressSVG = `
+            <path d="M52 94 L108 94 L120 129 Q80 138 40 129 Z" fill="#FFD60A" stroke="url(#gold_${uid})" stroke-width="2"/>
+            <path d="M54 94 L106 94 L102 108 Q80 113 58 108 Z" fill="#1D3557" stroke="url(#gold_${uid})" stroke-width="1.5"/>
+            <circle cx="51" cy="96" r="6.5" fill="#4CC9F0" stroke="#D90429" stroke-width="1.5"/>
+            <circle cx="109" cy="96" r="6.5" fill="#4CC9F0" stroke="#D90429" stroke-width="1.5"/>
+          `;
+          propSVG = `<g transform="translate(120, 104)">
+            <circle cx="0" cy="0" r="7.5" fill="#E63946" stroke="url(#gold_${uid})" stroke-width="1.2"/>
+            <path d="M0 -7 Q4 -12 8 -9" fill="none" stroke="#52B788" stroke-width="2"/>
+          </g>`;
+          break;
+        case "cinderella":
+          dressSVG = `
+            <path d="M50 94 L110 94 L124 130 Q80 140 36 130 Z" fill="#90E0EF" stroke="url(#gold_${uid})" stroke-width="2.2"/>
+            <path d="M48 106 Q64 116 80 106 Q96 116 112 106" fill="#CAF0F8" stroke="#FFFFFF" stroke-width="2"/>
+            <path d="M38 123 Q59 133 80 123 Q101 133 122 123" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+          `;
+          propSVG = `<g transform="translate(121, 104)">
+            <path d="M-7 4 L2 4 L7 -4 L9 -2 L4 7 L-7 7 Z" fill="#E0FBFC" stroke="#48CAE4" stroke-width="1.4"/>
+          </g>`;
+          break;
+        case "aurora":
+          dressSVG = `
+            <path d="M50 94 L110 94 L122 130 Q80 140 38 130 Z" fill="#FF75A6" stroke="url(#gold_${uid})" stroke-width="2.2"/>
+            <path d="M50 94 L80 104 L110 94 L106 102 L80 110 L54 102 Z" fill="#FFF0F5" stroke="url(#gold_${uid})" stroke-width="1.4"/>
+            <path d="M40 122 Q60 132 80 122 Q100 132 120 122" fill="none" stroke="#FFC2D1" stroke-width="2.5"/>
+          `;
+          propSVG = `<g transform="translate(121, 102)">
+            <line x1="0" y1="0" x2="0" y2="16" stroke="#52B788" stroke-width="2.2"/>
+            <circle cx="0" cy="-2" r="6" fill="#E63946" stroke="#FFC2D1" stroke-width="1.2"/>
+          </g>`;
+          break;
+        case "ariel":
+          dressSVG = `
+            <path d="M54 94 L106 94 L118 128 Q80 138 42 128 Z" fill="#2EC4B6" stroke="url(#gold_${uid})" stroke-width="2.2"/>
+            <ellipse cx="71" cy="99" rx="8" ry="5.5" fill="#CDB4DB" stroke="#FFF0F5" stroke-width="1.2"/>
+            <ellipse cx="89" cy="99" rx="8" ry="5.5" fill="#CDB4DB" stroke="#FFF0F5" stroke-width="1.2"/>
+            <path d="M44 120 Q62 128 80 120 Q98 128 116 120" fill="none" stroke="#CBF3F0" stroke-width="2.4"/>
+          `;
+          propSVG = `<g transform="translate(120, 103)">
+            <path d="M-8 2 Q0 -10 8 2 Q0 10 -8 2 Z" fill="#FFF0F5" stroke="#FFAFCC" stroke-width="1.5"/>
+            <circle cx="0" cy="0" r="3" fill="#FFFDF5" stroke="#D4AF37" stroke-width="1"/>
+          </g>`;
+          break;
+        case "belle":
+          dressSVG = `
+            <path d="M48 93 L112 93 L126 131 Q80 144 34 131 Z" fill="url(#gold_${uid})" stroke="#7A500B" stroke-width="2"/>
+            <path d="M44 111 Q62 122 80 111 Q98 122 116 111" fill="none" stroke="#FFFDF0" stroke-width="2.6"/>
+            <path d="M36 123 Q58 135 80 123 Q102 135 124 123" fill="none" stroke="#FFFDF0" stroke-width="2.6"/>
+            <circle cx="62" cy="116" r="3" fill="#D90429"/><circle cx="98" cy="116" r="3" fill="#D90429"/>
+          `;
+          propSVG = `<g transform="translate(121, 98)">
+            <line x1="0" y1="0" x2="0" y2="20" stroke="#2D6A4F" stroke-width="2.4"/>
+            <circle cx="0" cy="-3" r="6.5" fill="#D90429" stroke="url(#gold_${uid})" stroke-width="1.3"/>
+          </g>`;
+          break;
+        case "jasmine":
+          dressSVG = `
+            <path d="M52 94 L108 94 L120 129 Q80 139 40 129 Z" fill="#00B4D8" stroke="url(#gold_${uid})" stroke-width="2.4"/>
+            <path d="M62 94 L80 107 L98 94" fill="none" stroke="url(#gold_${uid})" stroke-width="2.5"/>
+            <path d="M42 121 Q61 130 80 121 Q99 130 118 121" fill="none" stroke="url(#gold_${uid})" stroke-width="2.2"/>
+          `;
+          propSVG = `<g transform="translate(121, 104)">
+            <path d="M-8 3 Q0 8 8 1 L11 -3 L7 -2 Q0 -5 -7 0 Z" fill="url(#gold_${uid})" stroke="#7A500B" stroke-width="1.2"/>
+          </g>`;
+          break;
+        case "tiana":
+          dressSVG = `
+            <path d="M50 94 L110 94 L123 130 Q80 141 37 130 Z" fill="#95D5B2" stroke="url(#gold_${uid})" stroke-width="2.2"/>
+            <path d="M48 108 L64 118 L80 108 L96 118 L112 108" fill="#D8F3DC" stroke="#52B788" stroke-width="1.6"/>
+            <circle cx="80" cy="103" r="4" fill="#FFF3B0" stroke="#52B788" stroke-width="1.2"/>
+          `;
+          propSVG = `<g transform="translate(120, 103)">
+            <ellipse cx="0" cy="0" rx="8" ry="4" fill="#FFCAD4" stroke="#52B788" stroke-width="1.4"/>
+            <circle cx="0" cy="-1" r="2.5" fill="#FFD166"/>
+          </g>`;
+          break;
+        case "rapunzel":
+          dressSVG = `
+            <path d="M50 94 L110 94 L123 130 Q80 141 37 130 Z" fill="#CDB4DB" stroke="url(#gold_${uid})" stroke-width="2.2"/>
+            <path d="M68 95 L92 103 M92 95 L68 103 M68 103 L92 111 M92 103 L68 111" stroke="#FF8FAB" stroke-width="1.8"/>
+            <path d="M39 122 Q60 132 80 122 Q100 132 121 122" fill="none" stroke="#FFC8DD" stroke-width="2.5"/>
+          `;
+          propSVG = `<g transform="translate(121, 96)">
+            <line x1="0" y1="-12" x2="0" y2="24" stroke="url(#gold_${uid})" stroke-width="3"/>
+            <circle cx="0" cy="-14" r="7" fill="#FFD166" stroke="url(#gold_${uid})" stroke-width="1.4"/>
+          </g>`;
+          break;
+        case "frozen":
+          dressSVG = `
+            <path d="M50 94 L110 94 L124 131 Q80 142 36 131 Z" fill="#48CAE4" stroke="url(#gold_${uid})" stroke-width="2.4"/>
+            <path d="M66 95 L80 112 L94 95" fill="#B5179E" stroke="url(#gold_${uid})" stroke-width="1.5"/>
+            <path d="M38 122 Q59 133 80 122 Q101 133 122 122" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>
+          `;
+          propSVG = `<g transform="translate(121, 95)">
+            <line x1="0" y1="-14" x2="0" y2="26" stroke="#90E0EF" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="0" cy="-16" r="7.5" fill="#CAF0F8" stroke="#FFFFFF" stroke-width="1.6"/>
+          </g>`;
+          break;
+        case "goddess":
+          dressSVG = `
+            <path d="M48 93 L112 93 L127 132 Q80 145 33 132 Z" fill="#FFFFFF" stroke="url(#gold_${uid})" stroke-width="3"/>
+            <path d="M42 112 Q61 123 80 112 Q99 123 118 112" fill="none" stroke="url(#gold_${uid})" stroke-width="2.8"/>
+            <path d="M35 124 Q58 136 80 124 Q102 136 125 124" fill="none" stroke="url(#gold_${uid})" stroke-width="2.8"/>
+            <circle cx="80" cy="105" r="4" fill="#E63946" stroke="url(#gold_${uid})" stroke-width="1.5"/>
+          `;
+          propSVG = `<g transform="translate(122, 94) rotate(12)">
+            <line x1="0" y1="-18" x2="0" y2="30" stroke="url(#gold_${uid})" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="0" cy="-21" r="8.5" fill="url(#gold_${uid})" stroke="#FFFDF0" stroke-width="1.5"/>
+            <path d="M0 -16 C0 -16 -7 -22 -7 -26 C-7 -29 -4 -30 -2 -28 C-1 -27 0 -25 0 -25 C0 -25 1 -27 2 -28 C4 -30 7 -29 7 -26 C7 -22 0 -16 0 -16 Z" fill="#E63946"/>
+          </g>`;
+          break;
+        default:
+          dressSVG = `
+            <path d="M56 95 L104 95 L108 122 Q80 130 52 122 Z" fill="#FFF0F5" stroke="url(#gold_${uid})" stroke-width="2"/>
+            <circle cx="80" cy="108" r="2.2" fill="#FF9EBB"/><circle cx="80" cy="116" r="2.2" fill="#FF9EBB"/>
+          `;
+          propSVG = `<circle cx="118" cy="105" r="5" fill="#FF9EBB" stroke="url(#gold_${uid})" stroke-width="1.4"/>`;
+          break;
+      }
+
+      return `<svg viewBox="0 0 160 160" width="100%" height="100%">
+        <defs>${defsSVG}</defs>
+
+        ${accBack}
+        ${outfitBackSVG}
+
+        ${earsSVG}
+        ${headGearSVG}
+
+        <ellipse cx="80" cy="112" rx="27" ry="23" fill="url(#plush_${uid})" stroke="url(#gold_${uid})" stroke-width="2.2"/>
+        ${dressSVG}
+
+        <ellipse cx="44" cy="103" rx="8.5" ry="6.8" transform="rotate(-22 44 103)" fill="url(#plush_${uid})" stroke="url(#gold_${uid})" stroke-width="2"/>
+        <ellipse cx="116" cy="103" rx="8.5" ry="6.8" transform="rotate(22 116 103)" fill="url(#plush_${uid})" stroke="url(#gold_${uid})" stroke-width="2"/>
+
+        <g transform="translate(59, 134)">
+          <ellipse cx="0" cy="0" rx="11.5" ry="9" fill="#FFF7EE" stroke="url(#gold_${uid})" stroke-width="1.8"/>
+          <ellipse cx="0" cy="1.8" rx="4.8" ry="3.2" fill="#D49B78"/>
+          <circle cx="-4.2" cy="-3" r="1.5" fill="#D49B78"/><circle cx="0" cy="-4.2" r="1.5" fill="#D49B78"/><circle cx="4.2" cy="-3" r="1.5" fill="#D49B78"/>
+        </g>
+        <g transform="translate(101, 134)">
+          <ellipse cx="0" cy="0" rx="11.5" ry="9" fill="#FFF7EE" stroke="url(#gold_${uid})" stroke-width="1.8"/>
+          <ellipse cx="0" cy="1.8" rx="4.8" ry="3.2" fill="#D49B78"/>
+          <circle cx="-4.2" cy="-3" r="1.5" fill="#D49B78"/><circle cx="0" cy="-4.2" r="1.5" fill="#D49B78"/><circle cx="4.2" cy="-3" r="1.5" fill="#D49B78"/>
+        </g>
+
+        <g transform="translate(80, 95)">
+          <path d="M0 0 L-14 -8 Q-17 0 -12 9 Z" fill="${outfit.ribbon}" stroke="url(#gold_${uid})" stroke-width="1.4"/>
+          <path d="M0 0 L14 -8 Q17 0 12 9 Z" fill="${outfit.ribbon}" stroke="url(#gold_${uid})" stroke-width="1.4"/>
+          <rect x="-3.8" y="-4" width="7.6" height="8" rx="2.8" fill="url(#gold_${uid})"/>
+        </g>
+
+        ${propSVG}
+
+        <circle cx="80" cy="62" r="30.5" fill="${outfit.earStyle === "bunny" ? outfit.hood : "url(#plush_" + uid + ")"}" stroke="url(#gold_${uid})" stroke-width="2.6"/>
+        <path d="M80 90 C80 90 52 75 52 57 C52 48 59 43 67 43 C73 43 77 47 80 51 C83 47 87 43 93 43 C101 43 108 48 108 57 C108 75 80 90 80 90 Z" fill="#FFF9F2" stroke="url(#gold_${uid})" stroke-width="1.1"/>
+
+        <line x1="61" y1="58" x2="57" y2="55" stroke="#2B2D42" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="99" y1="58" x2="103" y2="55" stroke="#2B2D42" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="67" cy="61" r="4.8" fill="#1D3557"/><circle cx="93" cy="61" r="4.8" fill="#1D3557"/>
+        <circle cx="65.5" cy="59.2" r="1.9" fill="#FFFFFF"/><circle cx="91.5" cy="59.2" r="1.9" fill="#FFFFFF"/>
+
+        <ellipse cx="58" cy="68" rx="5.5" ry="3.2" fill="#FF75A6" opacity="0.45"/>
+        <ellipse cx="102" cy="68" rx="5.5" ry="3.2" fill="#FF75A6" opacity="0.45"/>
+        <ellipse cx="80" cy="66.5" rx="3.4" ry="2.4" fill="#6D4C41"/>
+        <path d="M74 71.5 Q80 77 86 71.5" fill="none" stroke="#3E2A33" stroke-width="2.3" stroke-linecap="round"/>
+
+        ${accFront}
+      </svg>`;
+    }
+
+    // うるうる涙目表情のマスコットSVG（未接続・オフライン案内用）
+    function renderTearyMascotSVG() {
+      const uid = "teary_mascot_svg";
+      return `<svg viewBox="0 0 160 160" width="100%" height="100%">
+        <defs>
+          <linearGradient id="gold_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFFDF0"/>
+            <stop offset="50%" stop-color="#E6B545"/>
+            <stop offset="100%" stop-color="#FFF7CC"/>
+          </linearGradient>
+        </defs>
+        <g stroke="url(#gold_${uid})" stroke-width="2">
+          <ellipse cx="52" cy="30" rx="10" ry="22" transform="rotate(-24 52 30)" fill="#FFB3C6"/>
+          <ellipse cx="52" cy="31" rx="5" ry="13" transform="rotate(-24 52 31)" fill="#FFF0F5" stroke="none"/>
+          <path d="M100 35 C112 18, 130 24, 124 44 C121 53, 110 54, 105 46 Z" fill="#FFB3C6"/>
+          <path d="M104 36 C112 25, 122 29, 118 40 C116 46, 110 47, 106 42 Z" fill="#FFF0F5" stroke="none"/>
+        </g>
+        <ellipse cx="80" cy="114" rx="25" ry="21" fill="#E5B89B" stroke="url(#gold_${uid})" stroke-width="2"/>
+        <path d="M56 97 L104 97 L108 123 Q80 130 52 123 Z" fill="#FFF0F5" stroke="url(#gold_${uid})" stroke-width="1.8"/>
+        <ellipse cx="64" cy="100" rx="8" ry="6.5" transform="rotate(20 64 100)" fill="#E5B89B" stroke="url(#gold_${uid})" stroke-width="1.8"/>
+        <ellipse cx="96" cy="100" rx="8" ry="6.5" transform="rotate(-20 96 100)" fill="#E5B89B" stroke="url(#gold_${uid})" stroke-width="1.8"/>
+        <circle cx="80" cy="64" r="30" fill="#FFB3C6" stroke="url(#gold_${uid})" stroke-width="2.4"/>
+        <path d="M80 91 C80 91 52 76 52 59 C52 50 59 45 67 45 C73 45 77 49 80 53 C83 49 87 45 93 45 C101 45 108 50 108 59 C108 76 80 91 80 91 Z" fill="#FFF9F2" stroke="url(#gold_${uid})" stroke-width="1"/>
+        <line x1="60" y1="54" x2="68" y2="51" stroke="#3E2A33" stroke-width="2" stroke-linecap="round"/>
+        <line x1="100" y1="54" x2="92" y2="51" stroke="#3E2A33" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="67" cy="62" r="5.4" fill="#1D3557"/>
+        <circle cx="93" cy="62" r="5.4" fill="#1D3557"/>
+        <circle cx="65" cy="59.8" r="2.3" fill="#FFFFFF"/>
+        <circle cx="91" cy="59.8" r="2.3" fill="#FFFFFF"/>
+        <circle cx="69" cy="64" r="1.4" fill="#90E0EF"/>
+        <circle cx="95" cy="64" r="1.4" fill="#90E0EF"/>
+        <path d="M59 66 Q55 72 59 75 Q63 72 59 66 Z" fill="#4CC9F0" stroke="#FFFFFF" stroke-width="0.8"/>
+        <path d="M101 66 Q97 72 101 75 Q105 72 101 66 Z" fill="#4CC9F0" stroke="#FFFFFF" stroke-width="0.8"/>
+        <ellipse cx="57" cy="69" rx="5" ry="3" fill="#FF75A6" opacity="0.45"/>
+        <ellipse cx="103" cy="69" rx="5" ry="3" fill="#FF75A6" opacity="0.45"/>
+        <ellipse cx="80" cy="68" rx="3.2" ry="2.2" fill="#6D4C41"/>
+        <path d="M74 76 Q80 71 86 76" fill="none" stroke="#3E2A33" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>`;
+    }
+
+    // ==========================================
+    // 5. アプリ状態 & Firebase リアルタイム同期（ローカル保存なし・クラウド専用）
+    // ==========================================
+    let items = [];
+    let equippedOutfitId = "baby";
+    let equippedAccIds = [];
+    let closetTab = "dresses";
+    let currentFilter = "all";
+    let currentRoomPass = "";
+    let currentDocId = "";
+    let db = null;
+    let currentUser = null;
+    let isCloudConnected = false;
+    let appId = "sk-wishlist-app";
+    let unsubscribeRoom = null;
+    let deleteArmed = false;
+    let deferredInstallPrompt = null;
+
+    function setupPWAInstall() {
+      const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+      const installBtn = document.getElementById("btn-install-pwa");
+      const labelFull = document.getElementById("install-btn-label");
+      const labelShort = document.getElementById("install-btn-label-short");
+
+      if (isStandalone && installBtn) {
+        installBtn.className = "flex items-center gap-1 bg-emerald-50/95 text-emerald-700 border border-emerald-300 px-2.5 py-1.5 rounded-full text-[11px] font-black shadow-2xs transition";
+        if (labelFull) labelFull.textContent = "アプリ版起動中✨";
+        if (labelShort) labelShort.textContent = "アプリ中";
+      }
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        const nativeBox = document.getElementById("native-install-box");
+        if (nativeBox) nativeBox.classList.remove("hidden");
+      });
+
+      window.addEventListener("appinstalled", () => {
+        deferredInstallPrompt = null;
+        const nativeBox = document.getElementById("native-install-box");
+        if (nativeBox) nativeBox.classList.add("hidden");
+        if (labelFull) labelFull.textContent = "アプリ版起動中✨";
+        if (labelShort) labelShort.textContent = "アプリ中";
+        showToast("📲 ホーム画面に追加したよ♡");
+      });
+    }
+
+    function openInstallModal() {
+      const nativeBox = document.getElementById("native-install-box");
+      if (nativeBox) {
+        nativeBox.classList.toggle("hidden", !deferredInstallPrompt);
+      }
+      const modal = document.getElementById("install-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function updateConnectionUI(connected, customMsg = "") {
+      isCloudConnected = connected;
+      const btn = document.getElementById("btn-sync");
+      const dot = document.getElementById("sync-dot");
+      const emojiEl = document.getElementById("sync-season-emoji");
+      const banner = document.getElementById("offline-banner");
+      const bannerMsg = document.getElementById("offline-banner-msg");
+
+      if (connected) {
+        const currentSeason = activeSeasonTheme || detectAutoSeasonTheme();
+        if (btn) btn.className = "flex items-center justify-center bg-emerald-50/90 hover:bg-emerald-100/80 border border-emerald-200 px-2.5 py-1.5 rounded-full shadow-2xs transition";
+        if (dot) dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_6px_rgba(16,185,129,0.75)]";
+        if (emojiEl) emojiEl.textContent = currentSeason.statusEmoji || currentSeason.icon;
+        if (banner) banner.classList.add("hidden");
+      } else {
+        if (btn) btn.className = "flex items-center justify-center bg-gray-100/90 hover:bg-gray-200/80 border border-gray-200 px-2.5 py-1.5 rounded-full shadow-2xs transition";
+        if (dot) dot.className = "w-2.5 h-2.5 rounded-full bg-gray-400";
+        if (emojiEl) emojiEl.textContent = "☁️";
+        if (banner) {
+          const tearyBox = document.getElementById("offline-teary-mascot");
+          if (tearyBox && !tearyBox.innerHTML) {
+            tearyBox.innerHTML = renderTearyMascotSVG();
+          }
+          if (bannerMsg) {
+            bannerMsg.textContent = customMsg || "しゅん…いまサーバーに繋がってないみたい…🥺 合言葉を入れてオンラインにしてねっ！";
+          }
+          banner.classList.remove("hidden");
+        }
+      }
+    }
+
+    async function setupFirebase() {
+      try {
+        if (typeof __firebase_config === "undefined" || !__firebase_config) {
+          updateConnectionUI(false, "しゅん…通信設定が見つからないみたい…🥺 電波状況を確認してねっ！");
+          return false;
+        }
+        const config = JSON.parse(__firebase_config);
+        appId = typeof __app_id !== "undefined" ? __app_id : "sk-wishlist-app";
+        const app = initializeApp(config);
+        const auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+        return true;
+      } catch (err) {
+        console.error("Firebase init failed:", err);
+        updateConnectionUI(false, "しゅん…うまく接続できなかったみたい…🥺 再接続ボタンを押してみてねっ！");
+        return false;
+      }
+    }
+
+    async function persistState() {
+      if (!db || !currentUser || !currentDocId || !isCloudConnected) {
+        updateConnectionUI(false, "しゅん…いまサーバーに繋がってないから保存できないよぉ…🥺 合言葉を入れてオンラインにしてねっ！");
+        showToast("🥺 未接続のため保存できませんでした");
+        return false;
+      }
+      try {
+        const ref = doc(db, "artifacts", appId, "public", "data", "rooms", currentDocId);
+        await setDoc(ref, {
+          items,
+          equippedOutfitId,
+          equippedAccIds,
+          unlockedBgEvents,
+          selectedEventBgId,
+          updatedAt: Date.now()
+        }, { merge: true });
+        return true;
+      } catch (err) {
+        console.error("Firestore write error:", err);
+        updateConnectionUI(false, "しゅん…通信が切れちゃったみたい…🥺 再接続してもう一度ためしてねっ！");
+        showToast("🥺 送信に失敗しました");
+        return false;
+      }
+    }
+
+    function connectRoom(rawPassphrase) {
+      if (unsubscribeRoom) {
+        unsubscribeRoom();
+        unsubscribeRoom = null;
+      }
+
+      if (!isValidPassphrase(rawPassphrase)) {
+        updateConnectionUI(false, "しゅん…その合言葉じゃ繋がらないみたい…🥺 正しい合言葉を入れてねっ！");
+        showToast("🥺 合言葉が違うみたい…もう一度確認してね！");
+        const modal = document.getElementById("login-modal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        return false;
+      }
+
+      currentRoomPass = normalizePassphrase(rawPassphrase);
+      currentDocId = toSafeDocId(currentRoomPass);
+      updateRoomKeyDisplay(true);
+
+      if (!db || !currentUser) {
+        updateConnectionUI(false, "しゅん…いま接続できない状態みたい…🥺 再接続を押してみてねっ！");
+        return false;
+      }
+
+      const ref = doc(db, "artifacts", appId, "public", "data", "rooms", currentDocId);
+      unsubscribeRoom = onSnapshot(ref, async (snap) => {
+        updateConnectionUI(true);
+        const todayTheme = detectAutoSeasonTheme();
+        let newlyUnlockedToday = false;
+
+        if (snap.exists()) {
+          const data = snap.data();
+          items = Array.isArray(data.items) ? data.items : [];
+          unlockedBgEvents = Array.isArray(data.unlockedBgEvents) ? data.unlockedBgEvents : [];
+
+          if (todayTheme.category === "event" && !unlockedBgEvents.includes(todayTheme.id)) {
+            unlockedBgEvents.push(todayTheme.id);
+            newlyUnlockedToday = true;
+          }
+
+          selectedEventBgId = (data.selectedEventBgId && unlockedBgEvents.includes(data.selectedEventBgId))
+            ? data.selectedEventBgId
+            : null;
+
+          const doneCount = items.filter(i => i.done).length;
+          if (data.equippedOutfitId) {
+            const candidate = getOutfitById(data.equippedOutfitId);
+            equippedOutfitId = doneCount >= candidate.unlockLv
+              ? candidate.id
+              : getHighestUnlockedOutfit(doneCount).id;
+          } else {
+            equippedOutfitId = getHighestUnlockedOutfit(doneCount).id;
+          }
+          if (Array.isArray(data.equippedAccIds)) {
+            equippedAccIds = data.equippedAccIds.filter(id => {
+              const acc = getAccessoryById(id);
+              return acc && doneCount >= acc.lv;
+            });
+          } else {
+            equippedAccIds = [];
+          }
+          refreshUI();
+          if (newlyUnlockedToday) {
+            showToast(`🎁 特別イベント「${todayTheme.name}」の限定背景をゲットしたよ♡`);
+            await persistState();
+          }
+        } else {
+          items = [];
+          equippedOutfitId = "baby";
+          equippedAccIds = [];
+          unlockedBgEvents = todayTheme.category === "event" ? [todayTheme.id] : [];
+          selectedEventBgId = null;
+          refreshUI();
+          await persistState();
+        }
+      }, (err) => {
+        console.error("Snapshot error:", err);
+        updateConnectionUI(false, "しゅん…接続が途切れちゃったみたい…🥺 再接続ボタンを押してねっ！");
+      });
+      return true;
+    }
+
+    // ==========================================
+    // 6. UI描画＆リスト・クローゼット操作
+    // ==========================================
+    function refreshUI() {
+      const total = items.length;
+      const doneCount = items.filter(i => i.done).length;
+      const todoCount = total - doneCount;
+
+      const unlockedDresses = PRINCESS_OUTFITS.filter(o => doneCount >= o.unlockLv);
+      let activeOutfit = getOutfitById(equippedOutfitId);
+      if (doneCount < activeOutfit.unlockLv) {
+        activeOutfit = getHighestUnlockedOutfit(doneCount);
+        equippedOutfitId = activeOutfit.id;
+      }
+
+      equippedAccIds = equippedAccIds.filter(id => {
+        const acc = getAccessoryById(id);
+        return acc && doneCount >= acc.lv;
+      });
+
+      const mascotBox = document.getElementById("mascot-container");
+      if (mascotBox) {
+        mascotBox.innerHTML = renderMascotSVG(activeOutfit.id, equippedAccIds);
+      }
+
+      applySeasonalTheme(doneCount, false);
+
+      document.getElementById("closet-unlocked-count").textContent = unlockedDresses.length;
+      document.getElementById("closet-acc-count").textContent = Math.min(100, doneCount);
+      document.getElementById("badge-level-name").textContent = `Lv.${doneCount}｜${activeOutfit.name}`;
+
+      const nextOutfit = getNextLockedOutfit(doneCount);
+      document.getElementById("badge-next-super").textContent = nextOutfit
+        ? `次の衣装解放(Lv.${nextOutfit.unlockLv})まであと ${nextOutfit.unlockLv - doneCount}個！`
+        : `全11着のプリンセス衣装コンプリート♡`;
+
+      document.getElementById("mascot-desc").textContent = activeOutfit.desc;
+
+      document.getElementById("stat-done").textContent = doneCount;
+      document.getElementById("stat-total").textContent = total;
+      const pct = Math.min(100, Math.round((doneCount / Math.max(100, total)) * 100));
+      document.getElementById("progress-fill").style.width = `${doneCount > 0 ? Math.max(4, pct) : 0}%`;
+
+      const remain = Math.max(0, 100 - total);
+      document.getElementById("stat-remain").textContent =
+        remain > 0 ? `100個まであと ${remain}個！` : `祝・100個登録達成！🎉`;
+
+      document.getElementById("count-all").textContent = total;
+      document.getElementById("count-todo").textContent = todoCount;
+      document.getElementById("count-done").textContent = doneCount;
+
+      renderWishList();
+    }
+
+    function renderWishList() {
+      const container = document.getElementById("wish-list-container");
+      const emptyBox = document.getElementById("empty-state");
+      const emptyTitle = document.getElementById("empty-title");
+      const emptySub = document.getElementById("empty-subtitle");
+      const searchVal = document.getElementById("input-search").value.trim().toLowerCase();
+
+      document.getElementById("btn-clear-search").classList.toggle("hidden", searchVal.length === 0);
+
+      const filtered = items.filter(item => {
+        if (currentFilter === "todo" && item.done) return false;
+        if (currentFilter === "done" && !item.done) return false;
+        if (searchVal) {
+          return item.title.toLowerCase().includes(searchVal) || (item.memo || "").toLowerCase().includes(searchVal);
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = "";
+        emptyBox.classList.remove("hidden");
+        if (items.length === 0) {
+          emptyTitle.textContent = "まだリストは0件だよ！";
+          emptySub.textContent = "上のフォームから「したいコト」を気軽に書いていこう♡";
+        } else {
+          emptyTitle.textContent = "該当する項目が見つからなかったよ〜";
+          emptySub.textContent = "別のキーワードやタブで探してみてね♪";
+        }
+        return;
+      }
+
+      emptyBox.classList.add("hidden");
+      container.innerHTML = filtered.map(item => {
+        const num = items.findIndex(i => i.id === item.id) + 1;
+        const cardStyle = item.done
+          ? "frosted-panel-done border-pink-200/90"
+          : "frosted-panel border-pink-100/90";
+
+        return `
+          <div class="${cardStyle} rounded-2xl p-3.5 border shadow-2xs flex items-start gap-3 transition">
+            <button
+              type="button"
+              data-action="toggle"
+              data-id="${item.id}"
+              aria-label="達成切り替え"
+              class="mt-0.5 w-7 h-7 rounded-full flex items-center justify-center shrink-0 border-2 transition active:scale-90 ${
+                item.done
+                  ? "bg-gradient-to-br from-[#FF6B9D] to-[#FF8E72] border-transparent text-white shadow-2xs"
+                  : "bg-white/85 border-pink-300 text-transparent hover:border-[#FF6B9D]"
+              }"
+            >
+              <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+              </svg>
+            </button>
+
+            <div data-action="edit" data-id="${item.id}" class="flex-1 min-w-0 cursor-pointer space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-black px-2 py-0.5 rounded-full ${
+                  item.done ? "bg-pink-100/90 text-[#E84379]" : "bg-white/80 text-gray-600"
+                }">
+                  #${num}
+                </span>
+                ${item.date ? `<span class="text-[11px] font-bold text-[#FF8E72]">📅 ${escapeHtml(item.date)}</span>` : ""}
+              </div>
+
+              <p class="text-sm font-bold leading-snug break-words text-[#3E2A33]">
+                ${escapeHtml(item.title)}
+              </p>
+
+              ${item.memo ? `
+                <p class="text-xs text-[#7A5F6B] bg-white/65 rounded-xl px-2.5 py-1.5 leading-relaxed break-words">
+                  💭 ${escapeHtml(item.memo)}
+                </p>
+              ` : ""}
+            </div>
+
+            <button
+              type="button"
+              data-action="edit"
+              data-id="${item.id}"
+              aria-label="編集"
+              class="shrink-0 w-8 h-8 rounded-xl text-pink-400 hover:text-[#FF6B9D] hover:bg-pink-50/70 flex items-center justify-center transition"
+            >
+              <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+              </svg>
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderClosetGrid() {
+      const doneCount = items.filter(i => i.done).length;
+      const grid = document.getElementById("closet-grid");
+      const tabDresses = document.getElementById("tab-closet-dresses");
+      const tabAccs = document.getElementById("tab-closet-accs");
+      const accToolbar = document.getElementById("acc-toolbar");
+
+      if (closetTab === "dresses") {
+        tabDresses.className = "flex-1 py-2 text-xs font-black rounded-xl transition bg-gradient-to-r from-[#FF6B9D] to-[#FF8E72] text-white shadow-2xs";
+        tabAccs.className = "flex-1 py-2 text-xs font-bold rounded-xl transition text-[#7A5F6B]";
+        accToolbar.classList.add("hidden");
+        accToolbar.classList.remove("flex");
+
+        grid.innerHTML = PRINCESS_OUTFITS.map(o => {
+          const unlocked = doneCount >= o.unlockLv;
+          const isEquipped = unlocked && equippedOutfitId === o.id;
+          const isSecret = o.unlockLv >= 60 && !unlocked;
+
+          if (!unlocked) {
+            return `
+              <div data-closet-locked="${o.unlockLv}" class="cursor-pointer rounded-2xl p-2.5 border ${
+                isSecret ? "border-gray-300 bg-gray-100/90" : "border-pink-100 bg-gray-50/80"
+              } text-center space-y-1 transition hover:opacity-90">
+                <div class="w-20 h-20 mx-auto ${isSecret ? "secret-silhouette" : "opacity-45 grayscale"} relative flex items-center justify-center">
+                  ${renderMascotSVG(o.id, [])}
+                  <span class="absolute text-base font-black ${isSecret ? "text-white drop-shadow" : "text-gray-700"}">🔒</span>
+                </div>
+                <div class="text-[10px] font-black text-gray-500">Lv.${o.unlockLv} 解放</div>
+                <div class="text-[10px] font-black text-gray-700 leading-tight">${isSecret ? "？？？" : o.name}</div>
+              </div>
+            `;
+          }
+
+          return `
+            <div data-closet-equip="${o.id}" class="cursor-pointer rounded-2xl p-2.5 border-2 text-center space-y-1 transition active:scale-95 ${
+              isEquipped
+                ? "border-amber-400 bg-gradient-to-b from-[#FFFDF2] to-[#FFEBF2] shadow-sm"
+                : "border-pink-200 bg-white hover:bg-pink-50/70"
+            }">
+              <div class="w-20 h-20 mx-auto">${renderMascotSVG(o.id, equippedAccIds)}</div>
+              <div class="text-[10px] font-black ${isEquipped ? "text-[#C5912C]" : "text-[#E84379]"}">
+                ${isEquipped ? "✨ 着用中 ♡" : `Lv.${o.unlockLv} 解放済`}
+              </div>
+              <div class="text-[10px] font-black text-[#3E2A33] leading-tight">${o.name}</div>
+            </div>
+          `;
+        }).join("");
+      } else {
+        tabAccs.className = "flex-1 py-2 text-xs font-black rounded-xl transition bg-gradient-to-r from-[#FF6B9D] to-[#FF8E72] text-white shadow-2xs";
+        tabDresses.className = "flex-1 py-2 text-xs font-bold rounded-xl transition text-[#7A5F6B]";
+        accToolbar.classList.remove("hidden");
+        accToolbar.classList.add("flex");
+        document.getElementById("acc-equipped-num").textContent = equippedAccIds.length;
+
+        grid.innerHTML = SMALL_ACCESSORIES.map(acc => {
+          const unlocked = doneCount >= acc.lv;
+          const isWorn = unlocked && equippedAccIds.includes(acc.id);
+
+          if (!unlocked) {
+            return `
+              <div data-acc-locked="${acc.lv}" class="cursor-pointer rounded-2xl p-2.5 border border-gray-200 bg-gray-50/90 text-center space-y-1 opacity-75">
+                <div class="w-10 h-10 mx-auto rounded-full bg-gray-200/80 flex items-center justify-center text-sm">🔒</div>
+                <div class="text-[10px] font-black text-gray-500">Lv.${acc.lv} 解放</div>
+                <div class="text-[10px] font-bold text-gray-500 leading-tight">${acc.slotLabel}アイテム</div>
+              </div>
+            `;
+          }
+
+          return `
+            <div data-acc-toggle="${acc.id}" class="cursor-pointer rounded-2xl p-2.5 border-2 text-center space-y-1 transition active:scale-95 ${
+              isWorn
+                ? "border-amber-400 bg-gradient-to-b from-[#FFFDF2] to-[#FFEBF2] shadow-xs"
+                : "border-pink-100 bg-white hover:bg-pink-50/70"
+            }">
+              <div class="w-10 h-10 mx-auto rounded-full flex items-center justify-center text-lg border" style="background:${acc.c2};border-color:${acc.c1};">
+                ${acc.icon}
+              </div>
+              <div class="text-[10px] font-black ${isWorn ? "text-[#C5912C]" : "text-[#E84379]"}">
+                ${isWorn ? "✨ 着用中" : `Lv.${acc.lv} 解放済`}
+              </div>
+              <div class="text-[10px] font-black text-[#3E2A33] leading-tight">${acc.name}</div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    function openClosetPopup() {
+      renderClosetGrid();
+      const modal = document.getElementById("closet-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function openDexPopup() {
+      const doneCount = items.filter(i => i.done).length;
+      const grid = document.getElementById("dex-grid");
+
+      grid.innerHTML = PRINCESS_OUTFITS.map(o => {
+        const unlocked = doneCount >= o.unlockLv;
+        const isSecret = o.unlockLv >= 60 && !unlocked;
+
+        if (isSecret) {
+          return `
+            <div data-dex-secret="${o.unlockLv}" class="cursor-pointer rounded-2xl p-2.5 border border-gray-300 bg-gray-100/90 text-center space-y-1 transition hover:bg-gray-200/80">
+              <div class="w-16 h-16 mx-auto secret-silhouette relative flex items-center justify-center">
+                ${renderMascotSVG(o.id, [])}
+                <span class="absolute text-white text-base font-black drop-shadow">？</span>
+              </div>
+              <div class="text-[10px] font-black text-gray-600">Lv.${o.unlockLv}</div>
+              <div class="text-[10px] font-black text-gray-700">？？？</div>
+              <div class="text-[9px] font-bold text-gray-500">達成して解放！</div>
+            </div>
+          `;
+        }
+
+        return `
+          <div data-dex-id="${o.id}" class="cursor-pointer rounded-2xl p-2.5 border text-center space-y-1 transition ${
+            unlocked ? "bg-pink-50/85 border-pink-200 hover:bg-pink-100" : "bg-white border-pink-100 opacity-85 hover:opacity-100"
+          }">
+            <div class="w-16 h-16 mx-auto">${renderMascotSVG(o.id, [])}</div>
+            <div class="text-[10px] font-black text-[#E84379]">Lv.${o.unlockLv} ${unlocked ? "✓" : ""}</div>
+            <div class="text-[10px] font-black text-[#3E2A33] leading-tight">${o.name}</div>
+          </div>
+        `;
+      }).join("");
+
+      const modal = document.getElementById("dex-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function hopMascot(speechText, moodTag = null) {
+      const box = document.getElementById("mascot-container");
+      if (box) {
+        box.classList.remove("mascot-float", "mascot-hop");
+        void box.offsetWidth;
+        box.classList.add("mascot-hop");
+        setTimeout(() => {
+          box.classList.remove("mascot-hop");
+          box.classList.add("mascot-float");
+        }, 660);
+      }
+      if (speechText) {
+        document.getElementById("mascot-speech").textContent = speechText;
+      }
+      if (moodTag) {
+        document.getElementById("speech-mood-tag").textContent = moodTag;
+      }
+    }
+
+    function openLevelUpPopup(doneCount, itemTitle, outfitObj, isNewDressUnlock = false, unlockedAccObj = null) {
+      const badge = document.getElementById("levelup-badge");
+      if (isNewDressUnlock) {
+        badge.textContent = "👑 NEW DRESS & ACCESSORY UNLOCKED! 👑";
+      } else {
+        badge.textContent = "✨ LEVEL UP! 小さな装飾品をゲット ✨";
+      }
+      document.getElementById("levelup-mascot").innerHTML = renderMascotSVG(outfitObj.id, equippedAccIds);
+      document.getElementById("levelup-title").textContent = `Lv.${doneCount}｜${outfitObj.name}`;
+
+      let unlockMsg = outfitObj.desc;
+      if (isNewDressUnlock && unlockedAccObj) {
+        unlockMsg = `新ドレス「${outfitObj.name}」と、装飾品「${unlockedAccObj.name}」をクローゼットにゲット＆お着替えしたよ♡`;
+      } else if (unlockedAccObj) {
+        unlockMsg = `小さな装飾品「${unlockedAccObj.name}」をクローゼットにゲット＆装着したよ♡`;
+      }
+      document.getElementById("levelup-desc").textContent = unlockMsg;
+      document.getElementById("levelup-item-label").textContent = `「${itemTitle}」達成おめでとう♡`;
+
+      const gentle = generateGentleMessage("achieve");
+      document.getElementById("levelup-gentle-msg").textContent = `💌 ${gentle.raw}`;
+
+      const modal = document.getElementById("levelup-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function openEditPopup(id) {
+      const idx = items.findIndex(i => i.id === id);
+      if (idx === -1) return;
+      const item = items[idx];
+
+      deleteArmed = false;
+      const delBtn = document.getElementById("btn-delete-item");
+      delBtn.textContent = "🗑️ 削除する";
+      delBtn.className = "px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-500 rounded-xl text-xs font-bold transition";
+
+      document.getElementById("edit-id").value = item.id;
+      document.getElementById("edit-no").textContent = idx + 1;
+      document.getElementById("edit-title").value = item.title;
+      document.getElementById("edit-memo").value = item.memo || "";
+      document.getElementById("edit-date").value = item.date || "";
+      document.getElementById("edit-done").checked = item.done;
+
+      const modal = document.getElementById("edit-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function updateRoomKeyDisplay(masked) {
+      const el = document.getElementById("display-room-key");
+      const eye = document.getElementById("btn-toggle-room-mask");
+      if (!el) return;
+      if (masked) {
+        el.dataset.masked = "true";
+        el.classList.add("tracking-widest");
+        el.textContent = "●".repeat(Math.max(4, (currentRoomPass || "").length));
+        if (eye) eye.textContent = "🙈";
+      } else {
+        el.dataset.masked = "false";
+        el.classList.remove("tracking-widest");
+        el.textContent = currentRoomPass || "";
+        if (eye) eye.textContent = "👁️";
+      }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toast-box");
+      document.getElementById("toast-msg").textContent = msg;
+      box.classList.remove("opacity-0");
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(() => box.classList.add("opacity-0"), 2600);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // ==========================================
+    // 7. イベントリスナー登録
+    // ==========================================
+    function bindAllEvents() {
+      document.getElementById("btn-install-pwa").addEventListener("click", openInstallModal);
+      const closeInstall = () => {
+        const m = document.getElementById("install-modal");
+        m.classList.add("hidden");
+        m.classList.remove("flex");
+      };
+      document.getElementById("btn-close-install").addEventListener("click", closeInstall);
+      document.getElementById("btn-ok-install").addEventListener("click", closeInstall);
+      document.getElementById("btn-help-to-install").addEventListener("click", () => {
+        const hm = document.getElementById("help-modal");
+        hm.classList.add("hidden");
+        hm.classList.remove("flex");
+        openInstallModal();
+      });
+      document.getElementById("btn-trigger-native-install").addEventListener("click", async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          deferredInstallPrompt = null;
+          closeInstall();
+        }
+      });
+
+      document.getElementById("btn-offline-open-login").addEventListener("click", () => {
+        const modal = document.getElementById("login-modal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      });
+
+      document.getElementById("btn-offline-retry").addEventListener("click", async () => {
+        showToast("🔄 サーバーへ再接続中…");
+        const ok = await setupFirebase();
+        if (ok && currentRoomPass) {
+          connectRoom(currentRoomPass);
+        } else if (ok) {
+          const modal = document.getElementById("login-modal");
+          modal.classList.remove("hidden");
+          modal.classList.add("flex");
+        }
+      });
+
+      document.getElementById("login-eye-btn").addEventListener("click", () => {
+        const inp = document.getElementById("login-passkey");
+        const isMasked = inp.classList.contains("ime-masked");
+        if (isMasked) {
+          inp.classList.remove("ime-masked");
+          inp.classList.add("ime-unmasked");
+          document.getElementById("login-eye-btn").textContent = "👁️";
+        } else {
+          inp.classList.remove("ime-unmasked");
+          inp.classList.add("ime-masked");
+          document.getElementById("login-eye-btn").textContent = "🙈";
+        }
+      });
+
+      document.getElementById("login-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const raw = document.getElementById("login-passkey").value.trim();
+        if (!raw) return;
+        document.getElementById("login-passkey").value = "";
+        if (!isValidPassphrase(raw)) {
+          updateConnectionUI(false, "しゅん…その合言葉じゃ繋がらないみたい…🥺 もういちど入力してみてねっ！");
+          showToast("🥺 合言葉が違うみたい…！");
+          return;
+        }
+        const modal = document.getElementById("login-modal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        connectRoom(raw);
+        showToast("🟢 オンラインに接続したよ♡");
+      });
+
+      document.getElementById("btn-open-season-from-bar").addEventListener("click", openSeasonModal);
+      document.getElementById("btn-close-season").addEventListener("click", () => {
+        const m = document.getElementById("season-modal");
+        m.classList.add("hidden");
+        m.classList.remove("flex");
+      });
+      document.getElementById("btn-season-auto").addEventListener("click", async () => {
+        selectedEventBgId = null;
+        const doneCount = items.filter(i => i.done).length;
+        applySeasonalTheme(doneCount, true);
+        renderSeasonModalGrid();
+        await persistState();
+        spawnParticles(window.innerWidth / 2, 180, true);
+        showToast(`📅 現在の季節・イベント（${activeSeasonTheme.name}）に戻したよ♡`);
+      });
+      document.getElementById("season-grid").addEventListener("click", async (e) => {
+        const locked = e.target.closest("[data-locked-event]");
+        if (locked) {
+          showToast(`🔒 ${locked.dataset.lockedEvent} にアプリを開くと獲得できる限定背景だよ♡`);
+          return;
+        }
+        const btn = e.target.closest("[data-select-season]");
+        if (!btn) return;
+        const chosenId = btn.dataset.selectSeason;
+        if (!unlockedBgEvents.includes(chosenId)) return;
+        selectedEventBgId = chosenId;
+        const doneCount = items.filter(i => i.done).length;
+        applySeasonalTheme(doneCount, true);
+        renderSeasonModalGrid();
+        await persistState();
+        spawnParticles(window.innerWidth / 2, 180, true);
+        showToast(`${activeSeasonTheme.icon} 「${activeSeasonTheme.name}」に着せ替えたよ♡`);
+      });
+
+      document.getElementById("btn-help").addEventListener("click", () => {
+        const m = document.getElementById("help-modal");
+        m.classList.remove("hidden");
+        m.classList.add("flex");
+      });
+      const closeHelp = () => {
+        const m = document.getElementById("help-modal");
+        m.classList.add("hidden");
+        m.classList.remove("flex");
+      };
+      document.getElementById("btn-close-help").addEventListener("click", closeHelp);
+      document.getElementById("btn-ok-help").addEventListener("click", closeHelp);
+
+      document.getElementById("btn-open-closet").addEventListener("click", openClosetPopup);
+      document.getElementById("btn-close-closet").addEventListener("click", () => {
+        const m = document.getElementById("closet-modal");
+        m.classList.add("hidden");
+        m.classList.remove("flex");
+      });
+
+      document.getElementById("tab-closet-dresses").addEventListener("click", () => {
+        closetTab = "dresses";
+        renderClosetGrid();
+      });
+      document.getElementById("tab-closet-accs").addEventListener("click", () => {
+        closetTab = "accs";
+        renderClosetGrid();
+      });
+
+      document.getElementById("btn-acc-clear").addEventListener("click", async () => {
+        equippedAccIds = [];
+        renderClosetGrid();
+        refreshUI();
+        await persistState();
+        showToast("小さな装飾品をすべて外したよ♪");
+      });
+
+      document.getElementById("closet-grid").addEventListener("click", async (e) => {
+        const lockedCard = e.target.closest("[data-closet-locked]");
+        if (lockedCard) {
+          showToast(`🔒 Lv.${lockedCard.dataset.closetLocked}達成でこのドレスが解放されるよ！`);
+          return;
+        }
+        const equipCard = e.target.closest("[data-closet-equip]");
+        if (equipCard) {
+          const newId = equipCard.dataset.closetEquip;
+          equippedOutfitId = newId;
+          renderClosetGrid();
+          refreshUI();
+          await persistState();
+          const chosen = getOutfitById(newId);
+          hopMascot(`「『${chosen.name}』にお着替えしたよ♡ 似合うかな？」`, "お着替え完了♡");
+          spawnParticles(window.innerWidth / 2, 220, true);
+          showToast(`👗 「${chosen.name}」に着替えたよ♡`);
+          return;
+        }
+
+        const accLocked = e.target.closest("[data-acc-locked]");
+        if (accLocked) {
+          showToast(`🔒 Lv.${accLocked.dataset.accLocked}達成でこの装飾品が解放されるよ！`);
+          return;
+        }
+        const accToggle = e.target.closest("[data-acc-toggle]");
+        if (accToggle) {
+          const accId = accToggle.dataset.accToggle;
+          const accObj = getAccessoryById(accId);
+          if (!accObj) return;
+          if (equippedAccIds.includes(accId)) {
+            equippedAccIds = equippedAccIds.filter(x => x !== accId);
+            showToast(`「${accObj.name}」を外したよ♪`);
+          } else {
+            equippedAccIds.push(accId);
+            showToast(`🎀 「${accObj.name}」をつけたよ♡`);
+            spawnParticles(window.innerWidth / 2, 220, false);
+          }
+          renderClosetGrid();
+          refreshUI();
+          await persistState();
+        }
+      });
+
+      document.getElementById("btn-dex").addEventListener("click", openDexPopup);
+      document.getElementById("btn-close-dex").addEventListener("click", () => {
+        const m = document.getElementById("dex-modal");
+        m.classList.add("hidden");
+        m.classList.remove("flex");
+      });
+
+      document.getElementById("dex-grid").addEventListener("click", (e) => {
+        const sec = e.target.closest("[data-dex-secret]");
+        if (sec) {
+          showToast(`🔒 Lv.${sec.dataset.dexSecret}達成でドレスの姿が解放されるよ…！`);
+          return;
+        }
+        const card = e.target.closest("[data-dex-id]");
+        if (card) {
+          const outfit = getOutfitById(card.dataset.dexId);
+          const m = document.getElementById("dex-modal");
+          m.classList.add("hidden");
+          m.classList.remove("flex");
+          openLevelUpPopup(outfit.unlockLv, `衣装ずかんプレビュー（${outfit.era}）`, outfit, false, null);
+        }
+      });
+
+      document.getElementById("btn-sync").addEventListener("click", () => {
+        document.getElementById("sync-modal-toast").classList.add("hidden");
+        updateRoomKeyDisplay(true);
+        const m = document.getElementById("sync-modal");
+        m.classList.remove("hidden");
+        m.classList.add("flex");
+      });
+      document.getElementById("btn-close-sync").addEventListener("click", () => {
+        const m = document.getElementById("sync-modal");
+        m.classList.add("hidden");
+        m.classList.remove("flex");
+      });
+      document.getElementById("btn-toggle-room-mask").addEventListener("click", () => {
+        const isMasked = document.getElementById("display-room-key").dataset.masked === "true";
+        updateRoomKeyDisplay(!isMasked);
+      });
+      document.getElementById("btn-copy-room").addEventListener("click", () => {
+        const text = `SK Wish List 100♡\n合言葉：${currentRoomPass}`;
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        const toast = document.getElementById("sync-modal-toast");
+        toast.textContent = "📋 合言葉をコピーしたよ！そのまま貼り付けて送ってね♡";
+        toast.classList.remove("hidden");
+      });
+      document.getElementById("btn-switch-eye").addEventListener("click", () => {
+        const inp = document.getElementById("input-switch-room");
+        const isMasked = inp.classList.contains("ime-masked");
+        if (isMasked) {
+          inp.classList.remove("ime-masked");
+          inp.classList.add("ime-unmasked");
+          document.getElementById("btn-switch-eye").textContent = "👁️";
+        } else {
+          inp.classList.remove("ime-unmasked");
+          inp.classList.add("ime-masked");
+          document.getElementById("btn-switch-eye").textContent = "🙈";
+        }
+      });
+      document.getElementById("btn-do-switch-room").addEventListener("click", () => {
+        const raw = document.getElementById("input-switch-room").value.trim();
+        if (!raw) return;
+        document.getElementById("input-switch-room").value = "";
+        if (!isValidPassphrase(raw)) {
+          showToast("🥺 合言葉が違うみたい…もう一度確認してね！");
+          return;
+        }
+        const m = document.getElementById("sync-modal");
+        m.classList.add("hidden");
+        m.classList.remove("flex");
+        connectRoom(raw);
+        showToast("🟢 合言葉を確認して同期したよ♡");
+      });
+
+      let resetConfirm = false;
+      document.getElementById("btn-reset-all").addEventListener("click", async () => {
+        const btn = document.getElementById("btn-reset-all");
+        if (!resetConfirm) {
+          resetConfirm = true;
+          btn.textContent = "⚠️ 本当に0件にする？(再タップ)";
+          btn.className = "px-3 py-1.5 bg-red-500 text-white rounded-xl text-xs font-bold transition";
+          setTimeout(() => {
+            resetConfirm = false;
+            btn.textContent = "🗑️ 0件にリセット";
+            btn.className = "px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-500 rounded-xl text-xs font-bold transition";
+          }, 4000);
+          return;
+        }
+        resetConfirm = false;
+        btn.textContent = "🗑️ 0件にリセット";
+        btn.className = "px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-500 rounded-xl text-xs font-bold transition";
+        items = [];
+        equippedOutfitId = "baby";
+        equippedAccIds = [];
+        refreshUI();
+        await persistState();
+        const m = document.getElementById("sync-modal");
+        m.classList.add("hidden");
+        m.classList.remove("flex");
+        hopMascot("「0件から新しくスタートだね♡ ゆっくり楽しく書いていこうね♪」", "リスタート♡");
+        showToast("リストを0件にリセットしました！");
+      });
+
+      document.getElementById("btn-close-banner").addEventListener("click", () => {
+        document.getElementById("guide-banner").classList.add("hidden");
+      });
+
+      document.getElementById("btn-pet-mascot").addEventListener("click", (e) => {
+        const gentle = generateGentleMessage("pet");
+        hopMascot(gentle.text, gentle.mood);
+        const rect = e.currentTarget.getBoundingClientRect();
+        spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, false);
+      });
+
+      document.getElementById("add-item-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const titleEl = document.getElementById("input-new-title");
+        const memoEl = document.getElementById("input-new-memo");
+        const doneEl = document.getElementById("input-new-done");
+        const title = titleEl.value.trim();
+        if (!title) return;
+
+        const isDone = doneEl.checked;
+        const newId = items.length > 0 ? Math.max(...items.map(i => i.id)) + 1 : 1;
+        items.push({
+          id: newId,
+          title,
+          done: isDone,
+          memo: memoEl.value.trim(),
+          date: isDone ? new Date().toISOString().split("T")[0] : ""
+        });
+
+        titleEl.value = "";
+        memoEl.value = "";
+        doneEl.checked = false;
+
+        if (isDone) {
+          const doneCount = items.filter(i => i.done).length;
+          const isNewDressUnlock = doneCount > 0 && doneCount % 10 === 0;
+          if (isNewDressUnlock) {
+            equippedOutfitId = getHighestUnlockedOutfit(doneCount).id;
+          }
+          const newAcc = SMALL_ACCESSORIES.find(a => a.lv === doneCount) || null;
+          if (newAcc && !equippedAccIds.includes(newAcc.id)) {
+            equippedAccIds.push(newAcc.id);
+          }
+
+          refreshUI();
+          await persistState();
+          const activeOutfit = getOutfitById(equippedOutfitId);
+          const gentle = generateGentleMessage("achieve");
+          hopMascot(gentle.text, gentle.mood);
+          openLevelUpPopup(doneCount, title, activeOutfit, isNewDressUnlock, newAcc);
+        } else {
+          refreshUI();
+          await persistState();
+          hopMascot(`「新しいしたいコト『${title}』を追加したよ♡ 楽しみだね♪」`, "ワクワク♡");
+          showToast(`No.${items.length} を追加したよ♡`);
+        }
+      });
+
+      document.querySelectorAll(".filter-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentFilter = btn.dataset.filter;
+          document.querySelectorAll(".filter-tab").forEach(b => {
+            b.className = b.dataset.filter === currentFilter
+              ? "filter-tab flex-1 py-2 text-xs font-black rounded-xl transition bg-[#FF6B9D] text-white shadow-2xs"
+              : "filter-tab flex-1 py-2 text-xs font-bold rounded-xl transition text-[#7A5F6B]";
+          });
+          renderWishList();
+        });
+      });
+
+      document.getElementById("input-search").addEventListener("input", renderWishList);
+      document.getElementById("btn-clear-search").addEventListener("click", () => {
+        document.getElementById("input-search").value = "";
+        renderWishList();
+      });
+
+      document.getElementById("wish-list-container").addEventListener("click", async (e) => {
+        const target = e.target.closest("[data-action]");
+        if (!target) return;
+        const id = Number(target.dataset.id);
+        const action = target.dataset.action;
+
+        if (action === "toggle") {
+          const item = items.find(i => i.id === id);
+          if (!item) return;
+          item.done = !item.done;
+          if (item.done && !item.date) {
+            item.date = new Date().toISOString().split("T")[0];
+          }
+
+          const doneCount = items.filter(i => i.done).length;
+          const isNewDressUnlock = item.done && doneCount > 0 && doneCount % 10 === 0;
+          if (isNewDressUnlock) {
+            equippedOutfitId = getHighestUnlockedOutfit(doneCount).id;
+          }
+          const newAcc = item.done ? (SMALL_ACCESSORIES.find(a => a.lv === doneCount) || null) : null;
+          if (newAcc && !equippedAccIds.includes(newAcc.id)) {
+            equippedAccIds.push(newAcc.id);
+          }
+
+          refreshUI();
+          await persistState();
+
+          if (item.done) {
+            const activeOutfit = getOutfitById(equippedOutfitId);
+            const gentle = generateGentleMessage("achieve");
+            hopMascot(gentle.text, gentle.mood);
+            spawnParticles(e.clientX, e.clientY, true);
+            openLevelUpPopup(doneCount, item.title, activeOutfit, isNewDressUnlock, newAcc);
+          } else {
+            hopMascot("「また今度のお楽しみだね♪ 焦らずゆっくりいこうね♡」", "のんびり♡");
+          }
+        } else if (action === "edit") {
+          openEditPopup(id);
+        }
+      });
+
+      document.getElementById("btn-close-levelup").addEventListener("click", () => {
+        const m = document.getElementById("levelup-modal");
+        m.classList.add("hidden");
+        m.classList.remove("flex");
+      });
+
+      const closeEdit = () => {
+        const m = document.getElementById("edit-modal");
+        m.classList.add("hidden");
+        m.classList.remove("flex");
+      };
+      document.getElementById("btn-close-edit").addEventListener("click", closeEdit);
+      document.getElementById("btn-cancel-edit").addEventListener("click", closeEdit);
+
+      document.getElementById("edit-item-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const id = Number(document.getElementById("edit-id").value);
+        const item = items.find(i => i.id === id);
+        if (!item) return;
+
+        const wasDone = item.done;
+        item.title = document.getElementById("edit-title").value.trim();
+        item.memo = document.getElementById("edit-memo").value.trim();
+        item.date = document.getElementById("edit-date").value;
+        item.done = document.getElementById("edit-done").checked;
+        if (item.done && !wasDone && !item.date) {
+          item.date = new Date().toISOString().split("T")[0];
+        }
+
+        const doneCount = items.filter(i => i.done).length;
+        const isNewDressUnlock = item.done && !wasDone && doneCount > 0 && doneCount % 10 === 0;
+        if (isNewDressUnlock) {
+          equippedOutfitId = getHighestUnlockedOutfit(doneCount).id;
+        }
+        const newAcc = (item.done && !wasDone) ? (SMALL_ACCESSORIES.find(a => a.lv === doneCount) || null) : null;
+        if (newAcc && !equippedAccIds.includes(newAcc.id)) {
+          equippedAccIds.push(newAcc.id);
+        }
+
+        refreshUI();
+        closeEdit();
+        await persistState();
+        showToast("変更を保存したよ♡");
+
+        if (item.done && !wasDone) {
+          const gentle = generateGentleMessage("achieve");
+          hopMascot(gentle.text, gentle.mood);
+          openLevelUpPopup(doneCount, item.title, getOutfitById(equippedOutfitId), isNewDressUnlock, newAcc);
+        }
+      });
+
+      document.getElementById("btn-move-up").addEventListener("click", async () => {
+        const id = Number(document.getElementById("edit-id").value);
+        const idx = items.findIndex(i => i.id === id);
+        if (idx <= 0) return;
+        [items[idx - 1], items[idx]] = [items[idx], items[idx - 1]];
+        document.getElementById("edit-no").textContent = idx;
+        refreshUI();
+        await persistState();
+        showToast(`順番を #${idx} に移動したよ！`);
+      });
+
+      document.getElementById("btn-move-down").addEventListener("click", async () => {
+        const id = Number(document.getElementById("edit-id").value);
+        const idx = items.findIndex(i => i.id === id);
+        if (idx === -1 || idx >= items.length - 1) return;
+        [items[idx], items[idx + 1]] = [items[idx + 1], items[idx]];
+        document.getElementById("edit-no").textContent = idx + 2;
+        refreshUI();
+        await persistState();
+        showToast(`順番を #${idx + 2} に移動したよ！`);
+      });
+
+      document.getElementById("btn-delete-item").addEventListener("click", async () => {
+        const btn = document.getElementById("btn-delete-item");
+        if (!deleteArmed) {
+          deleteArmed = true;
+          btn.textContent = "⚠️ 本当に削除する？(再タップ)";
+          btn.className = "px-3 py-1.5 bg-red-500 text-white rounded-xl text-xs font-bold transition";
+          return;
+        }
+        const id = Number(document.getElementById("edit-id").value);
+        items = items.filter(i => i.id !== id);
+        refreshUI();
+        closeEdit();
+        await persistState();
+        showToast("項目を削除しました");
+      });
+    }
+
+    // ==========================================
+    // 8. アプリ起動
+    // ==========================================
+    async function bootApp() {
+      setupPWAInstall();
+      applySeasonalTheme(0, true);
+      document.getElementById("login-mascot-preview").innerHTML = renderMascotSVG("belle", []);
+      document.getElementById("offline-teary-mascot").innerHTML = renderTearyMascotSVG();
+      const initialGentle = generateGentleMessage("pet");
+      document.getElementById("mascot-speech").textContent = initialGentle.text;
+      document.getElementById("speech-mood-tag").textContent = initialGentle.mood;
+
+      bindAllEvents();
+      refreshUI();
+      updateConnectionUI(false, "しゅん…いまサーバーに繋がってないみたい…🥺 合言葉を入れてオンラインにしてねっ！");
+
+      await setupFirebase();
+
+      const modal = document.getElementById("login-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bootApp);
+    } else {
+      bootApp();
+    }
+  </script>
+</body>
+</html>
