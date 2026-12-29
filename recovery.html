@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SK Wish List 復旧確認</title>
+<style>
+:root{font-family:system-ui,-apple-system,sans-serif;color:#482c37;background:#fff6f7}*{box-sizing:border-box}body{margin:0;padding:24px 16px}main{max-width:540px;margin:24px auto;background:white;border:1px solid #f3d6dd;border-radius:24px;padding:24px;box-shadow:0 12px 32px #af657318}h1{font-size:24px;margin:0 0 16px}p{line-height:1.7}label{display:block;font-weight:bold;margin:24px 0 8px}input,button{font:inherit;width:100%;padding:13px;border-radius:12px}input{border:1px solid #c9a9b1}button{margin-top:12px;border:0;background:#a72d55;color:white;font-weight:bold}button:disabled{opacity:.55}#result{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:20px;background:#f9f3f5;border-radius:14px;padding:16px}small{color:#765963}
+</style>
+</head>
+<body>
+<main>
+<h1>🔍 ウィッシュリスト復旧確認</h1>
+<p>以前の保存先（sk-wishlist-d6035）からデータを読み取ります。元のリストは変更・削除しません。</p>
+<form id="form">
+<label for="pass">いつもの合言葉</label>
+<input id="pass" type="password" required autocomplete="off" autocapitalize="none">
+<button id="check" type="submit">旧データを確認する</button>
+</form>
+<div id="result" role="status" aria-live="polite">確認待ち</div>
+<button id="backup" type="button" hidden>復旧データをJSONで保存</button>
+<p><small>このページは旧データベースへの書き込みを行いません。復旧データは端末内へのダウンロードのみで、外部への送信は行いません。</small></p>
+</main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import { getFirestore, doc, getDocFromServer } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+const firebaseConfig = {
+      apiKey: "AIzaSyDmqfzl43omkCuZlGmEO2AMlkKZkJf0gaM",
+      authDomain: "sk-wishlist-d6035.firebaseapp.com",
+      projectId: "sk-wishlist-d6035",
+      storageBucket: "sk-wishlist-d6035.firebasestorage.app",
+      messagingSenderId: "925550527831",
+      appId: "1:925550527831:web:41acafd8a06d94af1e6a12",
+      measurementId: "G-6X45KH15T7"
+    };
+function normalizePassphrase(raw) {
+      return (raw || "")
+        .trim()
+        .replace(/[\uFF5E\u301C~～〜]/g, "〜");
+    }
+function toSafeDocId(rawPass) {
+      const normalized = normalizePassphrase(rawPass);
+      const encoded = encodeURIComponent(normalized).replace(/%/g, "_");
+      return "room_" + encoded;
+    }
+const result = document.getElementById("result");
+const check = document.getElementById("check");
+const backup = document.getElementById("backup");
+let saved = null;
+document.getElementById("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const pass = normalizePassphrase(document.getElementById("pass").value);
+  if (!pass) return;
+  check.disabled = true;
+  backup.hidden = true;
+  saved = null;
+  result.textContent = "旧Firebaseに接続しています…";
+  let stage = "認証";
+  try {
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    await signInAnonymously(auth);
+    stage = "データ読み取り";
+    result.textContent = "旧データベースから読み取っています…";
+    const db = getFirestore(app);
+    const ref = doc(db, "artifacts", firebaseConfig.projectId, "public", "data", "rooms", toSafeDocId(pass));
+    const snap = await getDocFromServer(ref);
+    if (!snap.exists()) {
+      result.textContent = "旧データベースには接続できましたが、この合言葉の保存データは見つかりませんでした。何も作成していません。";
+      return;
+    }
+    const data = snap.data();
+    const count = Array.isArray(data.items) ? data.items.length : null;
+    const done = Array.isArray(data.items) ? data.items.filter(item => item?.done).length : null;
+    saved = { sourceProject: firebaseConfig.projectId, exportedAt: new Date().toISOString(), data };
+    result.textContent = count === null
+      ? "保存データは見つかりましたが、リストの件数を読み取れませんでした。バックアップは保存できます。"
+      : "保存データが見つかりました！\n登録数：" + count + "件\n達成済み：" + done + "件\n元のデータは変更していません。";
+    backup.hidden = false;
+  } catch (err) {
+    result.textContent = stage + "に失敗しました。\nエラー：" + (err?.code || err?.message || "不明") + "\n元のデータは変更していません。";
+  } finally {
+    check.disabled = false;
+  }
+});
+backup.addEventListener("click", () => {
+  if (!saved) return;
+  const file = new Blob([JSON.stringify(saved, null, 2)], {type:"application/json"});
+  const url = URL.createObjectURL(file);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "sk-wishlist-backup.json";
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+});
+</script>
+</body>
+</html>
